@@ -1,63 +1,121 @@
 {
-  "week": "2026-10-31",
+  "week": "2026-12-19",
   "title": "This week's cases",
-  "sub": "Fake refunds, fee scares and the hotlines to save",
-  "threat": 2,
+  "sub": "Fake police couriers, concert tickets, bad cheques and a job-interview hack",
+  "threat": 4,
   "audience": ["teens", "adults", "seniors", "work"],
   "lessons": [
     {
-      "name": "Hotlines & new tricks",
+      "name": "Callers and stolen identities",
       "ex": [
         {
-          "t": "spot",
-          "msg": {
-            "ch": "Email",
-            "from": "CPF Board <refunds@cpf-gov-sg.com>",
-            "text": "You have excess CPF contributions of $1,284.60 to be refunded. Verify your bank details within 48 hours: cpf-refund-sg.com/claim"
-          },
-          "scam": true,
-          "flag": "Fake refund",
-          "why": "In Aug 2026 the CPF Board warned about phishing emails promising refunds of 'excess' contributions. Fake government refunds are a common trick in every country. Agencies don't ask you to confirm bank details through an email link, so check in the official app or website instead.",
-          "source": { "label": "CPF Board phishing alert, 19 Aug 2026 (ThreatCluster)", "url": "https://threatcluster.io/cluster/urgent-alert-cpf-phishing-scam-targets-singaporeans-c68d47be" }
+          "t": "choice",
+          "q": "A 'police officer' phones you. 'Don't trust me? Hang up and dial 999 to check.' Why can this still be a trap?",
+          "opts": ["999 is closed at night", "The caller may stay on the line and play a fake dial tone", "Police are too busy to check", "It isn't a trap. Dialling 999 always proves it"],
+          "a": 1,
+          "flag": "Line still open",
+          "why": "Police in Suffolk, UK warned about this in Dec 2026 after a woman in her 80s lost about £20,000. If the caller never hangs up, your 'new' call goes straight back to them. Check using a different phone. Police never send a courier for your cash, cards or PIN.",
+          "source": { "label": "The Independent via Yahoo News UK, 18 Dec 2026", "url": "https://uk.news.yahoo.com/police-issue-fraud-warning-criminals-135707931.html" }
         },
         {
           "t": "flags",
           "q": "Tap every red flag in this call",
-          "msg": { "ch": "Phone call (transcript)", "from": "'Insurance customer care'" },
+          "msg": { "ch": "Phone call (transcript)", "from": "'Head of a government agency'" },
           "segs": [
-            { "text": "Hello, I'm calling about your insurance policy.", "flag": false },
-            { "text": "A new policy fee of $499 will be deducted automatically tonight.", "flag": true },
-            { "text": "To cancel, I'll transfer you to a bank officer now.", "flag": true },
-            { "text": "Please install this app so we can help you cancel.", "flag": true },
-            { "text": "Thank you for your time.", "flag": false }
+            { "text": "Good morning. Is this a good time to talk?", "flag": false },
+            { "text": "I run the whole agency, and you are in serious trouble.", "flag": true },
+            { "text": "Take out all your money and put it in a shoebox.", "flag": true },
+            { "text": "Post the box to us and we'll clear your name.", "flag": true },
+            { "text": "Have a pleasant day.", "flag": false }
           ],
-          "flag": "Fake fee scare",
-          "why": "Singapore police named 'insurance services' scams as a new type. A caller warns that a fee is about to be charged, then hands you to a fake bank or police officer. Hang up and call your insurer on the number in your policy or their official app.",
-          "source": { "label": "Dollars and Sense: new scam types in Singapore", "url": "https://dollarsandsense.sg/types-new-scams-singaporeans-careful/" }
+          "flag": "Cash in a box",
+          "why": "The US FTC warned in Dec 2026 that scammers pose as its chairman and tell people to send their money in a shoebox. The FTC says it will never tell you to withdraw money, mail it or give it to a courier. Hang up and find the agency's number on its official website.",
+          "source": { "label": "FTC consumer alert, 17 Dec 2026", "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-are-still-pretending-be-chairman-andrew-ferguson" }
         },
         {
-          "t": "choice",
-          "q": "In 2026 the UK replaced Action Fraud with a new national service. What is it called?",
-          "opts": ["Report Fraud", "Scam Stop UK", "CyberCheck", "Fraud Watch"],
-          "a": 0,
-          "flag": "Know who to call",
-          "why": "Report Fraud, run by the City of London Police, is where people in England, Wales and Northern Ireland now report fraud and cybercrime, at reportfraud.police.uk or 0300 123 2040.",
-          "source": { "label": "techUK: Report Fraud replaces Action Fraud", "url": "https://www.techuk.org/resource/report-fraud-service-replaces-action-fraud-as-uk-s-official-fraud-reporting-portal.html" }
-        },
+          "t": "order",
+          "q": "Put this Singapore identity theft case in order",
+          "steps": [
+            "Get the victim's ID number and its issue date",
+            "Secretly change the victim's registered home address",
+            "Collect the PIN letters sent to the new address",
+            "Reset the victim's Singpass password and take over",
+            "Open phone lines, bank accounts and loans in their name"
+          ],
+          "flag": "Stolen identity",
+          "why": "The mastermind was sentenced in Dec 2026 to eight years and nine months in jail. An ID number and a letter can be enough to start. Keep your ID details private and lock your letterbox. If you get an alert about a change you didn't make, call the agency's official number at once.",
+          "source": { "label": "Singapore Police Force, 17 Dec 2026", "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261217_mastermind_behind_series_of_unauthorised_changes_to_registered_residential_addresses_convicted_and_sentenced_to_eight_years_and_nine_months_imprisonment" }
+        }
+      ]
+    },
+    {
+      "name": "Apps, tickets and cheques",
+      "ex": [
         {
           "t": "choice",
-          "q": "In Malaysia, what happens when you call the 997 scam hotline?",
-          "opts": ["It only gives general advice", "It runs 24 hours and your call counts as a police report", "It's for businesses only", "It charges a small fee"],
-          "a": 1,
-          "flag": "Act fast",
-          "why": "Since September 2025 the National Scam Response Centre's 997 line has run around the clock, and calls are treated as police reports, so banks can move faster to freeze money.",
-          "source": { "label": "RinggitPlus: 997 hotline goes 24 hours", "url": "https://ringgitplus.com/en/blog/personal-finance-news/997-scam-hotline-to-operate-24-hours-calls-treated-as-police-reports-from-sept.html" }
+          "q": "A chat message says: 'Install this file to get the new government benefits app.' What should you do?",
+          "opts": ["Install it, then delete it later", "Install it but refuse to pay", "Don't install it. Use only the official app store", "Send it to family so they can test it"],
+          "a": 2,
+          "flag": "App sent by chat",
+          "why": "India's government says fake apps like this, often called APK files, can read your messages and one-time codes. About ₹133 crore was lost to them in 2026. Don't install apps from a message or link. In India, report them at cybercrime.gov.in or call 1930.",
+          "source": { "label": "Outlook Money, 16 Dec 2026", "url": "https://www.outlookmoney.com/news/fake-government-apks-drive-cyber-fraud-rs-133-crore-lost-in-2026" }
+        },
+        {
+          "t": "spot",
+          "msg": {
+            "ch": "Telegram",
+            "from": "Ticket seller 'Mia'",
+            "text": "Got your payment for the 2 concert tickets 💜 Before I can send them, please pay an $80 admin fee. You'll get it back after the show!"
+          },
+          "scam": true,
+          "flag": "One more fee",
+          "why": "Singapore police report at least 188 cases of BTS concert ticket scams since 1 June 2026, with at least $175,000 lost. Sellers take payment, then ask for extra 'fees', and the tickets never come or don't work. Stop paying, call your bank, and buy only from the official ticket seller.",
+          "source": { "label": "Singapore Police Force advisory, 16 Dec 2026", "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261216_police_advisory_on_scams_involving_the_sale_of_bts_world_tour_arirang_concert_tickets" }
         },
         {
           "t": "match",
-          "q": "Match each country to its scam hotline",
-          "pairs": [["Singapore", "1799"], ["Malaysia", "997"], ["Philippines", "1326"], ["India", "1930"]],
-          "why": "Save your country's number before you need it. The Report tab always shows yours."
+          "q": "A 'work from home' job sends you a cheque. Match what they say to the truth",
+          "pairs": [
+            ["'Great pay, easy hours, start now!'", "Bait in a message you didn't expect"],
+            ["'Here's a cheque for your equipment.'", "The cheque is fake"],
+            ["'Send part of it to our supplier.'", "That money goes to the scammer"],
+            ["'The cheque has cleared, go ahead.'", "It can still bounce, and you must repay the bank"]
+          ],
+          "flag": "Fake cheque",
+          "why": "The US FTC warned about this in Dec 2026. Money showing in your account doesn't mean the cheque is good. A real employer won't send you a cheque and ask for part of it back. Stop replying and tell your bank.",
+          "source": { "label": "FTC consumer alert, 14 Dec 2026", "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/avoiding-work-home-scams-holiday-season" }
+        }
+      ]
+    },
+    {
+      "name": "Hackers in the news",
+      "ex": [
+        {
+          "t": "choice",
+          "q": "A recruiter on LinkedIn asks you to download a project for a 'live coding test'. What is the safest move?",
+          "opts": ["Run it on your work laptop, it's faster", "Run it on your home computer, work can't be affected", "Turn off antivirus so the test works", "Don't run it. Check the recruiter with the company and ask your IT team"],
+          "a": 3,
+          "flag": "Fake interview",
+          "why": "1Password said its November 2026 breach began this way. A developer downloaded a test project on a personal computer, and the attacker moved on to a work device. Customer names and emails leaked, but 1Password says no encrypted vaults were stolen. Check the job on the company's own website.",
+          "source": { "label": "BleepingComputer, 18 Dec 2026", "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/" }
+        },
+        {
+          "t": "choice",
+          "q": "In Dec 2026 a cyberattack hit Orlen, a Polish energy company. What did drivers notice at its fuel stations?",
+          "opts": ["Card payments were disrupted", "Petrol became free", "Pumps gave the wrong fuel", "Every station closed for good"],
+          "a": 0,
+          "flag": "Have a backup",
+          "why": "Orlen's refineries kept running, but card payments at its stations were disrupted. It has not been confirmed who did it. Keep a little cash or a second way to pay. After a big attack, be wary of messages offering 'refunds' and check the company's official website.",
+          "source": { "label": "BleepingComputer, 18 Dec 2026", "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/" }
+        },
+        {
+          "t": "choice",
+          "q": "An email shows a big company's real address and passed your mail system's checks. It asks you to log in through a link. Is it safe?",
+          "opts": ["Yes, the address is real", "Yes, the mail system checked it", "Not for certain. Open the company's site yourself", "Yes, if the logo looks right"],
+          "a": 2,
+          "flag": "Perfect fake sender",
+          "why": "Attackers used a Microsoft 365 flaw to send emails posing as 101 brands, and they passed the usual sender checks. Microsoft fixed it on 6 Dec 2026. A correct-looking address is not proof. Skip the link, type the website yourself, and report the email to IT.",
+          "source": { "label": "BleepingComputer, 14 Dec 2026", "url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/" }
         }
       ]
     }
