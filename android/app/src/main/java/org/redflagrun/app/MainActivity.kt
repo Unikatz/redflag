@@ -18,7 +18,7 @@ import androidx.webkit.WebViewAssetLoader
  * Red Flag Run MVP shell.
  * The game itself is a single offline HTML file in assets/index.html, served from a
  * secure https://appassets.androidplatform.net origin so localStorage (progress,
- * streaks, hearts) persists between launches.
+ * settings) persists between launches.
  */
 class MainActivity : ComponentActivity() {
 

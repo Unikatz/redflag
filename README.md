@@ -29,4 +29,4 @@ Import this repo at **vercel.com → Add New → Project**. Keep the defaults (F
 
 ## Content
 
-There are 8 dossiers, 16 cases and 80 exercises across 5 formats: scam-or-legit, multiple choice, spot the red flags, match, and put in order. Age tracks are Kids, Teens, Adults, Seniors and At work (team mode). Official reporting channels are included for SG, MY, PH, IN, AU, UK and US. Content was checked against public sources up to 30 Oct 2026, with a source link on each question that quotes a statistic.
+There are 8 dossiers, 16 cases and 80 exercises across 5 formats: scam-or-legit, multiple choice, spot the red flags, match, and put in order. Age tracks are Kids, Teens, Adults, Seniors and At work. A wrong answer never costs anything: the game names the red flag and brings the question back for a second look. Official reporting channels are included for SG, MY, PH, IN, AU, UK and US. Content was checked against public sources up to 30 Oct 2026, with a source link on each question that quotes a statistic.

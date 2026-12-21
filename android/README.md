@@ -24,7 +24,7 @@ No API keys or backend are needed. The game runs fully offline. Fonts load from 
 | `MainActivity.kt` | A native WebView shell. It serves the game from a secure local origin so progress persists, handles edge-to-edge insets and the back button, and opens outside links in the browser |
 | `res/` | App name, theme and an adaptive launcher icon (Pip) |
 
-Progress is saved on the device: XP, streak, shields, finished lessons and mistakes. Nothing is collected or sent anywhere.
+Progress is saved on the device: XP, streak, finished lessons and questions to look at again. Nothing is collected or sent anywhere.
 
 To update the game content, edit `UNITS` in `index.html`. Every exercise is one line built with a small helper (`C`, `P`, `F`, `M`, `O`).
 
@@ -35,7 +35,8 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 **Learning loop (Duolingo-style)**
 - Onboarding: choose an age group, country and daily goal
 - Lesson path of units and lessons, which unlock in order with a START marker
-- 5 shields. A wrong answer costs one. Practice refills them
+- Blame-free feedback. A miss costs nothing, names the red flag and comes back for a second look
+- "Good catch": calling a safe message a scam earns a small reward for being careful
 - Daily streak, XP, daily-goal ring, perfect-lesson bonus
 - Wrong answers come back at the end of the lesson and are saved for Practice
 - A celebration screen showing XP, accuracy and streak
@@ -56,10 +57,10 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 | Teens (13 to 17) | Basics, Texts & Calls, Feeds & AI, Money, Work, Ransomware, Nation State |
 | Adults (18 to 59) | Basics, Texts & Calls, Money, Work, Feeds & AI, Ransomware, Nation State |
 | Seniors (60+) | Basics, Texts & Calls, Money, Feeds & AI. Large text is on by default |
-| At work | Basics, Texts & Calls, At Work, Money, Feeds & AI, Ransomware. Team mode: no shields |
+| At work | Basics, Texts & Calls, At Work, Money, Feeds & AI, Ransomware |
 
 **Pilot-ready for SMEs and schools (v0.2)**
-- An "At work" track with **team mode**: no shields, so staff can't get locked out of training
+- An "At work" track for staff training. Nobody can get locked out
 - A **completion certificate** with name and organisation, plus a preview with a watermark until the track is done
 - A **source link** on every question that quotes a statistic or incident
 - Country-neutral wording: Singapore figures are labelled as Singapore, and one Singapore-only question swaps for a neutral one in other countries
@@ -80,15 +81,15 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 
 - [ ] First launch shows onboarding. Finishing it starts lesson 1 straight away
 - [ ] Each of the 5 exercise types works and shows the right/wrong feedback panel
-- [ ] A wrong answer costs a shield and the question comes back later in the lesson
-- [ ] At 0 shields, the "out of shields" sheet offers Practice. Finishing Practice refills to 5
+- [ ] A miss says "Good try", names the red flag or clue, and the question comes back later in the case
+- [ ] Calling a safe message a scam says "Good catch" and adds 2 XP
 - [ ] Finishing a lesson unlocks the next node and updates XP, streak and daily goal
 - [ ] Switching the age track in Profile changes the path
 - [ ] Switching the country changes the Report tab and the country question
 - [ ] Large text works for seniors. Dark mode follows the phone setting
 - [ ] Android back button: closes dialogs, asks before quitting a lesson, returns to the Learn tab
 - [ ] Source links open in the phone's browser
-- [ ] "At work" track: no shields are shown or lost, and finishing the track offers the certificate
+- [ ] "At work" track: finishing the track offers the certificate
 - [ ] Certificate shows a PREVIEW watermark until the track is complete, and updates as you type a name
 - [ ] Privacy & disclaimer page opens from Profile and the back button returns
 - [ ] Close and reopen the app: progress is still there
