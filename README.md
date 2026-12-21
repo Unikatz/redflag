@@ -1,8 +1,8 @@
 # Red Flag Run
 
-**Cyber security awareness for everyone, regardless of age and where you are.**
+**Help anyone, anywhere, feel confident rather than afraid around new tech, by practising real scams safely and always knowing what to do next.**
 
-Red Flag Run is a free learning game. Players work through short daily *cases* built from real scam reports. The cases range from fake parcel texts and deepfakes to ransomware and nation-state cyber operations. There are no ads, no tracking and no accounts. Progress stays on the device.
+Red Flag Run is a free learning game. Players work through short *cases* built from real scam reports, such as fake parcel texts, fake friends and fake videos. The goal is that every player leaves a case more confident, not just with a higher score. There are no ads, no tracking and no accounts. Progress stays on the device.
 
 ## What's in this repo
 
@@ -15,6 +15,7 @@ Red Flag Run is a free learning game. Players work through short daily *cases* b
 | `content/fresh.json` | **This week's cases**, refreshed every Saturday by pull request. See `content/README.md` |
 | `scripts/validate-fresh.mjs`, `.github/workflows/` | Automatic checks on weekly content |
 | `android/` | Android Studio project that wraps the game for Google Play. See `android/README.md` |
+| `android/STORE-LISTING.md` | Draft wording for the Google Play listing |
 
 ## Deploy the website (Vercel)
 

@@ -72,7 +72,8 @@ a{color:var(--ink-2)}
 .ring{width:24px;height:24px}
 
 /* Next case */
-.next{margin-top:18px;background:var(--hero);color:var(--hero-ink);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:10px;position:relative;overflow:hidden}
+.vision{margin:16px 2px 0;color:var(--muted)} .vision b{color:var(--ink)}
+.next{margin-top:14px;background:var(--hero);color:var(--hero-ink);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:10px;position:relative;overflow:hidden}
 .next .mono{color:inherit;opacity:.7;padding-right:96px}
 .next h1{font-size:1.9rem}
 .next p{margin:0;opacity:.78}
@@ -265,7 +266,8 @@ select{font:inherit;font-weight:600;color:var(--ink);background:var(--sunk);bord
 <script>
 /* =====================================================================
    Red Flag Run — MVP
-   Vision: cyber security awareness for everyone, regardless of age and where you are.
+   Vision: help anyone, anywhere, feel confident rather than afraid around new tech,
+   by practising real scams safely and always knowing what to do next.
    Content verified against public sources as of 29 Oct 2026 (see SOURCES).
    ===================================================================== */
 
@@ -299,7 +301,7 @@ const REGION_Q={t:"region"};
 
 /* ---------- Units ---------- */
 const UNITS = {
-basics:{title:"Cyber Basics",sub:"Passwords, 2FA and safe links",color:"#1FA463",lessons:[
+basics:{title:"Cyber Basics",sub:"Passwords, login codes and safe links",color:"#1FA463",lessons:[
  {name:"Lock it down",ex:[
   C("Which password is the strongest?",["Password123!","Fluffy2010","purple-taxi-mango-river","qwerty"],2,"Length beats tricks. Four random words are long and easy to remember, and much harder to crack than a short word with symbols.","Long passphrase"),
   C("What does 2-step verification (2FA) do?",["Makes your password longer","Asks for a second proof, like a code or app tap, so a stolen password alone isn't enough","Hides your account from hackers","Changes your password every day"],1,"Even if someone steals your password, they still need your phone or app to get in.","Turn on 2FA"),
@@ -329,7 +331,7 @@ game:{title:"Game On",sub:"Staying safe while you play",color:"#2F8CE0",lessons:
   C("Which password is strong AND easy to remember?",["123456","yourname","rocket-pancake-violet-17","password"],2,"Silly random words are long and memorable, which makes them hard to guess.","Passphrase")]}
 ]},
 
-msgs:{title:"Texts & Calls",sub:"Phishing, fake friends and fake officials",color:"#E0412A",lessons:[
+msgs:{title:"Texts & Calls",sub:"Fake messages, fake friends and fake officials",color:"#E0412A",lessons:[
  {name:"Suspicious messages",ex:[
   P("SMS","+65 8xxx 4417","PostCo: Your parcel is on hold due to an incomplete address. Update within 24 hrs or it will be returned: post-redeliver.top/sg",true,"Delivery firms and governments don't text from random mobile numbers with odd links like .top. The 24-hour deadline is there to rush you.","Urgency + odd link"),
   P("WhatsApp","Unknown number","Hey it's me, changed number 😅 Can you transfer $300 now? My bank app is jammed, I'll pay you back tonight",true,"Fake-friend scams are common everywhere (Singapore police flagged a rise in May 2026). Call your friend on the number you already have before sending anything.","New number + money"),
@@ -359,7 +361,7 @@ money:{title:"Money Moves",sub:"Shopping, jobs and investment traps",color:"#C99
   F("Tap every red flag in this marketplace chat","Marketplace chat","Buyer",["Hi, is this still available?","!I'm overseas so I can't meet.","!I'll pay extra for courier, just pay the delivery fee first.","!Use this link: market-securepay.shop","Thanks!"],"Can't meet, asks you to pay a fee to receive money, and a payment link outside the app. Sellers get scammed too.","Fake payment link")]}
 ]},
 
-feeds:{title:"Feeds & AI",sub:"Deepfakes, fake giveaways and hijacked accounts",color:"#8E5BD9",lessons:[
+feeds:{title:"Feeds & AI",sub:"Fake videos, fake giveaways and stolen accounts",color:"#8E5BD9",lessons:[
  {name:"Fake but real-looking",ex:[
   C("A video of a well-known minister promotes a ‘guaranteed’ trading app. The lips look slightly off. Best move?",["Download it, it's a minister","Treat it as a likely deepfake and check official channels","Ask in the comments","Share it so others can decide"],1,"A Singapore retiree lost over $4,000 to a deepfake investment video. Officials don't sell trading apps.","Deepfake"),
   P("Website pop-up","stream-free.site","Verify you are human: press Win + R, paste the copied code and press Enter.",true,"This is ClickFix, spread through fake streaming ads on Reddit in Sep 2026. It makes you run malware yourself. No real check asks you to run commands.","ClickFix"),
@@ -564,26 +566,26 @@ let ob={step:0,age:null,region:null,goal:30};
 function renderOnboarding(){
  app.innerHTML="";
  const wrap=h(`<section class="ob slide"></section>`);
- wrap.append(h(`<div class="ob-head"><div class="mono">Briefing ${ob.step+1} of 4</div><div class="prog">${[0,1,2,3].map(i=>`<i class="${i<=ob.step?"on":""}"></i>`).join("")}</div></div>`));
- const handler=t=>h(`<div class="handler">${pip("happy",52)}<div><div class="mono">Pip · your handler</div><p>${esc(t)}</p></div></div>`);
+ wrap.append(h(`<div class="ob-head"><div class="mono">Step ${ob.step+1} of 4</div><div class="prog">${[0,1,2,3].map(i=>`<i class="${i<=ob.step?"on":""}"></i>`).join("")}</div></div>`));
+ const handler=t=>h(`<div class="handler">${pip("happy",52)}<div><div class="mono">Pip · your guide</div><p>${esc(t)}</p></div></div>`);
  const go=(label,enabled,fn,cls="")=>{const b=h(`<button class="btn ${cls}" ${enabled?"":"disabled"} style="margin-top:auto">${label}</button>`);b.onclick=fn;return b};
  const pick=(arr,cur,grid,label,onPick)=>{const list=h(`<div class="choices ${grid?"grid2":""}" role="group" aria-label="${label}"></div>`);
   arr.forEach(([k,em,t,sm])=>{const b=h(`<button class="choice" aria-pressed="${cur===k}"><span class="em">${em}</span><span>${esc(t)}${sm?`<small>${esc(sm)}</small>`:""}</span>${grid?"":`<span class="dot"></span>`}</button>`);b.onclick=()=>onPick(k);list.append(b)});return list};
  if(ob.step===0){
-  wrap.append(h(`<div class="ob-hero"><div class="mono" style="color:var(--signal)">Red Flag Run</div><h1>Scams don't hack phones. They hack people.</h1><p class="muted">Short daily cases built from real scam reports. Learn to spot the red flag first, at any age, in any country.</p></div>`));
-  wrap.append(handler("I'm Pip. I'll brief you one case at a time. Five minutes a day is enough."));
-  wrap.append(go("Start briefing",true,()=>{ob.step=1;renderOnboarding()},"coral"));
+  wrap.append(h(`<div class="ob-hero"><div class="mono" style="color:var(--signal)">Red Flag Run</div><h1>Feel confident, not afraid, around new tech.</h1><p class="muted">Practise real scams safely, and always know what to do next. It's free, for anyone, anywhere.</p></div>`));
+  wrap.append(handler("I'm Pip. We'll take one short case at a time. It's only practice, so it's safe to try things."));
+  wrap.append(go("Let's start",true,()=>{ob.step=1;renderOnboarding()},"coral"));
  } else if(ob.step===1){
-  wrap.append(handler("Who's training? I'll pick the right cases."));
-  wrap.append(pick(Object.entries(AGES).map(([k,a])=>[k,a.em,a.label,a.sub]),ob.age,false,"Who's training",k=>{ob.age=k;renderOnboarding()}));
+  wrap.append(handler("Who is playing? I'll pick the right cases for you."));
+  wrap.append(pick(Object.entries(AGES).map(([k,a])=>[k,a.em,a.label,a.sub]),ob.age,false,"Who is playing",k=>{ob.age=k;renderOnboarding()}));
   wrap.append(go("Continue",!!ob.age,()=>{ob.step=2;renderOnboarding()}));
  } else if(ob.step===2){
-  wrap.append(handler("Where do you live? I'll show you who to call if something goes wrong."));
+  wrap.append(handler("Where do you live? I'll show you who to call if something feels off."));
   wrap.append(pick(Object.entries(REGIONS).map(([k,r])=>[k,r.flag,r.name]),ob.region,true,"Country",k=>{ob.region=k;renderOnboarding()}));
   wrap.append(go("Continue",!!ob.region,()=>{ob.step=3;renderOnboarding()}));
  } else {
-  wrap.append(handler("How much time each day? You can change this later."));
-  wrap.append(pick([[15,"☕","Light","1 case a day · 15 XP"],[30,"👟","Steady","2 cases a day · 30 XP"],[60,"🏆","Intense","4 cases a day · 60 XP"]],ob.goal,false,"Daily goal",k=>{ob.goal=k;renderOnboarding()}));
+  wrap.append(handler("How much would you like to do? You can change this later."));
+  wrap.append(pick([[15,"☕","Light","1 case a day"],[30,"👟","Steady","2 cases a day"],[60,"🏆","Intense","4 cases a day"]],ob.goal,false,"Daily goal",k=>{ob.goal=k;renderOnboarding()}));
   wrap.append(go("Open my first case",true,()=>{Object.assign(S,{onboarded:true,age:ob.age,region:ob.region,goal:ob.goal,large:!!AGES[ob.age].large,team:!!AGES[ob.age].team});save();applyPrefs();const c=currentLesson();startLesson(c.u,c.i)},"coral"));
  }
  app.append(wrap);
@@ -633,6 +635,7 @@ function dossierEl(uid,no,cur){
 }
 function renderLearn(){
  const cur=currentLesson();
+ app.append(h(`<p class="vision"><b>Feel confident, not afraid, around new tech.</b> Practise real scams safely, and always know what to do next.</p>`));
  if(cur){
   const U=UNITS[cur.u],L=U.lessons[cur.i],no=String(pathUnits().indexOf(cur.u)+1).padStart(2,"0");
   const card=h(`<section class="next"><div class="tape" aria-hidden="true">RED FLAG · RED FLAG · RED FLAG</div><div class="mono">Next case · ${no}-${cur.i+1}</div><h1>${esc(L.name)}</h1><p>${esc(U.title)}: ${esc(U.sub)}</p></section>`);
@@ -695,7 +698,7 @@ function renderMe(){
  reset.onclick=()=>modal({mood:"sad",title:"Reset all progress?",body:"Your streak, XP and finished lessons will be cleared on this device.",primary:["Yes, reset","bad",()=>{S=Object.assign({},DEFAULT);save();applyPrefs();ob={step:0,age:null,region:null,goal:30};renderOnboarding()}],secondary:["Keep my progress",()=>{}]});
  app.append(reset);
  const pv=h(`<button class="btn ghost" style="margin-top:12px">Privacy & disclaimer</button>`);pv.onclick=()=>{sub="privacy";renderHome();window.scrollTo({top:0})};app.append(pv);
- app.append(h(`<div class="panel stack" style="margin-top:18px"><b>About this MVP</b><p class="muted small" style="margin:0">Red Flag Run aims to give everyone cyber security awareness, whatever their age and wherever they live. Lessons are built from public reports up to 29 Oct 2026.</p>
+ app.append(h(`<div class="panel stack" style="margin-top:18px"><b>About this MVP</b><p class="muted small" style="margin:0">Red Flag Run helps anyone, anywhere, feel confident rather than afraid around new tech, by practising real scams safely and always knowing what to do next. Lessons are built from public reports up to 29 Oct 2026.</p>
   <div class="small">${SOURCES.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>`).join(" · ")}</div></div>`));
 }
 

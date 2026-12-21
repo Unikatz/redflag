@@ -1,8 +1,8 @@
 # Red Flag Run: Android MVP
 
-**Vision:** cyber security awareness for everyone, regardless of age and where you are.
+**Vision:** help anyone, anywhere, feel confident rather than afraid around new tech, by practising real scams safely and always knowing what to do next.
 
-Red Flag Run is a case-file style learning game. Short daily lessons teach people to spot scams, from fake parcel texts to ransomware and nation-state cyber operations. Mascot: **Pip**, a little shield with a red flag.
+Red Flag Run is a case-file style learning game. Players practise real scams safely, in short cases. Store wording is in `STORE-LISTING.md`. Mascot: **Pip**, a little shield with a red flag.
 
 ---
 
