@@ -24,7 +24,7 @@ No API keys or backend are needed. The game runs fully offline. Fonts load from 
 | `MainActivity.kt` | A native WebView shell. It serves the game from a secure local origin so progress persists, handles edge-to-edge insets and the back button, and opens outside links in the browser |
 | `res/` | App name, theme and an adaptive launcher icon (Pip) |
 
-Progress is saved on the device: XP, streak, finished lessons and questions to look at again. Nothing is collected or sent anywhere.
+Progress is saved on the device: XP, streak, finished lessons, protections marked as done and questions to look at again. Nothing is collected or sent anywhere.
 
 To update the game content, edit `UNITS` in `index.html`. Every exercise is one line built with a small helper (`C`, `P`, `F`, `M`, `O`).
 
@@ -39,6 +39,7 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 - "Good catch": calling a safe message a scam earns a small reward for being careful
 - Daily streak, XP, daily-goal ring, perfect-lesson bonus
 - Wrong answers come back at the end of the lesson and are saved for Practice
+- "Your next move" at the end of each case: one real protection, 5 minutes or less, with steps and a Done button
 - A celebration screen showing XP, accuracy and streak
 - Sound and haptic feedback (toggle in Profile)
 
@@ -83,6 +84,7 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 - [ ] Each of the 5 exercise types works and shows the right/wrong feedback panel
 - [ ] A miss says "Good try", names the red flag or clue, and the question comes back later in the case
 - [ ] Calling a safe message a scam says "Good catch" and adds 2 XP
+- [ ] Every case ends with "Your next move". Tapping Done saves it, and it stays done after a restart
 - [ ] Finishing a lesson unlocks the next node and updates XP, streak and daily goal
 - [ ] Switching the age track in Profile changes the path
 - [ ] Switching the country changes the Report tab and the country question

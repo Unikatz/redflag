@@ -230,6 +230,13 @@ select{font:inherit;font-weight:600;color:var(--ink);background:var(--sunk);bord
 .rows dt{color:var(--muted)} .rows dd{margin:0;font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums}
 .done-notes{display:grid;gap:4px;text-align:center}
 
+/* Your next move */
+.move{background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:16px;display:grid;gap:12px}
+.move h2{font-size:1.35rem} .move p{margin:0;text-align:center}
+.move.on{border-color:var(--safe)}
+.move-ok{display:flex;gap:10px;align-items:center;font-weight:700;background:var(--safe-bg);border-radius:12px;padding:10px 12px}
+.move-ok svg{width:22px;height:22px;flex:none;color:var(--safe)}
+
 /* Certificate */
 .field{font:inherit;font-weight:600;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
 .cert{position:relative;overflow:hidden;margin-top:14px;background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:20px 18px;display:grid;gap:10px}
@@ -493,7 +500,7 @@ async function loadFresh(){
 const KEY="redflagrun.app.v1";
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const dayDiff=(a,b)=>{const p=s=>{const[y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
-const newState=()=>({onboarded:false,age:"teens",region:"SG",goal:30,xp:0,streak:0,lastDay:null,daily:{day:"",xp:0},done:{},mistakes:[],large:false,sound:true,answered:0,correct:0,name:"",org:""});
+const newState=()=>({onboarded:false,age:"teens",region:"SG",goal:30,xp:0,streak:0,lastDay:null,daily:{day:"",xp:0},done:{},moves:{},mistakes:[],large:false,sound:true,answered:0,correct:0,name:"",org:""});
 // Reads saves from any earlier version. Retired fields (hearts, team) are dropped, broken ones fall back to defaults.
 function loadState(raw){
  const d=newState(),o=JSON.parse(raw);
@@ -531,6 +538,48 @@ const THREAT={basics:1,game:1,msgs:2,money:2,feeds:3,work:3,ransom:4,nation:5};
 const RANKS=[[0,"Rookie"],[40,"Spotter"],[100,"Analyst"],[180,"Investigator"],[280,"Sentinel"],[400,"Guardian"]];
 function rankOf(xp){let i=0;RANKS.forEach((r,k)=>{if(xp>=r[0])i=k});const nx=RANKS[i+1];return{name:RANKS[i][1],pct:nx?Math.round(100*(xp-RANKS[i][0])/(nx[0]-RANKS[i][0])):100,next:nx?nx[1]:null,need:nx?nx[0]-xp:0}}
 const caseNo=()=>UNITS[R.u]&&UNITS[R.u].fresh?"NEW-"+(R.li+1):String(pathUnits().indexOf(R.u)+1).padStart(2,"0")+"-"+(R.li+1);
+
+/* ---------- Your next move: one real protection at the end of each case (5 minutes or less) ---------- */
+const V=(title,mins,steps)=>({title,mins,steps});
+const MOVES={
+ longpass:V("Give your main email its own long password",5,["Open your email's settings and find Password or Security.","Pick four random words, like the example in this game but your own.","Save it in your phone's password manager, or write it down and keep it somewhere safe at home."]),
+ twostep:V("Turn on a second login check for your email",5,["Open your email's settings and find Security.","Look for \"2-step verification\" or \"two-factor\". Turn it on.","Choose an app or your phone as the second check.","Never read the code out to anyone, even if they say they're the bank."]),
+ updates:V("Turn on automatic updates",2,["Open Settings on your phone.","Search for \"update\".","Turn on automatic updates. If an update is waiting, start it tonight while the phone charges."]),
+ bank:V("Save your bank's real phone number",2,["Find the number printed on the back of your bank card.","Save it in your contacts as \"My bank (real)\".","If a call or text ever worries you, hang up and call this number."]),
+ helpline:{mins:2,get title(){return S.region==="GL"?"Know who to call about a scam":"Save your country's scam help contact"},get steps(){return S.region==="GL"?["Find your local police's official number or website.","Save it in your contacts as \"Scam help\".","Tell one person at home where to find it."]:[`Open your contacts and add a new one called "Scam help".`,`Put in: ${REGIONS[S.region].short}. You can check it any time in the Report tab.`,"Tell one person at home that it's there."]}},
+ safeword:V("Agree a family safe word",3,["Pick a word or short phrase that strangers couldn't guess from your posts.","Tell your family in person or on a call you made yourself.","Agree the rule: if someone calls asking for money, ask for the word, then hang up and call back."]),
+ alerts:V("Turn on payment alerts in your bank app",4,["Open your bank's official app yourself, not from a link.","Find Notifications or Alerts in the settings.","Turn on alerts for every payment, or for the smallest amount it allows."]),
+ limit:V("Lower your daily transfer limit",4,["Open your bank's official app yourself, not from a link.","Find Transfer limits or Payment limits in the settings.","Set it to an amount you really use in a day. You can raise it later when you need to."]),
+ devices:V("Check where your account is logged in",4,["Open the settings of the app you use most.","Find \"Devices\", \"Linked devices\" or \"Where you're logged in\".","Log out of anything you don't know or don't use."]),
+ profile:V("Choose who can see your posts",4,["Open the social app you use most and go to Privacy settings.","Set your posts to friends only, or make the account private.","Hide your birthday, phone number and school or workplace."]),
+ callback:V("Set a call-back rule for payments at work",5,["Pick one rule: new bank details are always checked by phone.","Use the number already in your records, never the one in the message.","Tell the person you work with most, so you both follow it."]),
+ workreport:V("Find out how to report a strange message at work",3,["Ask your manager or IT where strange emails should go.","Save that contact where you can find it fast.","Tell a colleague too. Reporting early helps everyone, even if you already clicked."]),
+ backup:V("Start a backup of your photos and files",5,["Open Settings on your phone and search for \"backup\".","Turn on automatic backup.","For files you can't lose, plan a second copy on a drive you keep unplugged."]),
+ router:V("Check that your home Wi-Fi updates itself",5,["Open the app or web page for your Wi-Fi box. The address is often on its label.","Look for \"update\" or \"firmware\" and turn on automatic updates.","If you can't find it, ask your internet provider to check for you."]),
+ k_adult:V("Pick your trusted adult",2,["Think of a grown-up you can tell anything to.","Tell them: \"If something online feels weird, I'll come to you.\"","Ask them to say yes, and that you won't be in trouble."]),
+ k_pass:V("Make a silly secret password",5,["Ask a parent or guardian to help.","Pick four silly words that don't go together. Make up your own.","Change your game password to it. Only you and your grown-up should know it."]),
+ k_chat:V("Check who can message you in your game",4,["Sit with a parent or guardian and open the game's settings.","Find Chat or Privacy.","Choose \"friends only\" or turn chat off."]),
+ k_word:V("Make a family secret word",3,["Ask your family to pick a word only you all know.","Don't share it online or with friends.","If someone says \"your mum sent me\", ask for the word. No word? Go to a trusted adult."])
+};
+// Best protection for each case. If it's already on, the next one still to do is offered.
+const MOVE_FOR={"basics:0":["twostep","longpass"],"basics:1":["updates","bank"],"msgs:0":["safeword","helpline"],"msgs:1":["bank","helpline"],"money:0":["alerts"],"money:1":["limit"],
+ "feeds:0":["profile"],"feeds:1":["devices"],"work:0":["callback"],"work:1":["workreport"],"ransom:0":["backup"],"ransom:1":["workreport","backup"],"nation:0":["router"],"nation:1":["updates","router"]};
+const MOVE_FOR_KIDS={"basics:0":["k_pass"],"basics:1":["k_adult"],"game:0":["k_chat"],"game:1":["k_adult"],"msgs:0":["k_word"],"msgs:1":["k_adult"],"feeds:0":["k_chat"],"feeds:1":["k_pass"]};
+function moveFor(key){
+ const kids=S.age==="kids",first=(kids?MOVE_FOR_KIDS:MOVE_FOR)[key]||[];
+ const skip=S.age==="teens"?["callback","workreport"]:[]; // office-only moves
+ const rest=kids?["k_adult","k_word","k_pass","k_chat"]:["helpline","twostep","safeword","bank","updates","devices","longpass","alerts","profile","backup"];
+ const all=[...new Set([...first,...rest])].filter(id=>!skip.includes(id));
+ return all.find(id=>!S.moves[id])||all[0];
+}
+function moveCard(id){
+ const m=MOVES[id],already=!!S.moves[id],card=h(`<section class="move" aria-label="Your next move"></section>`);
+ const draw=focus=>{const on=!!S.moves[id];card.classList.toggle("on",on);
+  card.innerHTML=`<div class="mono">Your next move · about ${m.mins} minutes</div><h2>${esc(m.title)}</h2><ol class="steps">${m.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+   ${on?`<div class="move-ok" role="status">${I.check}<span>${already?"You've already done this one. You could show someone else how.":"Done. That's one more real protection on."}</span></div><button class="btn ghost">Not done yet? Undo</button>`:`<button class="btn">Done</button><p class="muted small">No time now? That's fine. You'll find it again when you replay this case.</p>`}`;
+  const b=card.querySelector("button");b.onclick=()=>{if(S.moves[id])delete S.moves[id];else{S.moves[id]=today();tone(true);vibrate(20)}save();draw(true)};if(focus)b.focus({preventScroll:true})};
+ draw();return card;
+}
 
 /* ---------- Icons + mascot ---------- */
 const I={
@@ -699,7 +748,7 @@ function renderMe(){
  p.append(sw("Sound effects",S.sound,v=>{S.sound=v;save();renderHome()}));
  app.append(p);
  const reset=h(`<button class="btn ghost" style="margin-top:14px;color:var(--bad)">Reset progress</button>`);
- reset.onclick=()=>modal({mood:"sad",title:"Reset all progress?",body:"Your streak, XP and finished lessons will be cleared on this device.",primary:["Yes, reset","bad",()=>{S=newState();save();applyPrefs();ob={step:0,age:null,region:null,goal:30};renderOnboarding()}],secondary:["Keep my progress",()=>{}]});
+ reset.onclick=()=>modal({mood:"sad",title:"Reset all progress?",body:"Your closed cases, protections and settings will be cleared on this device.",primary:["Yes, reset","bad",()=>{S=newState();save();applyPrefs();ob={step:0,age:null,region:null,goal:30};renderOnboarding()}],secondary:["Keep my progress",()=>{}]});
  app.append(reset);
  const pv=h(`<button class="btn ghost" style="margin-top:12px">Privacy & disclaimer</button>`);pv.onclick=()=>{sub="privacy";renderHome();window.scrollTo({top:0})};app.append(pv);
  app.append(h(`<div class="panel stack" style="margin-top:18px"><b>About this MVP</b><p class="muted small" style="margin:0">Red Flag Run helps anyone, anywhere, feel confident rather than afraid around new tech, by practising real scams safely and always knowing what to do next. Lessons are built from public reports up to 29 Oct 2026.</p>
@@ -910,6 +959,8 @@ function finish(){
   </div>
   ${notes.length?`<div class="done-notes">${notes.map(n=>`<p class="muted" style="margin:0">${esc(n)}</p>`).join("")}</div>`:""}
  </section>`));
+ if(R.mode==="lesson")app.querySelector(".done-screen .report").before(moveCard(moveFor(lessonKey(R.u,R.li))));
+ window.scrollTo({top:0});
  const foot=h(`<div class="footer"><div class="footer-in"></div></div>`);
  const nxt=currentLesson();
  if(R.mode==="lesson"&&!nxt){const c=h(`<button class="btn coral">View my certificate</button>`);c.onclick=()=>{R=null;sub="cert";tab="me";renderHome()};foot.firstChild.append(c)}

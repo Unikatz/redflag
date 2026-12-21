@@ -2,7 +2,7 @@
 
 **Help anyone, anywhere, feel confident rather than afraid around new tech, by practising real scams safely and always knowing what to do next.**
 
-Red Flag Run is a free learning game. Players work through short *cases* built from real scam reports, such as fake parcel texts, fake friends and fake videos. The goal is that every player leaves a case more confident, not just with a higher score. There are no ads, no tracking and no accounts. Progress stays on the device.
+Red Flag Run is a free learning game. Players work through short *cases* built from real scam reports, such as fake parcel texts, fake friends and fake videos. Every case ends with "Your next move": one real protection that takes 5 minutes or less. The goal is that every player leaves a case more confident, not just with a higher score. There are no ads, no tracking and no accounts. Progress stays on the device.
 
 ## What's in this repo
 
