@@ -237,6 +237,10 @@ select{font:inherit;font-weight:600;color:var(--ink);background:var(--sunk);bord
 .move-ok{display:flex;gap:10px;align-items:center;font-weight:700;background:var(--safe-bg);border-radius:12px;padding:10px 12px}
 .move-ok svg{width:22px;height:22px;flex:none;color:var(--safe)}
 
+/* Confidence pulse */
+.pulse{padding-block:24px 32px;display:grid;gap:14px} .pulse .ex-q,.pulse p{margin:0} .pulse .handler p{margin-top:4px}
+.pulse-n{font-family:var(--mono);font-weight:600}
+
 /* Certificate */
 .field{font:inherit;font-weight:600;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
 .cert{position:relative;overflow:hidden;margin-top:14px;background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:20px 18px;display:grid;gap:10px}
@@ -493,14 +497,14 @@ async function loadFresh(){
  const urls=[meta&&meta.content,"content/fresh.json"].filter(Boolean);
  for(const u of urls){if(FRESH)break;try{const r=await fetch(u,{cache:"no-cache"});if(r.ok)installFresh(await r.json())}catch(e){}}
  if(!FRESH){const el=document.getElementById("fresh-seed");if(el)try{installFresh(JSON.parse(el.textContent))}catch(e){}}
- if(FRESH&&S.onboarded&&!R&&tab==="learn"&&!sub&&!document.querySelector(".scrim"))renderHome();
+ if(FRESH&&S.onboarded&&!R&&tab==="learn"&&!sub&&!document.querySelector(".scrim,.done-screen,.pulse"))renderHome();
 }
 
 /* ---------- State ---------- */
 const KEY="redflagrun.app.v1";
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const dayDiff=(a,b)=>{const p=s=>{const[y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
-const newState=()=>({onboarded:false,age:"teens",region:"SG",goal:30,xp:0,streak:0,lastDay:null,daily:{day:"",xp:0},done:{},moves:{},mistakes:[],large:false,sound:true,answered:0,correct:0,name:"",org:""});
+const newState=()=>({onboarded:false,age:"teens",region:"SG",goal:30,xp:0,streak:0,lastDay:null,daily:{day:"",xp:0},done:{},moves:{},pulse:[],pulseDue:false,mistakes:[],large:false,sound:true,answered:0,correct:0,name:"",org:""});
 // Reads saves from any earlier version. Retired fields (hearts, team) are dropped, broken ones fall back to defaults.
 function loadState(raw){
  const d=newState(),o=JSON.parse(raw);
@@ -748,7 +752,7 @@ function renderMe(){
  p.append(sw("Sound effects",S.sound,v=>{S.sound=v;save();renderHome()}));
  app.append(p);
  const reset=h(`<button class="btn ghost" style="margin-top:14px;color:var(--bad)">Reset progress</button>`);
- reset.onclick=()=>modal({mood:"sad",title:"Reset all progress?",body:"Your closed cases, protections and settings will be cleared on this device.",primary:["Yes, reset","bad",()=>{S=newState();save();applyPrefs();ob={step:0,age:null,region:null,goal:30};renderOnboarding()}],secondary:["Keep my progress",()=>{}]});
+ reset.onclick=()=>modal({mood:"sad",title:"Reset all progress?",body:"Your closed cases, protections, answers and settings will be cleared on this device.",primary:["Yes, reset","bad",()=>{S=newState();save();applyPrefs();ob={step:0,age:null,region:null,goal:30};renderOnboarding()}],secondary:["Keep my progress",()=>{}]});
  app.append(reset);
  const pv=h(`<button class="btn ghost" style="margin-top:12px">Privacy & disclaimer</button>`);pv.onclick=()=>{sub="privacy";renderHome();window.scrollTo({top:0})};app.append(pv);
  app.append(h(`<div class="panel stack" style="margin-top:18px"><b>About this MVP</b><p class="muted small" style="margin:0">Red Flag Run helps anyone, anywhere, feel confident rather than afraid around new tech, by practising real scams safely and always knowing what to do next. Lessons are built from public reports up to 29 Oct 2026.</p>
@@ -808,6 +812,27 @@ function modal({mood,title,body,primary,secondary}){
  document.body.append(m);s.querySelector("button")?.focus();
 }
 
+/* ---------- Confidence pulse: one question before the first case and after every 5th case closed ---------- */
+const PULSE_EVERY=5;
+const PULSE_SCALE=[[1,"Not at all"],[2,"A little"],[3,"Partly"],[4,"Mostly"],[5,"Completely"]];
+const closedCount=()=>Object.keys(S.done).length;
+const pulseNeeded=()=>S.pulseDue||(!S.pulse.length&&!closedCount());
+// Runs next() straight away, or after the question when one is due.
+function withPulse(next){if(pulseNeeded())renderPulse(next);else next()}
+function renderPulse(next){
+ let score=null;app.innerHTML="";R=null;
+ const first=!closedCount();
+ const log=v=>{S.pulse.push({day:today(),score:v,cases:closedCount(),moves:Object.keys(S.moves).length});S.pulseDue=false;save();next()};
+ const sec=h(`<section class="pulse slide"><div class="handler">${pip("happy",52)}<div><div class="mono">One quick question</div><p>${first?"Before we start, how do you feel about this?":"You've closed a few more cases. How do you feel about this now?"}</p></div></div>
+  <h1 class="ex-q" id="pulse-q">“I know what to do if something feels off.”</h1><div class="choices" role="group" aria-labelledby="pulse-q"></div>
+  <p class="muted small">There's no right answer. It stays on this device.</p></section>`);
+ const go=h(`<button class="btn" disabled>Continue</button>`),skip=h(`<button class="btn ghost">Skip this question</button>`);
+ PULSE_SCALE.forEach(([v,l])=>{const b=h(`<button class="choice" aria-pressed="false"><span class="em pulse-n">${v}</span><span>${l}</span><span class="dot"></span></button>`);
+  b.onclick=()=>{score=v;sec.querySelectorAll(".choice").forEach(c=>c.setAttribute("aria-pressed",c===b));go.disabled=false};sec.querySelector(".choices").append(b)});
+ go.onclick=()=>{if(score)log(score)};skip.onclick=()=>log(null);
+ sec.append(go,skip);app.append(sec);window.scrollTo({top:0});
+}
+
 /* ---------- Lesson engine ---------- */
 let R=null; // run: {mode, unit, li, queue, total, cleared, wrong, earned}
 function regionExercise(){
@@ -819,6 +844,7 @@ function regionExercise(){
 }
 function prep(ex,id){let base=ex.t==="region"?regionExercise():(ex.sgOnly&&S.region!=="SG"?ex.alt:ex);const src=base===ex?(SRCMAP[id]?SRC[SRCMAP[id]]:(ex.source||null)):null;return Object.assign({},base,{id,src})}
 function startLesson(u,li){
+ if(pulseNeeded()){renderPulse(()=>startLesson(u,li));return}
  const ex=UNITS[u].lessons[li].ex.map((e,i)=>prep(e,`${u}:${li}:${i}`));
  R={mode:"lesson",u,li,queue:ex,total:ex.length,cleared:0,wrong:0,firstTry:0,catches:0,seen:new Set()};
  renderEx();
@@ -933,7 +959,7 @@ function finish(){
  const perfect=R.wrong===0,acc=Math.round(100*R.firstTry/R.total);
  const earned=(R.mode==="lesson"?(S.done[lessonKey(R.u,R.li)]?5:10)+(perfect?5:0):10)+R.catches*GOOD_CATCH;
  const before=rankOf(S.xp);
- if(R.mode==="lesson")S.done[lessonKey(R.u,R.li)]={acc};
+ if(R.mode==="lesson"){const k=lessonKey(R.u,R.li),isNew=!S.done[k];S.done[k]={acc};if(isNew&&closedCount()%PULSE_EVERY===0)S.pulseDue=true}
  S.xp+=earned;
  const t=today();if(S.daily.day!==t)S.daily={day:t,xp:0};S.daily.xp+=earned;
  let streakUp=false;if(S.lastDay!==t){S.streak=(S.lastDay&&dayDiff(S.lastDay,t)===1)?S.streak+1:1;S.lastDay=t;streakUp=true}
@@ -963,9 +989,9 @@ function finish(){
  window.scrollTo({top:0});
  const foot=h(`<div class="footer"><div class="footer-in"></div></div>`);
  const nxt=currentLesson();
- if(R.mode==="lesson"&&!nxt){const c=h(`<button class="btn coral">View my certificate</button>`);c.onclick=()=>{R=null;sub="cert";tab="me";renderHome()};foot.firstChild.append(c)}
+ if(R.mode==="lesson"&&!nxt){const c=h(`<button class="btn coral">View my certificate</button>`);c.onclick=()=>withPulse(()=>{R=null;sub="cert";tab="me";renderHome()});foot.firstChild.append(c)}
  if(R.mode==="lesson"&&nxt){const b=h(`<button class="btn coral">Open next case</button>`);b.onclick=()=>startLesson(nxt.u,nxt.i);foot.firstChild.append(b)}
- const back=h(`<button class="btn ghost">Back to cases</button>`);back.onclick=()=>{R=null;tab="learn";renderHome();window.scrollTo({top:0})};foot.firstChild.append(back);
+ const back=h(`<button class="btn ghost">Back to cases</button>`);back.onclick=()=>withPulse(()=>{R=null;tab="learn";renderHome();window.scrollTo({top:0})});foot.firstChild.append(back);
  app.append(foot);
  R=null;
 }
@@ -974,7 +1000,7 @@ function finish(){
 window.rfrBack=function(){
  const m=document.querySelector(".scrim");if(m){m.remove();return true}
  if(R){quitLesson();return true}
- if(document.querySelector(".done-screen")){tab="learn";renderHome();return true}
+ if(document.querySelector(".done-screen,.pulse")){tab="learn";renderHome();return true}
  if(!S.onboarded&&ob.step>0){ob.step--;renderOnboarding();return true}
  if(sub){sub=null;renderHome();return true}
  if(S.onboarded&&tab!=="learn"){tab="learn";renderHome();return true}
