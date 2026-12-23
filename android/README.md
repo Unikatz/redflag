@@ -24,7 +24,7 @@ No API keys or backend are needed. The game runs fully offline. Fonts load from 
 | `MainActivity.kt` | A native WebView shell. It serves the game from a secure local origin so progress persists, handles edge-to-edge insets and the back button, and opens outside links in the browser |
 | `res/` | App name, theme and an adaptive launcher icon (Pip) |
 
-Progress is saved on the device: XP, streak, finished lessons, protections marked as done, confidence answers and questions to look at again. Nothing is collected or sent anywhere.
+Progress is saved on the device: finished lessons, points per case, the player's chosen "why", how-sure totals, protections marked as done, confidence answers and questions to look at again. Nothing is collected or sent anywhere.
 
 To update the game content, edit `UNITS` in `index.html`. Every exercise is one line built with a small helper (`C`, `P`, `F`, `M`, `O`).
 
@@ -33,15 +33,16 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 ## What's in the MVP
 
 **Learning loop (Duolingo-style)**
-- Onboarding: choose an age group, country and daily goal
+- Onboarding: choose an age group, country and what matters most to you ("Choose your why")
 - Lesson path of units and lessons, which unlock in order with a START marker
 - Blame-free feedback. A miss costs nothing, names the red flag and comes back for a second look
 - "Good catch": calling a safe message a scam earns a small reward for being careful
-- Daily streak, XP, daily-goal ring, perfect-lesson bonus
+- Points live inside a case only (with a perfect-case bonus). No streaks, ranks, daily goals or leaderboards
 - Wrong answers come back at the end of the lesson and are saved for Practice
 - "Your next move" at the end of each case: one real protection, 5 minutes or less, with steps and a Done button
 - Confidence pulse: "I know what to do if something feels off" (1 to 5) before the first case and after every 5th case closed. Players can skip it
-- A celebration screen showing XP, accuracy and streak
+- A case report showing points for this case and answers right first time
+- My safety tab: the player's why, a Safety map that lights up as real protections are switched on, and a Gut-feel compass ("when you felt sure, you were right 8 times out of 10")
 - Sound and haptic feedback (toggle in Profile)
 
 **5 exercise types**
@@ -84,10 +85,11 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 - [ ] First launch shows onboarding. Finishing it starts lesson 1 straight away
 - [ ] Each of the 5 exercise types works and shows the right/wrong feedback panel
 - [ ] A miss says "Good try", names the red flag or clue, and the question comes back later in the case
-- [ ] Calling a safe message a scam says "Good catch" and adds 2 XP
+- [ ] Calling a safe message a scam says "Good catch" and adds 2 points to the case
 - [ ] The confidence question shows before the first case and after the 5th case closed, and not in between
 - [ ] Every case ends with "Your next move". Tapping Done saves it, and it stays done after a restart
-- [ ] Finishing a lesson unlocks the next node and updates XP, streak and daily goal
+- [ ] Finishing a lesson unlocks the next case. No streak, rank or total XP shows anywhere outside the case report
+- [ ] On a first try, "Not sure / A hunch / Sure" locks in the answer, and the Gut-feel compass in My safety counts it
 - [ ] Switching the age track in Profile changes the path
 - [ ] Switching the country changes the Report tab and the country question
 - [ ] Large text works for seniors. Dark mode follows the phone setting
@@ -103,9 +105,9 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 1. **Live content feed.** A small backend pulls scam alerts (ScamShield, police, CISA, national CERTs) and turns them into a "daily drop" lesson
 2. **Languages.** Start with Malay, Tagalog, Hindi, Tamil and Chinese. The content is already separated from the code, so this is mainly translation and review
 3. **More countries and local examples,** such as local banks, delivery firms and payment apps
-4. **Daily reminder notifications** to protect streaks
-5. **Family mode.** A parent or grandchild links accounts and sees each other's streaks
-6. **Leagues and friends.** Weekly XP leaderboards
+4. **Weekly seasons.** Each week's cases form a season you can join any time; past seasons stay open (no streaks or reminders)
+5. **Circle of care.** People you've shared a case or set up a safe word with (no leaderboards)
+6. **Field notebook and Then and now** from the vision refresh
 7. **Accounts and cloud sync,** so progress moves between phones
 8. **Accessibility pass:** screen-reader testing, colour-blind check and voice-over mode for seniors
 9. **Content review by experts** in each country before public launch

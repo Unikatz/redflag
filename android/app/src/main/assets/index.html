@@ -10,7 +10,7 @@
 <style>:root{color-scheme:light}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <style>
-/* Layout: case-file dossiers, not a game map. Sticky status strip (rank, streak, daily ring), Android-style bottom nav; lessons are full-screen with a fixed verdict bar. */
+/* Layout: case-file dossiers, not a game map. Sticky status strip (country and the player's own "why"; no streak, rank or score), Android-style bottom nav; lessons are full-screen with a fixed verdict bar. */
 :root{
   --bg:#EEF1F6; --surface:#FFFFFF; --sunk:#E3E8F0; --ink:#161B33; --ink-2:#3346C8; --muted:#5B6380; --line:#CFD6E3;
   --signal:#FF5A36; --on-signal:#FFFFFF;
@@ -60,13 +60,10 @@ a{color:var(--ink-2)}
 .pill{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-weight:600;font-size:.85rem;padding:4px 4px;border-radius:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill svg{width:18px;height:18px;flex:none}
 .pill.region{font-family:var(--body);font-size:1.25rem;padding:2px 2px}
-.pill.streak{color:var(--signal)}
 .pill.mode{background:var(--ink);color:var(--bg);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px}
-.rank{flex:1;min-width:0;display:grid;gap:4px}
-.rank-l{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rank-bar{display:block;height:5px;border-radius:3px;background:var(--sunk);overflow:hidden;max-width:120px}
-.rank-bar i{display:block;height:100%;background:var(--amber)}
-.ring{width:24px;height:24px}
+.why-chip{flex:1;min-width:0;text-align:left;display:grid;gap:1px;padding:2px 4px;border-radius:8px}
+.why-chip .mono{font-size:.62rem}
+.why-chip b{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Next case */
 .vision{margin:16px 2px 0;color:var(--muted)} .vision b{color:var(--ink)}
@@ -267,7 +264,33 @@ select{font:inherit;font-weight:600;color:var(--ink);background:var(--sunk);bord
 .slide{animation:slide .22s ease-out}
 @keyframes slide{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:380px){.ex-q{font-size:1.3rem}.tile{font-size:.85rem}.rank-l{font-size:.85rem}}
+/* Confidence view: Choose your why, Safety map, Gut-feel compass */
+.why-now{background:var(--hero);color:var(--hero-ink);border-radius:18px;padding:16px;display:grid;gap:6px;margin-top:16px}
+.why-now .mono{color:inherit;opacity:.7} .why-now h2{font-size:1.45rem} .why-now p{margin:0;opacity:.8}
+.why-now button{justify-self:start;color:inherit;text-decoration:underline;font-weight:700;padding:2px 0}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.area{display:grid;gap:2px;text-align:left;padding:12px;border-radius:14px;border:1.5px dashed var(--line);background:var(--surface);position:relative}
+.area .em{font-size:1.5rem;line-height:1;filter:grayscale(1);opacity:.55}
+.area b{line-height:1.2} .area small{color:var(--muted);font-size:.8rem}
+.area.some{border-style:solid;border-color:var(--safe)}
+.area.all{border-style:solid;border-color:var(--safe);background:var(--safe-bg)}
+.area.some .em,.area.all .em{filter:none;opacity:1}
+.area.mine::after{content:"Your why";position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:.58rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--tape);color:var(--tape-ink);padding:2px 6px;border-radius:4px}
+.area[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--ink)}
+.area-d{grid-column:1/-1;display:grid;gap:8px;padding:12px;border-radius:14px;background:var(--sunk)}
+.area-d ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.area-d li{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.area-d li > span{display:flex;gap:8px;align-items:center;min-width:0}
+.area-d li svg{width:18px;height:18px;flex:none;color:var(--safe)}
+.area-d .copy{white-space:nowrap}
+.gut-q{text-align:center}
+.gut{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gut .btn{padding-inline:.4rem;font-size:.95rem}
+.compass{display:grid;gap:10px}
+.compass-row{display:grid;gap:4px}
+.compass-row .bar{height:8px;border-radius:4px;background:var(--sunk);overflow:hidden}
+.compass-row .bar i{display:block;height:100%;background:var(--safe)}
+@media (max-width:380px){.ex-q{font-size:1.3rem}.tile{font-size:.85rem}.why-chip b{font-size:.85rem}}
 </style>
 </head><body>
 <div class="app" id="app"></div>
@@ -503,23 +526,22 @@ async function loadFresh(){
 /* ---------- State ---------- */
 const KEY="redflagrun.app.v1";
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
-const dayDiff=(a,b)=>{const p=s=>{const[y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
-const newState=()=>({onboarded:false,age:"teens",region:"SG",goal:30,xp:0,streak:0,lastDay:null,daily:{day:"",xp:0},done:{},moves:{},pulse:[],pulseDue:false,mistakes:[],large:false,sound:true,answered:0,correct:0,name:"",org:""});
-// Reads saves from any earlier version. Retired fields (hearts, team) are dropped, broken ones fall back to defaults.
+const GUT_LEVELS=["unsure","hunch","sure"];
+// xp is still counted but never shown outside a case. why = what the player wants to protect. gut = [right, answered] for each gut feeling.
+const newState=()=>({onboarded:false,age:"teens",region:"SG",why:"",xp:0,done:{},moves:{},pulse:[],pulseDue:false,mistakes:[],gut:{unsure:[0,0],hunch:[0,0],sure:[0,0]},gutOn:true,large:false,sound:true,answered:0,correct:0,name:"",org:""});
+// Reads saves from any earlier version. Retired fields (hearts, team, streak, lastDay, daily, goal) are dropped, broken ones fall back to defaults.
 function loadState(raw){
  const d=newState(),o=JSON.parse(raw);
  if(!o||typeof o!=="object"||Array.isArray(o))return d;
  Object.keys(d).forEach(k=>{const v=o[k];if(v==null)return;if(d[k]===null||(typeof v===typeof d[k]&&Array.isArray(v)===Array.isArray(d[k])))d[k]=v});
  if(!AGES[d.age])d.age="teens";if(!REGIONS[d.region])d.region="GL";
- if(typeof d.lastDay!=="string")d.lastDay=null;
+ const g=d.gut;d.gut={};GUT_LEVELS.forEach(k=>{const v=g&&g[k];d.gut[k]=Array.isArray(v)&&v.length===2&&v.every(n=>Number.isInteger(n)&&n>=0)&&v[0]<=v[1]?v:[0,0]});
  return d;
 }
 let S=newState();
 try{const raw=localStorage.getItem(KEY);if(raw)S=loadState(raw)}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function applyPrefs(){document.documentElement.classList.toggle("large",!!S.large)}
-// Streak breaks silently if a day was missed.
-if(S.lastDay&&dayDiff(S.lastDay,today())>1){S.streak=0;save()}
 
 /* ---------- Helpers ---------- */
 const app=document.getElementById("app");
@@ -537,10 +559,8 @@ function tone(ok){if(!S.sound)return;try{actx=actx||new (window.AudioContext||wi
  if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.09)}else{o.frequency.setValueAtTime(392,t);o.frequency.setValueAtTime(440,t+.12)}
  o.type=ok?"triangle":"sine";g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(ok?.18:.07,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.start(t);o.stop(t+.3)}catch(e){}}
 
-/* ---------- Rank ---------- */
+/* ---------- Threat level and case numbers (no ranks: no single number is the headline) ---------- */
 const THREAT={basics:1,game:1,msgs:2,money:2,feeds:3,work:3,ransom:4,nation:5};
-const RANKS=[[0,"Rookie"],[40,"Spotter"],[100,"Analyst"],[180,"Investigator"],[280,"Sentinel"],[400,"Guardian"]];
-function rankOf(xp){let i=0;RANKS.forEach((r,k)=>{if(xp>=r[0])i=k});const nx=RANKS[i+1];return{name:RANKS[i][1],pct:nx?Math.round(100*(xp-RANKS[i][0])/(nx[0]-RANKS[i][0])):100,next:nx?nx[1]:null,need:nx?nx[0]-xp:0}}
 const caseNo=()=>UNITS[R.u]&&UNITS[R.u].fresh?"NEW-"+(R.li+1):String(pathUnits().indexOf(R.u)+1).padStart(2,"0")+"-"+(R.li+1);
 
 /* ---------- Your next move: one real protection at the end of each case (5 minutes or less) ---------- */
@@ -576,14 +596,49 @@ function moveFor(key){
  const all=[...new Set([...first,...rest])].filter(id=>!skip.includes(id));
  return all.find(id=>!S.moves[id])||all[0];
 }
-function moveCard(id){
+function moveCard(id,o={}){
  const m=MOVES[id],already=!!S.moves[id],card=h(`<section class="move" aria-label="Your next move"></section>`);
  const draw=focus=>{const on=!!S.moves[id];card.classList.toggle("on",on);
   card.innerHTML=`<div class="mono">Your next move · about ${m.mins} minutes</div><h2>${esc(m.title)}</h2><ol class="steps">${m.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
-   ${on?`<div class="move-ok" role="status">${I.check}<span>${already?"You've already done this one. You could show someone else how.":"Done. That's one more real protection on."}</span></div><button class="btn ghost">Not done yet? Undo</button>`:`<button class="btn">Done</button><p class="muted small">No time now? That's fine. You'll find it again when you replay this case.</p>`}`;
-  const b=card.querySelector("button");b.onclick=()=>{if(S.moves[id])delete S.moves[id];else{S.moves[id]=today();tone(true);vibrate(20)}save();draw(true)};if(focus)b.focus({preventScroll:true})};
+   ${on?`<div class="move-ok" role="status">${I.check}<span>${already?"You've already done this one. You could show someone else how.":"Done. That's one more real protection on."}</span></div><button class="btn ghost">Not done yet? Undo</button>`:`<button class="btn">Done</button><p class="muted small">${o.note||"No time now? That's fine. You'll find it again when you replay this case."}</p>`}`;
+  const b=card.querySelector("button");b.onclick=()=>{if(S.moves[id])delete S.moves[id];else{S.moves[id]=today();tone(true);vibrate(20)}save();draw(true);if(o.onChange)o.onChange()};if(focus)b.focus({preventScroll:true})};
  draw();return card;
 }
+
+/* ---------- Confidence view (from the vision refresh): Choose your why, Safety map, Gut-feel compass ---------- */
+// Choose your why: the player picks what matters to them. Their safety map is built around it. They can change it any time.
+const WHYS={
+ family:{em:"👪",title:"Protect my family",sub:"Parents, kids, the people I love",areas:["family","bank"]},
+ texts:{em:"📵",title:"Stop freezing at strange texts and calls",sub:"Know what to do in the moment",areas:["bank","family"]},
+ money:{em:"💰",title:"Keep my money safe",sub:"Bank, shopping and payments",areas:["bank","accounts"]},
+ accounts:{em:"🔐",title:"Keep my accounts mine",sub:"Email, social media and apps",areas:["accounts","social","phone"]},
+ work:{em:"💼",title:"Stay safe at work, AI tools too",sub:"Email, payments and AI tools",areas:["work","ai","accounts"],ages:["teens","adults","work"]},
+ games:{em:"🎮",title:"Play games safely",sub:"Keep my game account mine",areas:["game","grownup"],ages:["kids"]},
+ tell:{em:"🙋",title:"Know when to tell a grown-up",sub:"So nothing feels scary alone",areas:["grownup","kfamily"],ages:["kids"]}
+};
+const whyList=()=>Object.entries(WHYS).filter(([,w])=>S.age==="kids"?(w.ages||[]).includes("kids"):!w.ages||w.ages.includes(S.age));
+const myWhy=()=>whyList().some(([k])=>k===S.why)?WHYS[S.why]:null;
+// Safety map: each area of digital life lights up when a real protection in it is switched on ("Your next move" Done).
+const AREAS=[
+ {id:"accounts",em:"✉️",name:"Email and accounts",moves:["twostep","longpass","devices"]},
+ {id:"phone",em:"📱",name:"Phone",moves:["updates","backup"]},
+ {id:"bank",em:"🏦",name:"Bank and money",moves:["bank","alerts","limit"]},
+ {id:"family",em:"👪",name:"Family chat",moves:["safeword","helpline"]},
+ {id:"social",em:"💬",name:"Social media",moves:["profile"]},
+ {id:"work",em:"💼",name:"Work email",moves:["callback","workreport"],ages:["adults","work"]},
+ {id:"ai",em:"🤖",name:"AI tools",moves:["aitools"]},
+ {id:"home",em:"📶",name:"Home Wi-Fi",moves:["router"]},
+ {id:"game",em:"🎮",name:"Game account",moves:["k_pass","k_chat"],kids:true},
+ {id:"grownup",em:"🙋",name:"Trusted grown-up",moves:["k_adult"],kids:true},
+ {id:"kfamily",em:"👪",name:"Family",moves:["k_word"],kids:true}
+];
+function myAreas(){
+ const w=myWhy(),list=AREAS.filter(a=>!!a.kids===(S.age==="kids")&&(!a.ages||a.ages.includes(S.age))).map(a=>({...a,moves:a.moves.filter(id=>MOVES[id])})).filter(a=>a.moves.length);
+ return w?[...w.areas.map(id=>list.find(a=>a.id===id)).filter(Boolean),...list.filter(a=>!w.areas.includes(a.id))]:list;
+}
+// Gut-feel compass: before locking in, the player can say how sure they feel. Only first tries count.
+const GUT={unsure:"Not sure",hunch:"A hunch",sure:"Sure"};
+const GUT_MIN=3; // answers needed before a feeling gets a sentence
 
 /* ---------- Icons + mascot ---------- */
 const I={
@@ -621,7 +676,7 @@ function pip(mood="happy",size=110){
 }
 
 /* ---------- Onboarding ---------- */
-let ob={step:0,age:null,region:null,goal:30};
+let ob={step:0,age:null,region:null,why:null};
 function renderOnboarding(){
  app.innerHTML="";
  const wrap=h(`<section class="ob slide"></section>`);
@@ -643,26 +698,28 @@ function renderOnboarding(){
   wrap.append(pick(Object.entries(REGIONS).map(([k,r])=>[k,r.flag,r.name]),ob.region,true,"Country",k=>{ob.region=k;renderOnboarding()}));
   wrap.append(go("Continue",!!ob.region,()=>{ob.step=3;renderOnboarding()}));
  } else {
-  wrap.append(handler("How much would you like to do? You can change this later."));
-  wrap.append(pick([[15,"☕","Light","1 case a day"],[30,"👟","Steady","2 cases a day"],[60,"🏆","Intense","4 cases a day"]],ob.goal,false,"Daily goal",k=>{ob.goal=k;renderOnboarding()}));
-  wrap.append(go("Open my first case",true,()=>{Object.assign(S,{onboarded:true,age:ob.age,region:ob.region,goal:ob.goal,large:!!AGES[ob.age].large});save();applyPrefs();const c=currentLesson();startLesson(c.u,c.i)},"coral"));
+  wrap.append(handler(ob.age==="kids"?"What would you like to get better at? You can change it later.":"What matters most to you? Pick one. You can change it any time."));
+  const ws=Object.entries(WHYS).filter(([,w])=>ob.age==="kids"?(w.ages||[]).includes("kids"):!w.ages||w.ages.includes(ob.age));
+  wrap.append(pick(ws.map(([k,w])=>[k,w.em,w.title,w.sub]),ob.why,false,"What matters to you",k=>{ob.why=k;renderOnboarding()}));
+  wrap.append(go("Open my first case",!!ob.why,()=>{Object.assign(S,{onboarded:true,age:ob.age,region:ob.region,why:ob.why,large:!!AGES[ob.age].large});save();applyPrefs();const c=currentLesson();startLesson(c.u,c.i)},"coral"));
  }
  app.append(wrap);
 }
 
 /* ---------- Home shell ---------- */
 let tab="learn",sub=null;
+// No streak, rank or score up here: the player's own "why" is the headline.
 function topbar(){
- const r=REGIONS[S.region],todayXp=S.daily.day===today()?S.daily.xp:0,pct=Math.min(1,todayXp/S.goal),C=2*Math.PI*9,rk=rankOf(S.xp);
- return h(`<header class="topbar">
+ const r=REGIONS[S.region],w=myWhy();
+ const t=h(`<header class="topbar">
   <button class="pill region" aria-label="Country: ${esc(r.name)}">${r.flag}</button>
-  <div class="rank" title="${rk.next?`${rk.need} XP to ${rk.next}`:"Top rank"}"><span class="rank-l">${rk.name}</span><span class="rank-bar"><i style="width:${rk.pct}%"></i></span></div>
-  <span class="pill streak" title="Days on watch">${I.flame}${S.streak}</span>
-  <span class="pill" title="Today: ${todayXp} of ${S.goal} XP"><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--sunk)" stroke-width="4"/><circle cx="12" cy="12" r="9" fill="none" stroke="var(--amber)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" transform="rotate(-90 12 12)"/></svg>${S.xp}</span>
+  <button class="why-chip"><span class="mono">${w?"My why":"Red Flag Run"}</span><b>${w?`${w.em} ${esc(w.title)}`:"Choose what matters to you"}</b></button>
  </header>`);
+ t.querySelector(".why-chip").onclick=()=>{tab="me";sub=null;renderHome();window.scrollTo({top:0})};
+ return t;
 }
 function navbar(){
- const items=[["learn","Cases",I.folder],["practice","Drills",I.target],["report","Report",I.flag],["me","Agent",I.badge]];
+ const items=[["learn","Cases",I.folder],["practice","Drills",I.target],["report","Report",I.flag],["me","My safety",I.shield]];
  const n=h(`<nav class="nav"><div class="nav-in"></div></nav>`);
  items.forEach(([k,l,ic])=>{const b=h(`<button ${tab===k?'aria-current="page"':""}><span class="ic">${ic}</span>${l}</button>`);b.onclick=()=>{tab=k;sub=null;renderHome();window.scrollTo({top:0})};n.firstChild.append(b)});
  return n;
@@ -684,7 +741,7 @@ function dossierEl(uid,no,cur){
  U.lessons.forEach((L,li)=>{
   const key=lessonKey(uid,li),done=S.done[key],open=isUnlocked(uid,li),isCur=!fresh&&cur&&cur.u===uid&&cur.i===li;
   const st=done?"closed":open?"open":"sealed";
-  const meta=done?`${L.ex.length} exercises · ${done.acc}% first try`:open?`${L.ex.length} exercises · +10 XP`:"Close the case before to unlock";
+  const meta=done?`${L.ex.length} exercises · ${done.acc}% first try`:open?`${L.ex.length} exercises`:"Close the case before to unlock";
   const item=h(`<li><button class="case ${st} ${isCur?"cur":""}" ${open?"":"disabled"}><span class="case-no">${fresh?"NEW-":no+"-"}${li+1}</span><span class="case-t">${esc(L.name)}<small>${meta}</small></span><span class="stamp">${done?"Closed":open?"Open":I.lock}</span></button></li>`);
   if(open)item.firstChild.onclick=()=>startLesson(uid,li);
   sec.querySelector(".cases").append(item);
@@ -699,7 +756,7 @@ function renderLearn(){
   const card=h(`<section class="next"><div class="tape" aria-hidden="true">RED FLAG · RED FLAG · RED FLAG</div><div class="mono">Next case · ${no}-${cur.i+1}</div><h1>${esc(L.name)}</h1><p>${esc(U.title)}: ${esc(U.sub)}</p></section>`);
   const b=h(`<button class="btn coral">${Object.keys(S.done).length?"Open case":"Start your first case"}</button>`);b.onclick=()=>startLesson(cur.u,cur.i);card.append(b);app.append(card);
  } else {
-  app.append(h(`<section class="next"><div class="mono">All cases closed</div><h1>Every dossier is closed.</h1><p>Keep your streak with Drills and new weekly cases, or switch track in Agent.</p></section>`));
+  app.append(h(`<section class="next"><div class="mono">All cases closed</div><h1>Every dossier is closed.</h1><p>Look again in Drills, try new weekly cases when they come, or switch track in My safety.</p></section>`));
  }
  if(FRESH&&UNITS[FRESH].audience.includes(S.age))app.append(dossierEl(FRESH,"NEW",cur));
  pathUnits().forEach((uid,ui)=>app.append(dossierEl(uid,String(ui+1).padStart(2,"0"),cur)));
@@ -732,14 +789,64 @@ function renderReport(){
  const ch=h(`<button class="btn ghost" style="margin-top:14px">Change country</button>`);ch.onclick=()=>{tab="me";renderHome()};app.append(ch);
 }
 
+let mapOpen=null; // safety map area shown open
+function whyPicker(onDone){
+ const list=h(`<div class="choices" role="group" aria-label="What matters to you"></div>`);
+ whyList().forEach(([k,w])=>{const b=h(`<button class="choice" aria-pressed="${S.why===k}"><span class="em">${w.em}</span><span>${esc(w.title)}<small>${esc(w.sub)}</small></span><span class="dot"></span></button>`);b.onclick=()=>{S.why=k;save();onDone()};list.append(b)});
+ return list;
+}
+function safetyMap(){
+ const wrap=h(`<div class="map"></div>`),w=myWhy(),areas=myAreas();
+ const tiles=[];
+ const refresh=()=>tiles.forEach(([a,b])=>{const on=a.moves.filter(id=>S.moves[id]).length;b.classList.toggle("some",on>0&&on<a.moves.length);b.classList.toggle("all",on===a.moves.length);
+  b.querySelector("small").textContent=on===a.moves.length?"All switched on":on?`${on} of ${a.moves.length} switched on`:"Nothing switched on yet";b.setAttribute("aria-label",`${a.name}: ${b.querySelector("small").textContent}`)});
+ const detail=a=>{const d=h(`<div class="area-d"><b>${a.em} ${esc(a.name)}</b><ul></ul></div>`);
+  a.moves.forEach(id=>{const on=!!S.moves[id],li=h(`<li><span>${on?I.check:"<span aria-hidden=\"true\">○</span>"}<span>${esc(MOVES[id].title)}</span></span>${on?"":`<button class="copy">Show me</button>`}</li>`);
+   if(!on)li.querySelector("button").onclick=()=>{d.querySelector("ul").replaceWith(moveCard(id,{note:"Take your time. It stays here for later.",onChange:refresh}))};d.querySelector("ul").append(li)});
+  return d};
+ areas.forEach(a=>{const b=h(`<button class="area ${w&&w.areas.includes(a.id)?"mine":""}" aria-expanded="${mapOpen===a.id}"><span class="em" aria-hidden="true">${a.em}</span><b>${esc(a.name)}</b><small></small></button>`);
+  b.onclick=()=>{mapOpen=mapOpen===a.id?null:a.id;wrap.replaceWith(safetyMap())};tiles.push([a,b]);wrap.append(b);
+  if(mapOpen===a.id){const i=areas.indexOf(a);wrap._after=i%2?b:null;wrap._d=detail(a);wrap._i=i}});
+ refresh();
+ if(wrap._d){const i=wrap._i,anchor=tiles[Math.min(tiles.length-1,i+(i%2?0:1))][1];anchor.after(wrap._d)}
+ wrap.refresh=refresh;
+ return wrap;
+}
+function compass(){
+ const rows={sure:"When you felt sure",hunch:"When you had a hunch",unsure:"When you weren't sure"};
+ const p=h(`<div class="panel compass"></div>`);
+ p.append(h(`<p class="muted small" style="margin:0">${S.gutOn?"Before you lock in an answer, say how sure you feel. Over time this shows how far you can trust your gut.":"The \"how sure do you feel?\" question is off. You can turn it on in Settings below."}</p>`));
+ ["sure","hunch","unsure"].forEach(k=>{const[r,n]=S.gut[k];
+  p.append(h(n>=GUT_MIN?`<div class="compass-row"><span>${rows[k]}, you were right <b>${r} time${r===1?"":"s"} out of ${n}</b>.</span><span class="bar" role="img" aria-label="${r} out of ${n}"><i style="width:${Math.round(100*r/n)}%"></i></span></div>`
+   :`<div class="compass-row muted small">${rows[k]}: ${n?`${n} answer${n===1?"":"s"} so far.`:"no answers yet."} A few more and you'll see a pattern.</div>`))});
+ const[sr,sn]=S.gut.sure,[ur,un]=S.gut.unsure,tips=[];
+ if(sn>=GUT_MIN&&sr/sn>=.8)tips.push("Your gut is worth listening to.");
+ if(un>=GUT_MIN&&ur/un>=.6)tips.push("You know more than you think, even when you feel unsure.");
+ if(sn>=GUT_MIN&&sr/sn<.6)tips.push("Feeling sure is a good moment to slow down and check once more.");
+ if(tips.length)p.append(h(`<p style="margin:0"><b>${esc(tips.join(" "))}</b></p>`));
+ return p;
+}
 function renderMe(){
- const lessons=Object.keys(S.done).length,acc=S.answered?Math.round(100*S.correct/S.answered):0;
- app.append(h(`<div class="row" style="margin-top:18px">${pip("happy",72)}<div><h2 style="font-size:1.5rem">Agent file</h2><div class="mono" style="margin-top:2px">Rank: ${rankOf(S.xp).name}</div><div class="muted small">${AGES[S.age].em} ${AGES[S.age].label} track · ${REGIONS[S.region].flag} ${esc(REGIONS[S.region].name)}</div></div></div>`));
+ const lessons=Object.keys(S.done).length,w=myWhy(),moves=myAreas().flatMap(a=>a.moves),on=moves.filter(id=>S.moves[id]).length;
+ app.append(h(`<div class="row" style="margin-top:18px">${pip("happy",72)}<div><h2 style="font-size:1.5rem">My safety</h2><div class="muted small">${AGES[S.age].em} ${AGES[S.age].label} track · ${REGIONS[S.region].flag} ${esc(REGIONS[S.region].name)}</div></div></div>`));
+ // Choose your why
+ const ws=h(`<section class="why-now"></section>`);
+ const drawWhy=edit=>{const cur=myWhy();ws.innerHTML="";
+  if(cur&&!edit){ws.append(h(`<div class="mono">My why</div>`),h(`<h2>${cur.em} ${esc(cur.title)}</h2>`),h(`<p>Your safety map puts this first. You can change it any time.</p>`));const c=h(`<button>Change</button>`);c.onclick=()=>drawWhy(true);ws.append(c)}
+  else{ws.append(h(`<div class="mono">My why</div>`),h(`<h2>What matters most to you?</h2>`),h(`<p>Pick one. Your safety map is built around it.</p>`),whyPicker(()=>{renderHome()}))}};
+ drawWhy(false);app.append(ws);
+ // Safety map
+ app.append(h(`<h2 class="section-h">Safety map</h2>`));
+ app.append(h(`<p class="muted small" style="margin:-4px 2px 10px">Each part of your digital life lights up when you switch on a real protection. Tap one to see what's in it.</p>`));
+ const map=safetyMap();app.append(map);
+ const nextId=moves.find(id=>!S.moves[id]);
+ if(nextId){app.append(h(`<h2 class="section-h">${w?"Next for your why":"A good next step"}</h2>`));app.append(moveCard(nextId,{note:"No time now? That's fine. It stays here for later.",onChange:()=>{const m=app.querySelector(".map");if(m&&m.refresh)m.refresh()}}))}
+ // Gut-feel compass
+ app.append(h(`<h2 class="section-h">Gut-feel compass</h2>`));
+ app.append(compass());
  app.append(h(`<div class="stats" style="margin-top:14px">
-  <div class="stat" style="color:var(--coral)">${I.flame}<div><b style="color:var(--ink)">${S.streak}</b><span>Days on watch</span></div></div>
-  <div class="stat" style="color:var(--sun-d)">${I.bolt}<div><b style="color:var(--ink)">${S.xp}</b><span>Total XP</span></div></div>
   <div class="stat" style="color:var(--good)">${I.check}<div><b style="color:var(--ink)">${lessons}/${allLessons().length}</b><span>Cases closed</span></div></div>
-  <div class="stat" style="color:var(--sky)">${I.star}<div><b style="color:var(--ink)">${acc}%</b><span>Accuracy</span></div></div></div>`));
+  <div class="stat" style="color:var(--safe)">${I.shield}<div><b style="color:var(--ink)">${on}/${moves.length}</b><span>Protections on</span></div></div></div>`));
  const cb=h(`<button class="btn coral" style="margin-top:14px">${lessons===allLessons().length?"View my certificate":"Certificate preview"}</button>`);cb.onclick=()=>{sub="cert";renderHome();window.scrollTo({top:0})};app.append(cb);
  app.append(h(`<h2 class="section-h">Settings</h2>`));
  const p=h(`<div class="panel" style="padding-block:4px"></div>`);
@@ -747,12 +854,12 @@ function renderMe(){
  const sw=(label,val,on)=>{const r=h(`<div class="setting"><span>${label}</span><button class="switch" role="switch" aria-checked="${!!val}" aria-label="${label}"></button></div>`);r.querySelector(".switch").onclick=()=>on(!val);return r};
  p.append(sel("age","Age track",Object.entries(AGES).map(([k,a])=>[k,`${a.label} (${a.sub})`]),S.age,v=>{S.age=v;save();renderHome()}));
  p.append(sel("region","Country",Object.entries(REGIONS).map(([k,r])=>[k,`${r.flag} ${r.name}`]),S.region,v=>{S.region=v;save();renderHome()}));
- p.append(sel("goal","Daily goal",[[15,"Casual · 15 XP"],[30,"Regular · 30 XP"],[60,"Serious · 60 XP"]],S.goal,v=>{S.goal=+v;save();renderHome()}));
+ p.append(sw("Ask how sure I feel",S.gutOn,v=>{S.gutOn=v;save();renderHome()}));
  p.append(sw("Large text",S.large,v=>{S.large=v;save();applyPrefs();renderHome()}));
  p.append(sw("Sound effects",S.sound,v=>{S.sound=v;save();renderHome()}));
  app.append(p);
  const reset=h(`<button class="btn ghost" style="margin-top:14px;color:var(--bad)">Reset progress</button>`);
- reset.onclick=()=>modal({mood:"sad",title:"Reset all progress?",body:"Your closed cases, protections, answers and settings will be cleared on this device.",primary:["Yes, reset","bad",()=>{S=newState();save();applyPrefs();ob={step:0,age:null,region:null,goal:30};renderOnboarding()}],secondary:["Keep my progress",()=>{}]});
+ reset.onclick=()=>modal({mood:"sad",title:"Reset all progress?",body:"Your closed cases, protections, answers and settings will be cleared on this device.",primary:["Yes, reset","bad",()=>{S=newState();save();applyPrefs();ob={step:0,age:null,region:null,why:null};renderOnboarding()}],secondary:["Keep my progress",()=>{}]});
  app.append(reset);
  const pv=h(`<button class="btn ghost" style="margin-top:12px">Privacy & disclaimer</button>`);pv.onclick=()=>{sub="privacy";renderHome();window.scrollTo({top:0})};app.append(pv);
  app.append(h(`<div class="panel stack" style="margin-top:18px"><b>About this MVP</b><p class="muted small" style="margin:0">Red Flag Run helps anyone, anywhere, feel confident rather than afraid around new tech, by practising real scams safely and always knowing what to do next. Lessons are built from public reports up to 29 Oct 2026.</p>
@@ -880,7 +987,12 @@ function renderEx(){
  body.append(h(`<h1 class="ex-q">${esc(ex.q==="Scam or legit?"?"Is this message a scam?":ex.q)}</h1>`));
  const foot=h(`<div class="footer"><div class="footer-in"><button class="btn" disabled id="check">Lock in answer</button></div></div>`);
  const check=foot.querySelector("#check");
- const ready=v=>{check.disabled=!v};
+ // Gut-feel compass: on a first try, the player locks in by saying how sure they feel.
+ const askGut=S.gutOn&&ex.t!=="match"&&!R.seen.has(ex.id),gutBtns=[];R.gutNow=null;
+ if(askGut){check.style.display="none";const g=h(`<div class="gut" role="group" aria-labelledby="gut-q"></div>`);
+  GUT_LEVELS.forEach(k=>{const b=h(`<button class="btn" disabled>${GUT[k]}</button>`);b.onclick=()=>{R.gutNow=k;check.click()};gutBtns.push(b);g.append(b)});
+  foot.firstChild.append(h(`<div class="gut-q mono" id="gut-q">Lock in: how sure do you feel?</div>`),g)}
+ const ready=v=>{check.disabled=!v;gutBtns.forEach(b=>b.disabled=!v)};
 
  if(ex.msg&&ex.t!=="flags")body.append(h(`<div class="msg"><div class="msg-h"><b>${esc(ex.msg.from)}</b><span>${esc(ex.msg.ch)}</span></div><div class="bubble">${esc(ex.msg.text)}</div></div>`));
 
@@ -932,10 +1044,12 @@ function renderEx(){
  app.append(body);app.append(foot);
 }
 
-const GOOD_CATCH=2; // XP for being careful with a message that turned out to be safe
+const GOOD_CATCH=2; // points for being careful with a message that turned out to be safe
 function feedback(ok,answerText,foot,careful){
  const ex=R.queue[0],bonus=careful&&!R.seen.has(ex.id);
  if(ex.t!=="match"){S.answered++;if(ok)S.correct++}
+ // Good catches (calling a safe message a scam) are careful, not wrong, so they don't count either way.
+ if(R.gutNow&&!careful&&S.gut[R.gutNow]){const g=S.gut[R.gutNow];g[1]++;if(ok)g[0]++}R.gutNow=null;
  if(ok){tone(true);vibrate(20)}else{tone(!!careful);vibrate(20)}
  if(ok){R.cleared++;if(!R.seen.has(ex.id))R.firstTry++;S.mistakes=S.mistakes.filter(id=>id!==ex.id);R.queue.shift()}
  else{if(careful){if(bonus)R.catches++}else R.wrong++;R.seen.add(ex.id);if(!S.mistakes.includes(ex.id))S.mistakes.push(ex.id);R.queue.push(R.queue.shift())}
@@ -944,7 +1058,7 @@ function feedback(ok,answerText,foot,careful){
  foot.className="footer slide "+(ok?"ok":"no");
  const stamp=ok?(ex.t==="spot"&&ex.a===0?"Scam spotted":ex.t==="spot"?"Cleared":ex.t==="flags"?"All flagged":ex.t==="match"?"Matched":"Good call"):careful?"Good catch":"Good try";
  // A miss never says "wrong". It names the red flag (or the clue) and says why it helps.
- const lead=ok?"":careful?`<p class="fb-lead"><b>${bonus?`+${GOOD_CATCH} XP for being careful.`:"Careful is good."}</b> This one was safe. It's always fine to stop and check.</p>`
+ const lead=ok?"":careful?`<p class="fb-lead"><b>${bonus?`+${GOOD_CATCH} points for being careful.`:"Careful is good."}</b> This one was safe. It's always fine to stop and check.</p>`
   :ex.t==="flags"?`<p class="fb-lead">${esc(answerText)}</p>`
   :ex.t==="spot"?`<p class="fb-lead"><b>The red flag to remember:</b> ${esc(ex.flag)}. Good to learn it here, where it's safe.</p>`
   :`<p class="fb-lead">${ex.t==="order"?"<b>An order that works:</b>":"<b>Safest choice:</b>"} ${esc(answerText)}${ex.flag?`<br><b>The clue to remember:</b> ${esc(ex.flag)}`:""}</p>`;
@@ -955,21 +1069,15 @@ function feedback(ok,answerText,foot,careful){
  foot.firstChild.append(next);next.focus({preventScroll:true});
 }
 
+// Points live inside a case: they show on this report and nowhere else. No streaks, ranks or daily goals.
 function finish(){
  const perfect=R.wrong===0,acc=Math.round(100*R.firstTry/R.total);
  const earned=(R.mode==="lesson"?(S.done[lessonKey(R.u,R.li)]?5:10)+(perfect?5:0):10)+R.catches*GOOD_CATCH;
- const before=rankOf(S.xp);
  if(R.mode==="lesson"){const k=lessonKey(R.u,R.li),isNew=!S.done[k];S.done[k]={acc};if(isNew&&closedCount()%PULSE_EVERY===0)S.pulseDue=true}
  S.xp+=earned;
- const t=today();if(S.daily.day!==t)S.daily={day:t,xp:0};S.daily.xp+=earned;
- let streakUp=false;if(S.lastDay!==t){S.streak=(S.lastDay&&dayDiff(S.lastDay,t)===1)?S.streak+1:1;S.lastDay=t;streakUp=true}
  save();
- const rk=rankOf(S.xp),goalHit=S.daily.xp>=S.goal&&S.daily.xp-earned<S.goal;
  const notes=[];
  if(R.catches)notes.push(`${R.catches} good catch${R.catches===1?"":"es"}: you stopped to check. That's the habit that keeps you safe.`);
- if(streakUp)notes.push(S.streak===1?"Day 1 on watch. Come back tomorrow to keep it going.":`${S.streak} days on watch in a row.`);
- if(goalHit)notes.push("Daily goal reached.");
- if(rk.name!==before.name)notes.push(`Promoted to ${rk.name}.`);
  const title=R.mode==="lesson"?UNITS[R.u].lessons[R.li].name:"Mixed drill";
  app.innerHTML="";
  app.append(h(`<section class="done-screen slide">
@@ -977,10 +1085,8 @@ function finish(){
   <div class="report">
    <div class="report-h">${pip("cheer",56)}<div><div class="mono">${R.mode==="lesson"?`Case report · ${caseNo()}`:"Drill report"}</div><b>${esc(title)}</b></div></div>
    <dl class="rows">
-    <div><dt>XP earned</dt><dd>+${earned}</dd></div>
-    <div><dt>First-try accuracy</dt><dd>${acc}%</dd></div>
-    <div><dt>Days on watch</dt><dd>${S.streak}</dd></div>
-    <div><dt>Rank</dt><dd>${rk.name}</dd></div>
+    <div><dt>Points this case</dt><dd>+${earned}</dd></div>
+    <div><dt>Right first time</dt><dd>${R.firstTry} of ${R.total}</dd></div>
    </dl>
   </div>
   ${notes.length?`<div class="done-notes">${notes.map(n=>`<p class="muted" style="margin:0">${esc(n)}</p>`).join("")}</div>`:""}
