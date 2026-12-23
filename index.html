@@ -240,6 +240,8 @@ select{font:inherit;font-weight:600;color:var(--ink);background:var(--sunk);bord
 .move.on{border-color:var(--safe)}
 .move-ok{display:flex;gap:10px;align-items:center;font-weight:700;background:var(--safe-bg);border-radius:12px;padding:10px 12px}
 .move-ok svg{width:22px;height:22px;flex:none;color:var(--safe)}
+.move.recovery{border-color:var(--safe);background:var(--safe-bg)} .move.recovery p{text-align:left}
+details.panel summary{cursor:pointer;list-style-position:outside;min-height:28px}
 
 /* Confidence pulse */
 .pulse{padding-block:24px 32px;display:grid;gap:14px} .pulse .ex-q,.pulse p{margin:0} .pulse .handler p{margin-top:4px}
@@ -324,10 +326,10 @@ const REGIONS = {
 
 const AGES = {
   kids:{label:"Kids",sub:"8 to 12",em:"🧒",path:["basics","game","msgs","feeds"]},
-  teens:{label:"Teens",sub:"13 to 17",em:"🎧",path:["basics","msgs","feeds","money","work","ransom","nation"]},
-  adults:{label:"Adults",sub:"18 to 59",em:"💼",path:["basics","msgs","money","work","feeds","ransom","nation"]},
-  seniors:{label:"Seniors",sub:"60 and up",em:"🌿",path:["basics","msgs","money","feeds"],large:true},
-  work:{label:"At work",sub:"Staff training",em:"🏢",path:["basics","msgs","work","money","feeds","ransom"]}
+  teens:{label:"Teens",sub:"13 to 17",em:"🎧",path:["basics","msgs","feeds","money","recover","work","ransom","nation"]},
+  adults:{label:"Adults",sub:"18 to 59",em:"💼",path:["basics","msgs","money","recover","work","feeds","ransom","nation"]},
+  seniors:{label:"Seniors",sub:"60 and up",em:"🌿",path:["basics","msgs","money","recover","feeds"],large:true},
+  work:{label:"At work",sub:"Staff training",em:"🏢",path:["basics","msgs","work","money","recover","feeds","ransom"]}
 };
 
 /* ---------- Exercise builders ---------- */
@@ -398,6 +400,27 @@ money:{title:"Money Moves",sub:"Shopping, jobs and investment traps",color:"#C99
   C("An ad invites you to ‘free investment lessons’ run by a famous brokerage. Red flag?",["It's free","Scammers copy real brands to borrow their trust","The group is busy","The ad has nice colours"],1,"Scammers pose as universities and well-known trading apps (Singapore police reported both in 2026). Check the brand's official site, not the ad.","Borrowed brand"),
   C("A sticker QR code on a parking machine says ‘Scan to pay’. Smartest choice?",["Scan it, QR codes are safe","Pay in the official app or at the machine. Stickers can cover real codes","Scan in incognito mode","Scan it twice"],1,"QR phishing hides a fake payment page behind a sticker.","Quishing"),
   F("Tap every red flag in this marketplace chat","Marketplace chat","Buyer",["Hi, is this still available?","!I'm overseas so I can't meet.","!I'll pay extra for courier, just pay the delivery fee first.","!Use this link: market-securepay.shop","Thanks!"],"Can't meet, asks you to pay a fee to receive money, and a payment link outside the app. Sellers get scammed too.","Fake payment link")]}
+]},
+
+recover:{title:"I already clicked",sub:"What to do after a scam gets through. It's never too late to act",color:"#0B9A83",lessons:[
+ {name:"I clicked a link",ex:[
+  C("You tapped a link in a text. The page asks for your bank login. You haven't typed anything. Best move?",["Type it in to see what happens","Close the page and delete the text. Nothing was shared","Reply STOP to the text","Turn your phone off for a day"],1,"Opening a page is not the end of the world. Typing your details is what lets a scammer in. Close it, delete the message, and carry on.","Close the page"),
+  O("You typed your email password on a fake page. Put the steps in order",["Change that password in the real app or website","Change it anywhere else you used the same password","Turn on 2-step verification","Report the message"],"Change the password first, so the scammer is locked out fast. Then close the other doors behind you.","Change it fast"),
+  C("You clicked, and a file called ‘Invoice.apk’ downloaded to your phone. What now?",["Open it to see the invoice","Don't open it. Delete it, and ask someone you trust to check your phone","Send it to a friend to check","Keep it, just in case"],1,"A file like this installs an app. An app from a link can read your messages and codes. Deleting it before you open it is the safest step.","Don't open it"),
+  F("You clicked a link yesterday. Tap every sign that someone else may be in your email","Email","Security page",["!New sign-in from a device you don't know","Your storage is 40% full","!Your recovery phone number was changed","!A new rule sends copies of your emails to another address","Your password was last changed 6 months ago"],"A device you don't know, a changed recovery number and a new forwarding rule all mean someone else may be in. Change your password, then undo those changes.","Signs of a break-in"),
+  C("You feel silly for clicking. What's true?",["Only careless people click","Scams are made to fool smart, busy people. Acting fast matters more than how it happened","Keep it to yourself","It's too late to do anything"],1,"Anyone can click. People who speak up quickly get help faster, and it's never your fault that someone tricked you.","Not your fault")]},
+ {name:"I shared a code",ex:[
+  C("You read out a 6-digit code to a ‘bank’ caller. Then you realise it was a scam. What first?",["Wait and see if money goes","Hang up and call your bank on the number on your card, right now","Call back the number that called you","Post about it online"],1,"That code may let them log in or approve a payment. Your bank can often block it if they hear fast. Use the number on your card, never the one that called you.","Call your bank"),
+  P("Phone call","‘Bank fraud team’","We know you shared a code with a scammer. To protect your account, read me the new code we just sent.",true,"Scammers often call again, pretending to fix the problem. A real bank never asks for a code. Hang up and call the number on your card.","Second call"),
+  O("You shared a login code for your chat app. Put the steps in order",["Log back in to the real app on your own phone","Turn on 2-step verification with a PIN","Warn your contacts that someone may message as you","Report the scam"],"Take your account back first, then lock it with a PIN. Then warn friends, so nobody sends money to the scammer pretending to be you.","Take it back"),
+  M("Match each code to what a scammer could do with it",[["Bank code","Approve a payment"],["Email code","Get into your email, then reset other passwords"],["Chat app code","Take over your chat account"],["Phone company code","Move your number to their SIM card"]],"Every code is a key. Sharing any of them hands that key over, so the fix is always the same: call the real company fast."),
+  C("A day later, a stranger messages your friends from your chat account asking for money. Best move?",["Ignore it, they'll notice","Post on another app and call your closest friends: ‘It's not me, don't pay’","Message the scammer to stop","Delete the chat app for good"],1,"A quick warning in your own words, on another app or a call, stops friends from paying. Then keep working on getting the account back.","Warn your friends")]},
+ {name:"I sent money",ex:[
+  C("You paid a ‘seller’ who has now blocked you. What helps most in the next hour?",["Wait a few days in case they reply","Call your bank now and ask them to stop or trace the payment","Message their friends","Make a new account to contact them"],1,"Banks can sometimes stop or trace a payment, but only if they hear quickly. Call the number on your card or in the official app.","Act fast"),
+  P("Facebook message","‘Fund Recovery Agency’","We get back money lost to scammers. 95% success! Pay a small $200 fee to start your case today.",true,"Recovery scams target people who already lost money. Government agencies and real organisations never ask for money to help you get it back.","Pay to recover"),
+  C("What should you keep after paying a scammer?",["Nothing. Delete it all and forget it","Screenshots of the chats, the account you paid, and the dates and amounts","Only the scammer's profile photo","Your bank PIN, written down"],1,"Proof helps your bank and the police act. Save it before the scammer deletes their messages or account.","Keep proof"),
+  F("Tap every red flag in this message to someone who lost money","SMS","Unknown number",["Hello,","!This is the police cyber team. We found the money you lost.","!To release it, pay a $150 processing fee today.","!Don't tell your bank. It will slow things down."],"Fake ‘recovery’ teams often claim to work with the police or government. Real police never ask for a fee to return money, or ask you to keep it from your bank.","Fee to get money back"),
+  C("Your friend lost money to a scam and feels ashamed. What helps most?",["Tell them they should have known","Tell them it's not their fault, and help them call the bank and report it","Keep it secret for them","Share their story online without asking"],1,"Shame keeps people quiet, and quiet helps scammers. Kind words and practical help get things moving.","Be kind")]}
 ]},
 
 feeds:{title:"Feeds & AI",sub:"Fake videos, fake giveaways and stolen accounts",color:"#8E5BD9",lessons:[
@@ -477,9 +500,12 @@ const SRC={
  volt:["CISA/NSA/FBI on Volt Typhoon (ABC7)","https://abc7.com/chinese-hackers-spent-up-to-5-years-in-us-networks-cyber-officials/14400555/"],
  socradar:["SOCRadar: state-sponsored attacks, May 2026","https://socradar.io/glossary/state-sponsored-cyber-attack/"],
  rand:["RAND Forecasting Initiative","https://www.randforecastinginitiative.org/questions/1704-will-an-ai-enabled-cyber-attack-attributed-to-a-state-actor-cause-significant-disruption-to-critical-national-infrastructure-in-any-g20-country-before-1-july-2026/"],
- cyberthreat:["Cyber Threat Monitor","https://www.defconlevel.com/cyber-threats"]
+ cyberthreat:["Cyber Threat Monitor","https://www.defconlevel.com/cyber-threats"],
+ ftcrec:["FTC: Refund and recovery scams","https://consumer.ftc.gov/articles/refund-and-recovery-scams"],
+ fcarec:["FCA: Recovery room scams","https://www.fca.org.uk/consumers/recovery-room-scams"]
 };
 const SRCMAP={"msgs:0:0":"bulletin","msgs:0:1":"bulletin","msgs:0:2":"voice","msgs:0:3":"sgnews",
+ "recover:2:1":"ftcrec","recover:2:3":"fcarec",
  "money:0:0":"bulletin","money:0:1":"spf","money:0:3":"sgnews","money:1:2":"sgnews",
  "feeds:0:0":"stcol","feeds:0:1":"mcafee","feeds:0:2":"redflag","work:0:0":"sgnews",
  "ransom:0:0":"blackfog","ransom:0:1":"knowbe4","ransom:0:2":"sophos","ransom:0:3":"blackfog","ransom:0:4":"fairlife","ransom:1:0":"sophos",
@@ -567,7 +593,7 @@ function tone(ok){if(!S.sound)return;try{actx=actx||new (window.AudioContext||wi
  o.type=ok?"triangle":"sine";g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(ok?.18:.07,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.start(t);o.stop(t+.3)}catch(e){}}
 
 /* ---------- Threat level and case numbers (no ranks: no single number is the headline) ---------- */
-const THREAT={basics:1,game:1,msgs:2,money:2,feeds:3,work:3,ransom:4,nation:5};
+const THREAT={basics:1,game:1,msgs:2,money:2,recover:2,feeds:3,work:3,ransom:4,nation:5};
 const caseNo=()=>UNITS[R.u]&&UNITS[R.u].fresh?"NEW-"+(R.li+1):String(pathUnits().indexOf(R.u)+1).padStart(2,"0")+"-"+(R.li+1);
 
 /* ---------- Your next move: one real protection at the end of each case (5 minutes or less) ---------- */
@@ -593,7 +619,7 @@ const MOVES={
  k_word:V("Make a family secret word",3,["Ask your family to pick a word only you all know.","Don't share it online or with friends.","If someone says \"your mum sent me\", ask for the word. No word? Go to a trusted adult."])
 };
 // Best protection for each case. If it's already on, the next one still to do is offered.
-const MOVE_FOR={"basics:0":["twostep","longpass"],"basics:1":["updates","bank"],"msgs:0":["safeword","helpline"],"msgs:1":["bank","helpline"],"money:0":["alerts"],"money:1":["limit"],
+const MOVE_FOR={"basics:0":["twostep","longpass"],"basics:1":["updates","bank"],"msgs:0":["safeword","helpline"],"msgs:1":["bank","helpline"],"money:0":["alerts"],"money:1":["limit"],"recover:0":["twostep","devices"],"recover:1":["twostep","alerts"],"recover:2":["limit","bank"],
  "feeds:0":["profile"],"feeds:1":["devices"],"work:0":["callback"],"work:1":["workreport"],"ransom:0":["backup"],"ransom:1":["workreport","backup"],"nation:0":["router"],"nation:1":["updates","router"]};
 const MOVE_FOR_KIDS={"basics:0":["k_pass"],"basics:1":["k_adult"],"game:0":["k_chat"],"game:1":["k_adult"],"msgs:0":["k_word"],"msgs:1":["k_adult"],"feeds:0":["k_chat"],"feeds:1":["k_pass"]};
 function moveFor(key){
@@ -610,6 +636,18 @@ function moveCard(id,o={}){
    ${on?`<div class="move-ok" role="status">${I.check}<span>${already?"You've already done this one. You could show someone else how.":"Done. That's one more real protection on."}</span></div><button class="btn ghost">Not done yet? Undo</button>`:`<button class="btn">Done</button><p class="muted small">${o.note||"No time now? That's fine. You'll find it again when you replay this case."}</p>`}`;
   const b=card.querySelector("button");b.onclick=()=>{if(S.moves[id])delete S.moves[id];else{S.moves[id]=today();tone(true);vibrate(20)}save();draw(true);if(o.onChange)o.onChange()};if(focus)b.focus({preventScroll:true})};
  draw();return card;
+}
+
+/* ---------- Recovery checklists: end of each recovery case, and in the Report tab ---------- */
+const reportStep=rep=>rep?"Report it using the official channels above.":S.region==="GL"?"Report it to your local police, and to the app or site where it happened.":`Report it: ${REGIONS[S.region].short}. You'll find it in the Report tab too.`;
+const RECOVERY={
+ "recover:0":{title:"If you clicked a link",steps:rep=>["Stop. Don't type anything more on that page, and close it.","If you typed a password, change it now in the real app or website. Change it anywhere else you used it too.","If you typed card or bank details, call your bank on the number on your card.","Turn on 2-step verification for that account.","If a file downloaded, don't open it. Delete it, and ask someone you trust to check your device.",reportStep(rep),"Tell someone you trust. It's not your fault."]},
+ "recover:1":{title:"If you shared a code",steps:rep=>["Hang up or stop replying.","Call your bank or the app's company now, on the number on your card or in the official app. Say you shared a code.","Ask them to block the account or card and check for new payments, devices or payees.","Change your password in the official app, and log out of devices you don't know.","If the code was for a chat app, warn your friends another way: someone may message as you.",reportStep(rep),"If they call again, hang up. Real companies never ask for a code."]},
+ "recover:2":{title:"If you sent money",steps:rep=>["Stop paying and stop replying. Never pay a fee to get your money back.","Call your bank now on the number on your card. Ask them to stop or trace the payment.",reportStep(rep),"Keep proof: screenshots of chats, the account you paid, dates and amounts.","Watch out for ‘recovery’ offers. People who ask for a fee to get your money back are scammers too.","Tell someone you trust. It's not your fault, and talking helps stop the next scam."]}
+};
+function recoveryCard(key){
+ const r=RECOVERY[key];if(!r)return null;
+ return h(`<section class="move recovery" aria-label="Recovery checklist"><div class="mono">Your recovery checklist · if it ever happens for real</div><h2>${esc(r.title)}</h2><ol class="steps">${r.steps(false).map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="muted small">You'll always find this in the Report tab.</p></section>`);
 }
 
 /* ---------- Confidence view (from the vision refresh): Choose your why, Safety map, Gut-feel compass ---------- */
@@ -791,8 +829,11 @@ function renderReport(){
  if(r.note)p.append(h(`<p class="muted small" style="margin:0">${esc(r.note)}</p>`));
  if(r.emergency)p.append(h(`<p class="small" style="margin:0">In danger right now? Call <b>${r.emergency}</b>.</p>`));
  app.append(p);
- app.append(h(`<h2 class="section-h">Already sent money?</h2>`));
- app.append(h(`<div class="panel"><ol class="steps"><li>Stop replying to the scammer.</li><li>Call your bank on the number on your card or official app. Ask them to stop or trace the payment.</li><li>Report it using the channels above.</li><li>Change passwords and turn on 2FA if you shared any login details.</li><li>Tell family and friends. It's not your fault, and talking helps stop the next scam.</li></ol></div>`));
+ app.append(h(`<h2 class="section-h">Already clicked, shared or paid?</h2>`));
+ app.append(h(`<p class="muted small" style="margin:-4px 2px 10px">It's never too late to act, and it's not your fault. Open the one that fits.</p>`));
+ const rec=h(`<div class="stack"></div>`);
+ Object.values(RECOVERY).forEach(r=>rec.append(h(`<details class="panel"><summary><b>${esc(r.title)}</b></summary><ol class="steps" style="margin-top:10px">${r.steps(true).map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`)));
+ app.append(rec);
  const ch=h(`<button class="btn ghost" style="margin-top:14px">Change country</button>`);ch.onclick=()=>{tab="me";renderHome()};app.append(ch);
 }
 
@@ -1099,7 +1140,7 @@ function finish(){
   </div>
   ${notes.length?`<div class="done-notes">${notes.map(n=>`<p class="muted" style="margin:0">${esc(n)}</p>`).join("")}</div>`:""}
  </section>`));
- if(R.mode==="lesson")app.querySelector(".done-screen .report").before(moveCard(moveFor(lessonKey(R.u,R.li))));
+ if(R.mode==="lesson"){const rep=app.querySelector(".done-screen .report"),rc=recoveryCard(lessonKey(R.u,R.li));if(rc)rep.before(rc);rep.before(moveCard(moveFor(lessonKey(R.u,R.li))))}
  window.scrollTo({top:0});
  const foot=h(`<div class="footer"><div class="footer-in"></div></div>`);
  const nxt=currentLesson();

@@ -40,6 +40,7 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 - Points live inside a case only (with a perfect-case bonus). No streaks, ranks, daily goals or leaderboards
 - Wrong answers come back at the end of the lesson and are saved for Practice
 - "Your next move" at the end of each case: one real protection, 5 minutes or less, with steps and a Done button
+- Recovery cases ("I already clicked"): clicked a link, shared a code, sent money. Each ends with a step-by-step recovery checklist, also kept in the Report tab
 - Confidence pulse: "I know what to do if something feels off" (1 to 5) before the first case and after every 5th case closed. Players can skip it
 - A case report showing points for this case and answers right first time
 - My safety tab: the player's why, a Safety map that lights up as real protections are switched on, and a Gut-feel compass ("when you felt sure, you were right 8 times out of 10")
