@@ -319,10 +319,10 @@ const REGIONS = {
 
 const AGES = {
   kids:{label:"Kids",sub:"8 to 12",em:"🧒",path:["basics","game","msgs","feeds"]},
-  teens:{label:"Teens",sub:"13 to 17",em:"🎧",path:["basics","msgs","feeds","money","recover","work","ransom","nation"]},
-  adults:{label:"Adults",sub:"18 to 59",em:"💼",path:["basics","msgs","money","recover","work","feeds","ransom","nation"]},
-  seniors:{label:"Seniors",sub:"60 and up",em:"🌿",path:["basics","msgs","money","recover","feeds"],large:true},
-  work:{label:"At work",sub:"Staff training",em:"🏢",path:["basics","msgs","work","money","recover","feeds","ransom"]}
+  teens:{label:"Teens",sub:"13 to 17",em:"🎧",path:["basics","msgs","feeds","ai","money","recover","work","ransom","nation"]},
+  adults:{label:"Adults",sub:"18 to 59",em:"💼",path:["basics","msgs","money","recover","work","feeds","ai","ransom","nation"]},
+  seniors:{label:"Seniors",sub:"60 and up",em:"🌿",path:["basics","msgs","money","recover","feeds","ai"],large:true},
+  work:{label:"At work",sub:"Staff training",em:"🏢",path:["basics","msgs","work","money","recover","feeds","ai","ransom"]}
 };
 
 /* ---------- Exercise builders ---------- */
@@ -431,6 +431,27 @@ feeds:{title:"Feeds & AI",sub:"Fake videos, fake giveaways and stolen accounts",
   C("A chatbot on a random website offers to ‘fix your bank account’ if you type your login. You…",["Type it, it's AI","Close it. Only log in through your bank's official app","Type only the password","Ask it if it's safe"],1,"Anything asking for your login outside the official app is a trap, whether it's a person or a bot.","Fake helper")]}
 ]},
 
+ai:{title:"AI-era scams",sub:"Cloned voices, fake video calls and private data in AI tools",color:"#6E4BC4",lessons:[
+ {name:"A call from family",ex:[
+  P("Phone call","‘Mum’ (new number)","It's me! I've had an accident and lost my phone. Please don't tell Dad. I need $2,000 for the hospital right now.",true,"Some scammers use AI to copy a loved one's voice. A new number, panic, a secret and money right now are the warning signs, even if the voice sounds just like her.","Voice clone"),
+  C("The voice really sounds like your grandson. What's the safest next step?",["Send the money, it's clearly him","Hang up and call him back on the number you already have","Keep him talking so you can be sure","Pay half now"],1,"Calling back on a number you know is right beats any voice. If he's fine, the scam is over.","Call back"),
+  O("A crying ‘relative’ calls asking for money. Put the steps in order",["Stay calm and don't promise any money","Ask for your family safe word, or something only they'd know","Hang up and call them on the number you know","Check with another family member too"],"Slow it down, test it, then check it yourself. A real family member will understand.","Slow it down"),
+  C("Which makes it harder for scammers to copy your family's voices?",["Posting more voice notes in public","Sharing videos and voice clips with friends only","Speaking in a deeper voice","Answering every unknown call"],1,"Scammers copy voices from clips they can find. Sharing with friends only gives them less to work with.","Share less"),
+  C("The caller says ‘Please don't tell anyone.’ Why?",["They're embarrassed","A secret stops you from checking with family","It's a family rule","To save phone credit"],1,"Being told to keep it secret is a sign to do the opposite. Call someone else in your family, even if the caller said not to.","Secrecy")]},
+ {name:"A video call from the boss",ex:[
+  C("In 2024, an Arup employee in Hong Kong sent about US$25 million to scammers after a video call. What was fake?",["The company's website","The finance chief and other staff on the call","The bank's app","Nothing. It was a hacked laptop"],1,"The employee joined a video call with deepfakes of the finance chief and other colleagues, then sent the money in 15 transfers. Seeing faces you know is no longer proof.","Deepfake call"),
+  F("Tap every red flag in this meeting invite","Email","‘Finance Director’",["!Confidential: urgent deal, don't discuss it with the team.","Join the video call at 3 pm.","!We need a payment to a new account before the call ends.","!Cameras only. Please don't call my mobile, I'm travelling."],"Secrecy, a new bank account, paying during the call, and blocking a call-back are the pattern. A real deal can wait for a check.","Secret payment"),
+  C("On a video call, your ‘boss’ asks you to move money now. What's the best check?",["Ask them to wave","Say you'll call back, then call them on the number in the company directory","Check that the camera is on","Pay a small amount first"],1,"Deepfakes can move and talk live. A call-back on a number you already have, plus your usual approval steps, is hard to fake.","Call back"),
+  C("Which work rule stops this kind of scam best?",["Any payment is fine if the boss is on video","New accounts and urgent payments always need a second person and a call-back","Only pay on Fridays","Video calls are always safe"],1,"With a two-person check and a call-back, no single call, however real it looks, can move money.","Two-person rule"),
+  M("Match the AI trick to the best defence",[["Cloned voice","A family safe word"],["Deepfake video call","Call back on a number you know"],["Fake email from the boss","Check with them another way"],["Urgent secret payment","A second person approves"]],"New tools, same defence: slow down and check through a channel you trust.")]},
+ {name:"AI tools and private data",ex:[
+  C("You want an AI chatbot to tidy a report with client names and bank details. Safest choice?",["Paste it into any free AI website","Use only the AI tool your workplace approved, or take the private details out first","Paste it in small parts","Email it to yourself first"],1,"What you paste into a free tool may be stored or seen by others. Approved tools, and leaving private details out, keep client data safe.","Client data"),
+  F("Tap everything that shouldn't go into a public AI tool","Draft","Your notes",["!Client: ‘Mei Tan’, account 4410-xxxx","The client wants a price for next month.","!Her home address and date of birth","Tone: friendly and short.","!Our login for the booking system"],"Names with account numbers, home addresses, birthdays and logins are private. The task itself, a short and friendly price note, is fine to ask about.","Private data"),
+  C("You already pasted client data into an unapproved AI tool. What now?",["Say nothing and hope","Tell your manager or IT straight away so they can help","Clear your browser history","Paste it into another tool to compare"],1,"Speaking up early is the right move, and it's how good teams fix things. Nobody should be blamed for reporting.","Speak up early"),
+  P("Browser add-on","‘AI Helper Pro’","Free AI that writes your emails! Allow access to read and change all your data on all websites.",true,"An add-on that can read everything you see, your bank and work email too, is a big risk. Use approved tools and check what access they ask for.","Too much access"),
+  C("So is it OK to use AI tools?",["No, never","Yes. Use approved tools and keep private details out","Only at night","Only if nobody knows"],1,"AI tools can really help. The habit is simple: approved tools, no private data, and check what they write before you send it.","Use AI safely")]}
+]},
+
 work:{title:"At Work",sub:"Office scams and first-job traps",color:"#2F8CE0",lessons:[
  {name:"Who's really asking?",ex:[
   C("Your CFO emails: a supplier changed bank accounts, pay the invoice today. What do you do?",["Pay, it's the CFO","Reply to confirm","Call the CFO or supplier on a number you already have","Forward it to a friend"],2,"This is business email compromise. In Singapore its losses jumped from $19.5M to $57.3M between the first halves of 2025 and 2026. Replying goes to the scammer.","Changed bank details"),
@@ -494,10 +515,13 @@ const SRC={
  socradar:["SOCRadar: state-sponsored attacks, May 2026","https://socradar.io/glossary/state-sponsored-cyber-attack/"],
  rand:["RAND Forecasting Initiative","https://www.randforecastinginitiative.org/questions/1704-will-an-ai-enabled-cyber-attack-attributed-to-a-state-actor-cause-significant-disruption-to-critical-national-infrastructure-in-any-g20-country-before-1-july-2026/"],
  cyberthreat:["Cyber Threat Monitor","https://www.defconlevel.com/cyber-threats"],
+ arup:["Fortune, 17 May 2024: deepfake ‘CFO’ tricked Arup","https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/"],
+ ftcfam:["FTC: Scammers use fake emergencies to steal your money","https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money"],
  ftcrec:["FTC: Refund and recovery scams","https://consumer.ftc.gov/articles/refund-and-recovery-scams"],
  fcarec:["FCA: Recovery room scams","https://www.fca.org.uk/consumers/recovery-room-scams"]
 };
 const SRCMAP={"msgs:0:0":"bulletin","msgs:0:1":"bulletin","msgs:0:2":"voice","msgs:0:3":"sgnews",
+ "ai:0:0":"ftcfam","ai:0:1":"ftcfam","ai:0:2":"ftcfam","ai:0:4":"ftcfam","ai:1:0":"arup",
  "recover:2:1":"ftcrec","recover:2:3":"fcarec",
  "money:0:0":"bulletin","money:0:1":"spf","money:0:3":"sgnews","money:1:2":"sgnews",
  "feeds:0:0":"stcol","feeds:0:1":"mcafee","feeds:0:2":"redflag","work:0:0":"sgnews",
@@ -586,7 +610,7 @@ function tone(ok){if(!S.sound)return;try{actx=actx||new (window.AudioContext||wi
  o.type=ok?"triangle":"sine";g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(ok?.18:.07,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.start(t);o.stop(t+.3)}catch(e){}}
 
 /* ---------- Threat level and case numbers (no ranks: no single number is the headline) ---------- */
-const THREAT={basics:1,game:1,msgs:2,money:2,recover:2,feeds:3,work:3,ransom:4,nation:5};
+const THREAT={basics:1,game:1,msgs:2,money:2,recover:2,feeds:3,ai:3,work:3,ransom:4,nation:5};
 const caseNo=()=>UNITS[R.u]&&UNITS[R.u].fresh?"NEW-"+(R.li+1):String(pathUnits().indexOf(R.u)+1).padStart(2,"0")+"-"+(R.li+1);
 
 /* ---------- Your next move: one real protection at the end of each case (5 minutes or less) ---------- */
@@ -605,6 +629,7 @@ const MOVES={
  callback:V("Set a call-back rule for payments at work",5,["Pick one rule: new bank details are always checked by phone.","Use the number already in your records, never the one in the message.","Tell the person you work with most, so you both follow it."]),
  workreport:V("Find out how to report a strange message at work",3,["Ask your manager or IT where strange emails should go.","Save that contact where you can find it fast.","Tell a colleague too. Reporting early helps everyone, even if you already clicked."]),
  backup:V("Start a backup of your photos and files",5,["Open Settings on your phone and search for \"backup\".","Turn on automatic backup.","For files you can't lose, plan a second copy on a drive you keep unplugged."]),
+ aitools:V("Set one rule for AI tools",3,["Write down one rule: names, addresses, account numbers and passwords never go into AI tools.","At work, ask which AI tools are approved, and use only those.","Tell one person at home or work, so you both follow it."]),
  router:V("Check that your home Wi-Fi updates itself",5,["Open the app or web page for your Wi-Fi box. The address is often on its label.","Look for \"update\" or \"firmware\" and turn on automatic updates.","If you can't find it, ask your internet provider to check for you."]),
  k_adult:V("Pick your trusted adult",2,["Think of a grown-up you can tell anything to.","Tell them: \"If something online feels weird, I'll come to you.\"","Ask them to say yes, and that you won't be in trouble."]),
  k_pass:V("Make a silly secret password",5,["Ask a parent or guardian to help.","Pick four silly words that don't go together. Make up your own.","Change your game password to it. Only you and your grown-up should know it."]),
@@ -612,13 +637,13 @@ const MOVES={
  k_word:V("Make a family secret word",3,["Ask your family to pick a word only you all know.","Don't share it online or with friends.","If someone says \"your mum sent me\", ask for the word. No word? Go to a trusted adult."])
 };
 // Best protection for each case. If it's already on, the next one still to do is offered.
-const MOVE_FOR={"basics:0":["twostep","longpass"],"basics:1":["updates","bank"],"msgs:0":["safeword","helpline"],"msgs:1":["bank","helpline"],"money:0":["alerts"],"money:1":["limit"],"recover:0":["twostep","devices"],"recover:1":["twostep","alerts"],"recover:2":["limit","bank"],
+const MOVE_FOR={"basics:0":["twostep","longpass"],"basics:1":["updates","bank"],"msgs:0":["safeword","helpline"],"msgs:1":["bank","helpline"],"money:0":["alerts"],"money:1":["limit"],"recover:0":["twostep","devices"],"recover:1":["twostep","alerts"],"recover:2":["limit","bank"],"ai:0":["safeword","helpline"],"ai:1":["callback","safeword"],"ai:2":["aitools"],
  "feeds:0":["profile"],"feeds:1":["devices"],"work:0":["callback"],"work:1":["workreport"],"ransom:0":["backup"],"ransom:1":["workreport","backup"],"nation:0":["router"],"nation:1":["updates","router"]};
 const MOVE_FOR_KIDS={"basics:0":["k_pass"],"basics:1":["k_adult"],"game:0":["k_chat"],"game:1":["k_adult"],"msgs:0":["k_word"],"msgs:1":["k_adult"],"feeds:0":["k_chat"],"feeds:1":["k_pass"]};
 function moveFor(key){
  const kids=S.age==="kids",first=(kids?MOVE_FOR_KIDS:MOVE_FOR)[key]||[];
- const skip=S.age==="teens"?["callback","workreport"]:[]; // office-only moves
- const rest=kids?["k_adult","k_word","k_pass","k_chat"]:["helpline","twostep","safeword","bank","updates","devices","longpass","alerts","profile","backup"];
+ const skip=S.age==="teens"||S.age==="seniors"?["callback","workreport"]:[]; // office-only moves
+ const rest=kids?["k_adult","k_word","k_pass","k_chat"]:["helpline","twostep","safeword","bank","updates","devices","longpass","alerts","profile","aitools","backup"];
  const all=[...new Set([...first,...rest])].filter(id=>!skip.includes(id));
  return all.find(id=>!S.moves[id])||all[0];
 }

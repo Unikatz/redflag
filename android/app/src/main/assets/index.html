@@ -577,14 +577,17 @@ async function loadFresh(){
 const KEY="redflagrun.app.v1";
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const GUT_LEVELS=["unsure","hunch","sure"];
+const ADVANCED=["ransom","nation"]; // opt-in Advanced track units
 // xp is still counted but never shown outside a case. why = what the player wants to protect. gut = [right, answered] for each gut feeling.
-const newState=()=>({onboarded:false,age:"teens",region:"SG",why:"",xp:0,done:{},moves:{},pulse:[],pulseDue:false,mistakes:[],gut:{unsure:[0,0],hunch:[0,0],sure:[0,0]},gutOn:true,large:false,sound:true,answered:0,correct:0,name:"",org:""});
+const newState=()=>({onboarded:false,age:"teens",region:"SG",why:"",advanced:false,xp:0,done:{},moves:{},pulse:[],pulseDue:false,mistakes:[],gut:{unsure:[0,0],hunch:[0,0],sure:[0,0]},gutOn:true,large:false,sound:true,answered:0,correct:0,name:"",org:""});
 // Reads saves from any earlier version. Retired fields (hearts, team, streak, lastDay, daily, goal) are dropped, broken ones fall back to defaults.
 function loadState(raw){
  const d=newState(),o=JSON.parse(raw);
  if(!o||typeof o!=="object"||Array.isArray(o))return d;
  Object.keys(d).forEach(k=>{const v=o[k];if(v==null)return;if(d[k]===null||(typeof v===typeof d[k]&&Array.isArray(v)===Array.isArray(d[k])))d[k]=v});
  if(!AGES[d.age])d.age="teens";if(!REGIONS[d.region])d.region="GL";
+ // Players who already opened Advanced cases keep them on screen.
+ if(typeof o.advanced!=="boolean"&&Object.keys(d.done).some(k=>ADVANCED.includes(k.split(":")[0])))d.advanced=true;
  const g=d.gut;d.gut={};GUT_LEVELS.forEach(k=>{const v=g&&g[k];d.gut[k]=Array.isArray(v)&&v.length===2&&v.every(n=>Number.isInteger(n)&&n>=0)&&v[0]<=v[1]?v:[0,0]});
  return d;
 }
@@ -598,7 +601,9 @@ const app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const h=html=>{const t=document.createElement("template");t.innerHTML=html.trim();return t.content.firstElementChild};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const pathUnits=()=>AGES[S.age].path;
+// Everyday is the default. Ransomware and nation-state cases are an opt-in Advanced track (not for Kids).
+const canAdvanced=()=>S.age!=="kids";
+const pathUnits=()=>[...AGES[S.age].path.filter(u=>!ADVANCED.includes(u)),...(S.advanced&&canAdvanced()?ADVANCED:[])];
 const lessonKey=(u,i)=>u+":"+i;
 function allLessons(){const out=[];pathUnits().forEach(u=>UNITS[u].lessons.forEach((l,i)=>out.push({u,i})));return out}
 function currentLesson(){return allLessons().find(l=>!S.done[lessonKey(l.u,l.i)])||null}
@@ -823,6 +828,8 @@ function renderLearn(){
  }
  if(FRESH&&UNITS[FRESH].audience.includes(S.age))app.append(dossierEl(FRESH,"NEW",cur));
  pathUnits().forEach((uid,ui)=>app.append(dossierEl(uid,String(ui+1).padStart(2,"0"),cur)));
+ if(canAdvanced()&&!S.advanced){const p=h(`<section class="panel stack" style="margin-top:24px"><div class="mono">Advanced track · optional</div><b>Curious how big cyber attacks work?</b><p class="muted small" style="margin:0">Ransomware gangs and attacks between countries. It's more technical, and you don't need it to stay safe day to day.</p><button class="btn ghost">Add Advanced cases</button></section>`);
+  p.querySelector("button").onclick=()=>{S.advanced=true;save();renderHome()};app.append(p)}
 }
 
 function renderPractice(){
@@ -894,7 +901,7 @@ function compass(){
 }
 function renderMe(){
  const lessons=Object.keys(S.done).length,w=myWhy(),moves=myAreas().flatMap(a=>a.moves),on=moves.filter(id=>S.moves[id]).length;
- app.append(h(`<div class="row" style="margin-top:18px">${pip("happy",72)}<div><h2 style="font-size:1.5rem">My safety</h2><div class="muted small">${AGES[S.age].em} ${AGES[S.age].label} track · ${REGIONS[S.region].flag} ${esc(REGIONS[S.region].name)}</div></div></div>`));
+ app.append(h(`<div class="row" style="margin-top:18px">${pip("happy",72)}<div><h2 style="font-size:1.5rem">My safety</h2><div class="muted small">${AGES[S.age].em} ${AGES[S.age].label} · ${S.advanced&&canAdvanced()?"Everyday + Advanced":"Everyday"} · ${REGIONS[S.region].flag} ${esc(REGIONS[S.region].name)}</div></div></div>`));
  // Choose your why
  const ws=h(`<section class="why-now"></section>`);
  const drawWhy=edit=>{const cur=myWhy();ws.innerHTML="";
@@ -920,6 +927,7 @@ function renderMe(){
  const sw=(label,val,on)=>{const r=h(`<div class="setting"><span>${label}</span><button class="switch" role="switch" aria-checked="${!!val}" aria-label="${label}"></button></div>`);r.querySelector(".switch").onclick=()=>on(!val);return r};
  p.append(sel("age","Age track",Object.entries(AGES).map(([k,a])=>[k,`${a.label} (${a.sub})`]),S.age,v=>{S.age=v;save();renderHome()}));
  p.append(sel("region","Country",Object.entries(REGIONS).map(([k,r])=>[k,`${r.flag} ${r.name}`]),S.region,v=>{S.region=v;save();renderHome()}));
+ if(canAdvanced())p.append(sw("Advanced cases (ransomware, nation-state)",S.advanced,v=>{S.advanced=v;save();renderHome()}));
  p.append(sw("Ask how sure I feel",S.gutOn,v=>{S.gutOn=v;save();renderHome()}));
  p.append(sw("Large text",S.large,v=>{S.large=v;save();applyPrefs();renderHome()}));
  p.append(sw("Sound effects",S.sound,v=>{S.sound=v;save();renderHome()}));
@@ -948,7 +956,7 @@ function renderCert(){
   <div class="cert-label">Certificate of completion</div>
   <div class="cert-name">${esc(S.name||"Your name")}</div>
   ${S.org?`<div class="cert-org">${esc(S.org)}</div>`:""}
-  <p class="cert-body">has completed the <b>${esc(AGES[S.age].label)}</b> track: ${total} lessons on scams, phishing, social engineering${AGES[S.age].path.includes("ransom")?", ransomware":""} and how to report them.</p>
+  <p class="cert-body">has completed the <b>${esc(AGES[S.age].label)}</b> track: ${total} lessons on scams, phishing, social engineering${pathUnits().includes("ransom")?", ransomware, nation-state attacks":""} and how to report them.</p>
   <div class="cert-meta"><div><span>Lessons</span><b>${done}/${total}</b></div><div><span>Accuracy</span><b>${acc}%</b></div><div><span>Date</span><b>${complete?esc(d):"—"}</b></div></div>`};
  draw();
  form.querySelector("#cert-name").oninput=e=>{S.name=e.target.value;save();draw()};
