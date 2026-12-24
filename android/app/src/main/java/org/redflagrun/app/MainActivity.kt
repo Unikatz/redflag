@@ -1,12 +1,14 @@
 package org.redflagrun.app
 
 import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
@@ -44,9 +46,8 @@ class MainActivity : ComponentActivity() {
 
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                     val url = request.url
-                    if (url.host == "appassets.androidplatform.net") return false
-                    // Source links and reporting sites open in the user's browser.
-                    startActivity(Intent(Intent.ACTION_VIEW, url))
+                    if (url.scheme == "https" && url.host == "appassets.androidplatform.net") return false
+                    openOutside(url)
                     return true
                 }
             }
@@ -73,6 +74,21 @@ class MainActivity : ComponentActivity() {
 
         if (savedInstanceState != null) webView.restoreState(savedInstanceState)
         else webView.loadUrl("https://appassets.androidplatform.net/assets/index.html")
+    }
+
+    /** Source links and reporting sites open in the user's own apps. Any other kind of link is ignored. */
+    private fun openOutside(url: Uri) {
+        val action = when (url.scheme?.lowercase()) {
+            "https", "http" -> Intent.ACTION_VIEW
+            "mailto" -> Intent.ACTION_SENDTO
+            "tel" -> Intent.ACTION_DIAL   // shows the number; the user decides whether to call
+            else -> return
+        }
+        try {
+            startActivity(Intent(action, url))
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.no_app_for_link, Toast.LENGTH_LONG).show()
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

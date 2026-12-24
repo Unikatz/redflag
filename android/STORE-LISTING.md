@@ -2,6 +2,13 @@
 
 Draft for the product owner to approve. Nothing here is published.
 
+> **Settle before submitting: target age (checked 24 Dec 2026).** The Kids track (8 to 12) stays in this release, and the wording below says there are cases for kids. Google Play treats an app as aimed at children when it is designed for an age group under 13, and then its Families policy applies. Google also reviews the app and listing itself, and wrong answers in Play Console can get an app removed. So a "13 and over only" declaration doesn't fit an app with a Kids track. Pick one:
+>
+> 1. **Declare the younger ages too** (9 to 12, and 6 to 8 because the track starts at 8) and meet the Families policy. The app has no ads, accounts or tracking, which helps. Still to check: Google Fonts receives the device's IP address, so bundle the fonts in the app.
+> 2. **Hide the Kids track in the Android build only,** take kids out of this listing, and declare 13 and over. Kids can still play on the website.
+>
+> Policy: https://support.google.com/googleplay/android-developer/answer/9893335 and https://support.google.com/googleplay/android-developer/answer/9867159
+
 **App name** (up to 30 characters)
 
 Red Flag Run

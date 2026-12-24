@@ -12,7 +12,7 @@ Red Flag Run is a free learning game. Players work through short *cases* built f
 | `privacy.html` | Public privacy policy at `/privacy`, for Google Play |
 | `manifest.webmanifest`, `sw.js`, `icons/`, `favicon.svg` | Make it installable ("Add to Home screen") and playable offline |
 | `vercel.json` | Clean URLs, security headers, caching |
-| `content/fresh.json` | **This week's cases**, refreshed every Saturday by pull request. See `content/README.md` |
+| `content/fresh.json` | **This week's cases**, refreshed every Saturday once the owner approves the test page. See `content/README.md` |
 | `scripts/validate-fresh.mjs`, `.github/workflows/` | Automatic checks on weekly content |
 | `android/` | Android Studio project that wraps the game for Google Play. See `android/README.md` |
 | `android/STORE-LISTING.md` | Draft wording for the Google Play listing |
@@ -25,8 +25,9 @@ Import this repo at **vercel.com → Add New → Project**. Keep the defaults (F
 
 - [ ] Replace `hello@[your-domain]` in `index.html`, `privacy.html` and `android/app/src/main/assets/index.html`
 - [ ] Bump `VERSION` in `sw.js` when you change `index.html` (weekly content doesn't need it)
-- [ ] For the first Play Store release (13+), hide the Kids track
+- [x] Kids track: decided 24 Dec 2026 to keep it in the first Play Store release
+- [ ] Before submitting, settle the Google Play target-age question in `android/STORE-LISTING.md`. A Kids track and a 13+ only declaration don't fit together
 
 ## Content
 
-There are 8 dossiers, 16 cases and 80 exercises across 5 formats: scam-or-legit, multiple choice, spot the red flags, match, and put in order. Age tracks are Kids, Teens, Adults, Seniors and At work. A wrong answer never costs anything: the game names the red flag and brings the question back for a second look. Official reporting channels are included for SG, MY, PH, IN, AU, UK and US. Content was checked against public sources up to 30 Oct 2026, with a source link on each question that quotes a statistic.
+There are 12 dossiers, 25 cases and 123 exercises across 5 formats: scam-or-legit, multiple choice, spot the red flags, match, and put in order. Age tracks are Kids, Teens, Adults, Seniors and At work. A wrong answer never costs anything: the game names the red flag and brings the question back for a second look. Official reporting channels are included for SG, MY, PH, IN, AU, UK and US. Content was checked against public sources up to 30 Oct 2026, with a source link on each question that quotes a statistic.
