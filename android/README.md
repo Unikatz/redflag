@@ -1,8 +1,8 @@
 # Red Flag Run: Android MVP
 
-**Vision:** cyber security awareness for everyone, regardless of age and where you are.
+**Vision:** help anyone, anywhere, feel confident rather than afraid around new tech, by practising real scams safely and always knowing what to do next.
 
-Red Flag Run is a case-file style learning game. Short daily lessons teach people to spot scams, from fake parcel texts to ransomware and nation-state cyber operations. Mascot: **Pip**, a little shield with a red flag.
+Red Flag Run is a case-file style learning game. Players practise real scams safely, in short cases. Store wording is in `STORE-LISTING.md`. Mascot: **Pip**, a little shield with a red flag.
 
 ---
 
@@ -24,7 +24,7 @@ No API keys or backend are needed. The game runs fully offline. Fonts load from 
 | `MainActivity.kt` | A native WebView shell. It serves the game from a secure local origin so progress persists, handles edge-to-edge insets and the back button, and opens outside links in the browser |
 | `res/` | App name, theme and an adaptive launcher icon (Pip) |
 
-Progress is saved on the device: XP, streak, shields, finished lessons and mistakes. Nothing is collected or sent anywhere.
+Progress is saved on the device: finished lessons, points per case, the player's chosen "why", how-sure totals, protections marked as done, confidence answers and questions to look at again. Nothing is collected or sent anywhere.
 
 To update the game content, edit `UNITS` in `index.html`. Every exercise is one line built with a small helper (`C`, `P`, `F`, `M`, `O`).
 
@@ -33,12 +33,19 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 ## What's in the MVP
 
 **Learning loop (Duolingo-style)**
-- Onboarding: choose an age group, country and daily goal
+- Onboarding: choose an age group, country and what matters most to you ("Choose your why")
 - Lesson path of units and lessons, which unlock in order with a START marker
-- 5 shields. A wrong answer costs one. Practice refills them
-- Daily streak, XP, daily-goal ring, perfect-lesson bonus
+- Blame-free feedback. A miss costs nothing, names the red flag and comes back for a second look
+- "Good catch": calling a safe message a scam earns a small reward for being careful
+- Points live inside a case only (with a perfect-case bonus). No streaks, ranks, daily goals or leaderboards
 - Wrong answers come back at the end of the lesson and are saved for Practice
-- A celebration screen showing XP, accuracy and streak
+- "Your next move" at the end of each case: one real protection, 5 minutes or less, with steps and a Done button
+- Recovery cases ("I already clicked"): clicked a link, shared a code, sent money. Each ends with a step-by-step recovery checklist, also kept in the Report tab
+- AI-era cases: a cloned family voice call, a deepfake video call from a "boss", and private client data in AI tools
+- Everyday is the default track. Ransomware and nation-state cases are an opt-in Advanced track (switch in My safety, or "Add Advanced cases" at the end of Cases). Not offered on the Kids track
+- Confidence pulse: "I know what to do if something feels off" (1 to 5) before the first case and after every 5th case closed. Players can skip it
+- A case report showing points for this case and answers right first time
+- My safety tab: the player's why, a Safety map that lights up as real protections are switched on, and a Gut-feel compass ("when you felt sure, you were right 8 times out of 10")
 - Sound and haptic feedback (toggle in Profile)
 
 **5 exercise types**
@@ -56,10 +63,10 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 | Teens (13 to 17) | Basics, Texts & Calls, Feeds & AI, Money, Work, Ransomware, Nation State |
 | Adults (18 to 59) | Basics, Texts & Calls, Money, Work, Feeds & AI, Ransomware, Nation State |
 | Seniors (60+) | Basics, Texts & Calls, Money, Feeds & AI. Large text is on by default |
-| At work | Basics, Texts & Calls, At Work, Money, Feeds & AI, Ransomware. Team mode: no shields |
+| At work | Basics, Texts & Calls, At Work, Money, Feeds & AI, Ransomware |
 
 **Pilot-ready for SMEs and schools (v0.2)**
-- An "At work" track with **team mode**: no shields, so staff can't get locked out of training
+- An "At work" track for staff training. Nobody can get locked out
 - A **completion certificate** with name and organisation, plus a preview with a watermark until the track is done
 - A **source link** on every question that quotes a statistic or incident
 - Country-neutral wording: Singapore figures are labelled as Singapore, and one Singapore-only question swaps for a neutral one in other countries
@@ -80,15 +87,18 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 
 - [ ] First launch shows onboarding. Finishing it starts lesson 1 straight away
 - [ ] Each of the 5 exercise types works and shows the right/wrong feedback panel
-- [ ] A wrong answer costs a shield and the question comes back later in the lesson
-- [ ] At 0 shields, the "out of shields" sheet offers Practice. Finishing Practice refills to 5
-- [ ] Finishing a lesson unlocks the next node and updates XP, streak and daily goal
+- [ ] A miss says "Good try", names the red flag or clue, and the question comes back later in the case
+- [ ] Calling a safe message a scam says "Good catch" and adds 2 points to the case
+- [ ] The confidence question shows before the first case and after the 5th case closed, and not in between
+- [ ] Every case ends with "Your next move". Tapping Done saves it, and it stays done after a restart
+- [ ] Finishing a lesson unlocks the next case. No streak, rank or total XP shows anywhere outside the case report
+- [ ] On a first try, "Not sure / A hunch / Sure" locks in the answer, and the Gut-feel compass in My safety counts it
 - [ ] Switching the age track in Profile changes the path
 - [ ] Switching the country changes the Report tab and the country question
 - [ ] Large text works for seniors. Dark mode follows the phone setting
 - [ ] Android back button: closes dialogs, asks before quitting a lesson, returns to the Learn tab
 - [ ] Source links open in the phone's browser
-- [ ] "At work" track: no shields are shown or lost, and finishing the track offers the certificate
+- [ ] "At work" track: finishing the track offers the certificate
 - [ ] Certificate shows a PREVIEW watermark until the track is complete, and updates as you type a name
 - [ ] Privacy & disclaimer page opens from Profile and the back button returns
 - [ ] Close and reopen the app: progress is still there
@@ -98,9 +108,9 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 1. **Live content feed.** A small backend pulls scam alerts (ScamShield, police, CISA, national CERTs) and turns them into a "daily drop" lesson
 2. **Languages.** Start with Malay, Tagalog, Hindi, Tamil and Chinese. The content is already separated from the code, so this is mainly translation and review
 3. **More countries and local examples,** such as local banks, delivery firms and payment apps
-4. **Daily reminder notifications** to protect streaks
-5. **Family mode.** A parent or grandchild links accounts and sees each other's streaks
-6. **Leagues and friends.** Weekly XP leaderboards
+4. **Weekly seasons.** Each week's cases form a season you can join any time; past seasons stay open (no streaks or reminders)
+5. **Circle of care.** People you've shared a case or set up a safe word with (no leaderboards)
+6. **Field notebook and Then and now** from the vision refresh
 7. **Accounts and cloud sync,** so progress moves between phones
 8. **Accessibility pass:** screen-reader testing, colour-blind check and voice-over mode for seniors
 9. **Content review by experts** in each country before public launch

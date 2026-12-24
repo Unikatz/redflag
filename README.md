@@ -1,8 +1,8 @@
 # Red Flag Run
 
-**Cyber security awareness for everyone, regardless of age and where you are.**
+**Help anyone, anywhere, feel confident rather than afraid around new tech, by practising real scams safely and always knowing what to do next.**
 
-Red Flag Run is a free learning game. Players work through short daily *cases* built from real scam reports. The cases range from fake parcel texts and deepfakes to ransomware and nation-state cyber operations. There are no ads, no tracking and no accounts. Progress stays on the device.
+Red Flag Run is a free learning game. Players work through short *cases* built from real scam reports, such as fake parcel texts, fake friends and fake videos. Every case ends with "Your next move": one real protection that takes 5 minutes or less. The goal is that every player leaves a case more confident, not just with a higher score. There are no ads, no tracking and no accounts. Progress stays on the device.
 
 ## What's in this repo
 
@@ -15,6 +15,7 @@ Red Flag Run is a free learning game. Players work through short daily *cases* b
 | `content/fresh.json` | **This week's cases**, refreshed every Saturday by pull request. See `content/README.md` |
 | `scripts/validate-fresh.mjs`, `.github/workflows/` | Automatic checks on weekly content |
 | `android/` | Android Studio project that wraps the game for Google Play. See `android/README.md` |
+| `android/STORE-LISTING.md` | Draft wording for the Google Play listing |
 
 ## Deploy the website (Vercel)
 
@@ -28,4 +29,4 @@ Import this repo at **vercel.com → Add New → Project**. Keep the defaults (F
 
 ## Content
 
-There are 8 dossiers, 16 cases and 80 exercises across 5 formats: scam-or-legit, multiple choice, spot the red flags, match, and put in order. Age tracks are Kids, Teens, Adults, Seniors and At work (team mode). Official reporting channels are included for SG, MY, PH, IN, AU, UK and US. Content was checked against public sources up to 30 Oct 2026, with a source link on each question that quotes a statistic.
+There are 8 dossiers, 16 cases and 80 exercises across 5 formats: scam-or-legit, multiple choice, spot the red flags, match, and put in order. Age tracks are Kids, Teens, Adults, Seniors and At work. A wrong answer never costs anything: the game names the red flag and brings the question back for a second look. Official reporting channels are included for SG, MY, PH, IN, AU, UK and US. Content was checked against public sources up to 30 Oct 2026, with a source link on each question that quotes a statistic.

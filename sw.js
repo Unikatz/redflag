@@ -1,6 +1,6 @@
 // Red Flag Run service worker: lets the game open and play offline.
 // Bump VERSION whenever you deploy new content so players get the update.
-const VERSION = "rfr-v0.4.0";
+const VERSION = "rfr-v0.6.0";
 const CORE = ["/", "/privacy", "/manifest.webmanifest", "/favicon.svg", "/icons/icon-192.png", "/icons/icon-512.png", "/content/fresh.json"];
 
 self.addEventListener("install", (e) => {
