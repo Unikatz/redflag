@@ -314,8 +314,8 @@ details.panel summary{cursor:pointer;list-style-position:outside;min-height:28px
 
 /* ---------- Regions: official reporting channels ---------- */
 const REGIONS = {
-  SG:{name:"Singapore",flag:"🇸🇬",emergency:"999",child:[{label:"Tinkle Friend, for children up to 13",value:"1800 2744 788",hours:"Monday to Friday, 2.30 pm to 5 pm. Not on public holidays."},{label:"At other times: national mindline",value:"1771"}],short:"ScamShield Helpline 1799",lines:[{label:"ScamShield Helpline (check or report)",value:"1799"}],links:[{label:"scamshield.gov.sg",url:"https://www.scamshield.gov.sg/"}]},
-  MY:{name:"Malaysia",flag:"🇲🇾",emergency:"999",child:[{label:"Buddy Bear, for ages 6 to 18",value:"1800 18 2327",hours:"Every day, 6 pm to midnight."},{label:"Talian Kasih, day and night",value:"15999"}],short:"NSRC hotline 997",lines:[{label:"National Scam Response Centre (24 hours)",value:"997"}],links:[{label:"malaysia.gov.my: NSRC 997",url:"https://www.malaysia.gov.my/en/topics/nsrc-997-hotline"}]},
+  SG:{name:"Singapore",flag:"🇸🇬",emergency:"999",sms:"70999",child:[{label:"Tinkle Friend, for children up to 13",value:"1800 2744 788",hours:"Monday to Friday, 2.30 pm to 5 pm. Not on public holidays."},{label:"At other times: national mindline",value:"1771"}],safe:[{label:"National Anti-Violence Helpline, day and night",value:"1800 777 0000"},{label:"National mindline, day and night",value:"1771"}],short:"ScamShield Helpline 1799",lines:[{label:"ScamShield Helpline (check or report)",value:"1799"}],links:[{label:"scamshield.gov.sg",url:"https://www.scamshield.gov.sg/"}]},
+  MY:{name:"Malaysia",flag:"🇲🇾",emergency:"999",child:[{label:"Buddy Bear, for ages 6 to 18",value:"1800 18 2327",hours:"Every day, 6 pm to midnight."},{label:"Talian Kasih, day and night",value:"15999"}],safe:[{label:"Talian Kasih, day and night",value:"15999"},{label:"Buddy Bear, for ages 6 to 18",value:"1800 18 2327",hours:"Every day, 6 pm to midnight."}],short:"NSRC hotline 997",lines:[{label:"National Scam Response Centre (24 hours)",value:"997"}],links:[{label:"malaysia.gov.my: NSRC 997",url:"https://www.malaysia.gov.my/en/topics/nsrc-997-hotline"}]},
   PH:{name:"Philippines",flag:"🇵🇭",emergency:"911",child:[{label:"Bantay Bata",value:"163",hours:"Every day, 7 am to 7 pm."}],short:"CICC hotline 1326",lines:[{label:"CICC Inter-Agency Response Center",value:"1326"}],links:[{label:"ABS-CBN: report scams to 1326",url:"https://abs-cbn.com/business/2024/11/10/cicc-report-scams-to-government-instead-of-ranting-on-social-media-951"}]},
   IN:{name:"India",flag:"🇮🇳",emergency:"112",child:[{label:"Child Helpline, day and night",value:"1098"}],short:"Cyber Crime Helpline 1930",lines:[{label:"National Cyber Crime Helpline",value:"1930"}],links:[{label:"cybercrime.gov.in",url:"https://cybercrime.gov.in/"},{label:"Chakshu (report suspicious calls/texts)",url:"https://sancharsaathi.gov.in/sfc/"}]},
   AU:{name:"Australia",flag:"🇦🇺",emergency:"000",child:[{label:"Kids Helpline, day and night",value:"1800 55 1800"}],short:"Scamwatch / ReportCyber",lines:[],links:[{label:"scamwatch.gov.au",url:"https://www.scamwatch.gov.au/"},{label:"ReportCyber at cyber.gov.au",url:"https://www.cyber.gov.au/report-and-recover/report"}]},
@@ -720,16 +720,18 @@ const KIDS_HELP={
 const KIDS_TELL={
  home:{em:"🏠",title:"A grown-up at home"},
  other:{em:"🙋",title:"Another grown-up I trust",sub:"A teacher, grandparent or coach"},
- later:{em:"💭",title:"I'm not ready yet"}
+ later:{em:"💭",title:"I'm not ready yet"},
+ unsafe:{em:"🛟",title:"I don't have a grown-up I feel safe with"}
 };
 function hotlineRow(l){
  const row=h(`<div class="hotline"><div><span class="muted small">${esc(l.label)}</span><b>${esc(l.value)}</b>${l.hours?`<span class="muted small">${esc(l.hours)}</span>`:""}</div><button class="copy">Copy</button></div>`);
  row.querySelector(".copy").onclick=async e=>{const btn=e.currentTarget;try{await navigator.clipboard.writeText(l.value);btn.textContent="Copied"}catch(err){const sel=getSelection(),rg=document.createRange();rg.selectNodeContents(row.querySelector("b"));sel.removeAllRanges();sel.addRange(rg);btn.textContent="Selected"}};
  return row;
 }
-function childHelplines(){
+// safe: lines for a child who has no safe adult, in countries where the best first call differs from the usual child line.
+function childHelplines(unsafe){
  const r=REGIONS[S.region],box=h(`<div class="stack"></div>`);
- r.child.forEach(l=>box.append(hotlineRow(l)));
+ ((unsafe&&r.safe)||r.child).forEach(l=>box.append(hotlineRow(l)));
  if(!r.child.length)box.append(h(`<p style="margin:0">Many countries have a free helpline just for children. A teacher can help you find yours, or look here: <a href="https://childhelplineinternational.org/" target="_blank" rel="noopener" style="font-weight:800">Child Helpline International ↗</a></p>`));
  return box;
 }
@@ -747,6 +749,10 @@ function kidsHelp(){
   const who=h(`<div class="choices" role="group" aria-label="Choose who to tell"></div>`),then=h(`<div class="stack"></div>`);
   list(KIDS_TELL,who,k=>{then.innerHTML="";
    if(k==="later")then.append(h(`<p><b>That's okay.</b> You can tell someone when you're ready. Until then, you can talk to a helpline for children. You can ask them for help with this.</p>`),childHelplines());
+   else if(k==="unsafe"){const {emergency:em,sms}=REGIONS[S.region];
+    then.append(h(`<p><b>You deserve to feel safe, and you don't have to do this alone.</b> If someone is hurting you, or you think they might, ${em?`call <b>${em}</b> now`:"call your local emergency number now"}.${sms?` If it isn't safe to talk, text <b>${sms}</b>.`:""}</p>`),
+     h(`<p>You can also talk to someone here. It's okay to call even if you're not sure what to say.</p>`),childHelplines(true),
+     h(`<p class="small">If you can, call from a place where you feel safe. The call may show on the phone. A teacher or school counsellor can help you too.</p>`))}
    else then.append(h(`<p>You can say this, or show them this screen:</p>`),h(`<p style="font-size:1.1rem"><b>“${esc(w.say)}”</b></p>`),grownupCard())});
   out.append(who,then)});
  const em=REGIONS[S.region].emergency;
