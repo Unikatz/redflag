@@ -171,8 +171,8 @@ select{font:inherit;font-weight:600;color:var(--ink);background:var(--sunk);bord
 .opts{display:grid;gap:8px}
 .opt{text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-weight:600;display:flex;gap:12px;align-items:flex-start}
 .opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
-.opt[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.opt[aria-pressed="true"] .k{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.opt[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt[aria-checked="true"] .k{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .opt.ok{border-color:var(--safe);background:var(--safe-bg);box-shadow:inset 0 0 0 1px var(--safe)}
 .opt.ok .k{background:var(--safe);border-color:var(--safe);color:#fff}
 .opt.no{border-color:var(--amber);background:var(--amber-bg);box-shadow:inset 0 0 0 1px var(--amber)}
@@ -307,19 +307,19 @@ details.panel summary{cursor:pointer;list-style-position:outside;min-height:28px
 
 /* ---------- Regions: official reporting channels ---------- */
 const REGIONS = {
-  SG:{name:"Singapore",flag:"🇸🇬",emergency:"999",short:"ScamShield Helpline 1799",lines:[{label:"ScamShield Helpline (check or report)",value:"1799"}],links:[{label:"scamshield.gov.sg",url:"https://www.scamshield.gov.sg/"}]},
-  MY:{name:"Malaysia",flag:"🇲🇾",emergency:"999",short:"NSRC hotline 997",lines:[{label:"National Scam Response Centre (24 hours)",value:"997"}],links:[{label:"malaysia.gov.my: NSRC 997",url:"https://www.malaysia.gov.my/en/topics/nsrc-997-hotline"}]},
-  PH:{name:"Philippines",flag:"🇵🇭",emergency:"911",short:"CICC hotline 1326",lines:[{label:"CICC Inter-Agency Response Center",value:"1326"}],links:[{label:"ABS-CBN: report scams to 1326",url:"https://abs-cbn.com/business/2024/11/10/cicc-report-scams-to-government-instead-of-ranting-on-social-media-951"}]},
-  IN:{name:"India",flag:"🇮🇳",emergency:"112",short:"Cyber Crime Helpline 1930",lines:[{label:"National Cyber Crime Helpline",value:"1930"}],links:[{label:"cybercrime.gov.in",url:"https://cybercrime.gov.in/"},{label:"Chakshu (report suspicious calls/texts)",url:"https://sancharsaathi.gov.in/sfc/"}]},
-  AU:{name:"Australia",flag:"🇦🇺",emergency:"000",short:"Scamwatch / ReportCyber",lines:[],links:[{label:"scamwatch.gov.au",url:"https://www.scamwatch.gov.au/"},{label:"ReportCyber at cyber.gov.au",url:"https://www.cyber.gov.au/report-and-recover/report"}]},
-  UK:{name:"United Kingdom",flag:"🇬🇧",emergency:"999",short:"Report Fraud 0300 123 2040",lines:[{label:"Report Fraud (England, Wales, NI)",value:"0300 123 2040"},{label:"Forward scam texts to",value:"7726"}],links:[{label:"reportfraud.police.uk",url:"https://www.reportfraud.police.uk/"}],note:"In Scotland, call Police Scotland on 101."},
-  US:{name:"United States",flag:"🇺🇸",emergency:"911",short:"ReportFraud.ftc.gov",lines:[],links:[{label:"ReportFraud.ftc.gov",url:"https://reportfraud.ftc.gov/"},{label:"FBI IC3 (internet crime)",url:"https://www.ic3.gov/"}]},
-  GL:{name:"Somewhere else",flag:"🌍",emergency:"",short:"Your bank and local police",lines:[],links:[],note:"Call your bank on the number printed on your card, then report to your local police. Report the scam account on the app or site where you met it."}
+  SG:{name:"Singapore",flag:"🇸🇬",emergency:"999",sms:"70999",child:[{label:"Tinkle Friend, for children up to 13",value:"1800 2744 788",hours:"Monday to Friday, 2.30 pm to 5 pm. Not on public holidays."},{label:"At other times: national mindline",value:"1771"}],safe:[{label:"National Anti-Violence Helpline, day and night",value:"1800 777 0000"},{label:"National mindline, day and night",value:"1771"}],short:"ScamShield Helpline 1799",lines:[{label:"ScamShield Helpline (check or report)",value:"1799"}],links:[{label:"scamshield.gov.sg",url:"https://www.scamshield.gov.sg/"}]},
+  MY:{name:"Malaysia",flag:"🇲🇾",emergency:"999",child:[{label:"Buddy Bear, for ages 6 to 18",value:"1800 18 2327",hours:"Every day, 6 pm to midnight."},{label:"Talian Kasih, day and night",value:"15999"}],safe:[{label:"Talian Kasih, day and night",value:"15999"},{label:"Buddy Bear, for ages 6 to 18",value:"1800 18 2327",hours:"Every day, 6 pm to midnight."}],short:"NSRC hotline 997",lines:[{label:"National Scam Response Centre (24 hours)",value:"997"}],links:[{label:"malaysia.gov.my: NSRC 997",url:"https://www.malaysia.gov.my/en/topics/nsrc-997-hotline"}]},
+  PH:{name:"Philippines",flag:"🇵🇭",emergency:"911",child:[{label:"Bantay Bata",value:"163",hours:"Every day, 7 am to 7 pm."}],short:"CICC hotline 1326",lines:[{label:"CICC Inter-Agency Response Center",value:"1326"}],links:[{label:"ABS-CBN: report scams to 1326",url:"https://abs-cbn.com/business/2024/11/10/cicc-report-scams-to-government-instead-of-ranting-on-social-media-951"}]},
+  IN:{name:"India",flag:"🇮🇳",emergency:"112",child:[{label:"Child Helpline, day and night",value:"1098"}],short:"Cyber Crime Helpline 1930",lines:[{label:"National Cyber Crime Helpline",value:"1930"}],links:[{label:"cybercrime.gov.in",url:"https://cybercrime.gov.in/"},{label:"Chakshu (report suspicious calls/texts)",url:"https://sancharsaathi.gov.in/sfc/"}]},
+  AU:{name:"Australia",flag:"🇦🇺",emergency:"000",child:[{label:"Kids Helpline, day and night",value:"1800 55 1800"}],short:"Scamwatch / ReportCyber",lines:[],links:[{label:"scamwatch.gov.au",url:"https://www.scamwatch.gov.au/"},{label:"ReportCyber at cyber.gov.au",url:"https://www.cyber.gov.au/report-and-recover/report"}]},
+  UK:{name:"United Kingdom",flag:"🇬🇧",emergency:"999",child:[{label:"Childline, day and night",value:"0800 1111"}],short:"Report Fraud 0300 123 2040",lines:[{label:"Report Fraud (England, Wales, NI)",value:"0300 123 2040"},{label:"Forward scam texts to",value:"7726"}],links:[{label:"reportfraud.police.uk",url:"https://www.reportfraud.police.uk/"}],note:"In Scotland, call Police Scotland on 101."},
+  US:{name:"United States",flag:"🇺🇸",emergency:"911",child:[{label:"Childhelp, call or text",value:"800 422 4453"}],short:"ReportFraud.ftc.gov",lines:[],links:[{label:"ReportFraud.ftc.gov",url:"https://reportfraud.ftc.gov/"},{label:"FBI IC3 (internet crime)",url:"https://www.ic3.gov/"}]},
+  GL:{name:"Somewhere else",flag:"🌍",emergency:"",child:[],short:"Your bank and local police",lines:[],links:[],note:"Call your bank on the number printed on your card, then report to your local police. Report the scam account on the app or site where you met it."}
 };
 
 const AGES = {
-  kids:{label:"Kids",sub:"8 to 12",em:"🧒",path:["basics","game","msgs","feeds"]},
-  teens:{label:"Teens",sub:"13 to 17",em:"🎧",path:["basics","msgs","feeds","ai","money","recover","work","ransom","nation"]},
+  kids:{label:"Kids",sub:"8 to 12",em:"🧒",path:["basics","game","krecover","msgs","feeds"]},
+  teens:{label:"Teens",sub:"13 to 17",em:"🎧",path:["basics","msgs","tgame","feeds","ai","money","recover","work","ransom","nation"]},
   adults:{label:"Adults",sub:"18 to 59",em:"💼",path:["basics","msgs","money","recover","work","feeds","ai","ransom","nation"]},
   seniors:{label:"Seniors",sub:"60 and up",em:"🌿",path:["basics","msgs","money","recover","feeds","ai"],large:true},
   work:{label:"At work",sub:"Staff training",em:"🏢",path:["basics","msgs","work","money","recover","feeds","ai","ransom"]}
@@ -361,8 +361,30 @@ game:{title:"Game On",sub:"Staying safe while you play",color:"#2F8CE0",lessons:
   C("Someone online says ‘Keep our chats a secret from your parents.’ That is…",["Normal for friends","A big red flag. Tell a trusted adult","Fine if they play the same game","A fun secret"],1,"Safe people don't ask you to hide things from your family. Telling an adult is always okay, and you won't be in trouble.","Secret = red flag"),
   F("Tap every red flag in this message","Game DM","Unknown player",["GG, nice game!","!Congrats, you won a free legendary skin 🎉","!Claim it before midnight","!Send me a photo of your mum's bank card to verify"],"Surprise prizes, a deadline and asking for a card are all scam signs. ‘GG, nice game’ is just friendly.","Prize + deadline"),
   C("A video says ‘Download this mod for unlimited coins!’ What's the risk?",["None, mods are always safe","It might hide a virus or steal your account","It could make the game faster","It only works on weekends"],1,"Cheat tools from random sites often hide malware. Stick to the official store.","Fake downloads"),
-  O("Something online made you feel weird or scared. Put the steps in order",["Stop chatting","Take a screenshot","Tell a trusted adult","Block and report the account"],"Stop first, save proof, get help, then block so they can't reach you again.","Stop, save, tell"),
-  C("Which password is strong AND easy to remember?",["123456","yourname","rocket-pancake-violet-17","password"],2,"Silly random words are long and memorable, which makes them hard to guess.","Passphrase")]}
+  O("Something online made you feel weird or scared. Put the steps in order",["Stop chatting","Keep the chat. Don't delete it","Tell a trusted adult","Block and report the account together"],"Stop first. Keep the chat so a grown-up can help. You don't need to take or send any pictures of it. Then block and report together.","Stop, keep, tell"),
+  C("Which password is strong AND easy to remember?",["123456","yourname","rocket-pancake-violet-17","password"],2,"Silly random words are long and memorable, which makes them hard to guess.","Passphrase")]},
+ {name:"Spot the Trick",intro:"Try this one with a grown-up. Talk about each message before you choose. There's no rush.",ex:[
+  P("Game chat","StarHelper_Kip","Sorry! I reported you by mistake. Send me your login code now or you will be banned today.",true,"Real game staff don't ask for your code in chat. Open the game and look at your account there. Never send a code to anyone.","Fake ban"),
+  C("A player says: ‘Let's chat on another app. Don't tell anyone.’ What can you do?",["Go to the other app, but only for a few minutes","Say no, and tell a grown-up about the secret","Give them your username, but not your real name"],1,"You can always say no, even to someone who seems nice. If a player asks you to keep a secret, tell a grown-up you trust.","Asks for a secret"),
+  P("Game chat","CoinFairy99","Free coins for everyone! Just log in here: puddle-planet-coins.example",true,"The link goes outside the game, and it wants your login. If you want to check for a gift, open the game yourself.","Login link"),
+  P("Notice inside the game","Puddle Planet","The game will close for repairs on Tuesday from 9 to 10 in the morning. Your things will be safe.",false,"This one is okay. It's inside the real game. It has no link, it doesn't ask for a code, and it doesn't rush you.","Inside the real game")]}
+]},
+
+krecover:{title:"Oops, I clicked",sub:"You're not in trouble. Here is what to do next",color:"#0B9A83",open:true,lessons:[
+ {name:"What do I do now?",intro:"You're not in trouble. Tricks like these fool grown-ups too. Let's practise what to do.",ex:[
+  C("You typed your game password on a page that looked like your game. Now it feels wrong. What is true?",["I'm in big trouble, so I should hide it","I'm not in trouble, and this can be fixed","It's too late to do anything about it now"],1,"The person who made the trick did something wrong, not you. Telling someone soon makes it easier to fix.","Not your fault"),
+  C("You typed your game password on a trick page. What is a good first step?",["Change your password in the real game","Type it again to see if the page works this time","Make a new account and don't tell anyone"],0,"A new password locks the trickster out. If you can't change it yourself, that's okay. Ask a grown-up to do it with you.","Change it"),
+  C("A player asked for the code on your screen, and you sent it. What should you do first?",["Send another code so that they go away","Ask them nicely to forget the code","Stop chatting and don't send any more"],2,"Stop first. Then tell a grown-up you trust that you shared a code, so they can help you keep your account safe.","Stop chatting"),
+  C("You want to tell a grown-up, but it's hard to start. Which words could help?",["‘Something happened in my game. Can you help me?’","‘Nothing happened. I just want a new password, that's all.’","‘My friend did it. I didn't touch anything.’"],0,"You don't need to explain it all at once. Asking for help is a brave way to start.","Ask for help"),
+  C("You don't feel ready to tell someone at home. What else can you do?",["Keep it a secret so that nobody gets upset with you","Talk to a teacher or call a children's helpline","Ask the player who tricked you what to do"],1,"There is always someone who can help. You'll find a children's helpline in the Report tab. You can tell someone at home later.","Someone can help")]}
+]},
+
+tgame:{title:"Game Chat",sub:"Fake bans, free coins and secret chats",color:"#2F8CE0",lessons:[
+ {name:"Spot the Trick",ex:[
+  P("Game chat","riftwolf_22","my bad, I reported you by accident 😬 message ModRyan and give him the code you get, or your account's banned tonight",true,"The apology, the ‘staff’ friend and the deadline are one script. Real staff don't ask for login codes in chat. Check your account status inside the game.","Fake ban"),
+  C("Someone from your squad says: ‘Let's move to another app. Don't tell anyone.’ What's the red flag?",["They often play late and never use their real name","They want the chat kept secret","They keep asking about your rank and your settings"],1,"Lots of friends chat in more than one app. Being told to hide it is what matters. You can say no, and if someone asks for secrecy, tell an adult you trust.","Secrecy"),
+  P("Stream chat","NovaDrops","GIVEAWAY: 5,000 coins for the first 100 people. Log in with your game account: skyrift-drops.example",true,"A login page outside the game can take your password, and ‘first 100’ is there to rush you. Open the game yourself and look for the offer.","Login link"),
+  P("Notice inside the game","Skyrift Arena","Season 4 ends on Sunday. Your rank rewards will arrive in your in-game inbox.",false,"This one is fine. It's inside the real game, with no link, no code and nothing to rush. Not every message is a trick.","Inside the real game")]}
 ]},
 
 msgs:{title:"Texts & Calls",sub:"Fake messages, fake friends and fake officials",color:"#E0412A",lessons:[
@@ -504,8 +526,8 @@ const SRC={
  sgnews:["Asia News Network, 27 Aug 2026","https://asianews.network/?p=297011"],
  bulletin:["ScamShield monthly bulletins 2026","https://www.scamshield.gov.sg/resources/scam-bulletins/"],
  stcol:["ScamShield × Straits Times column","https://scamshield.gov.sg/resources/straits-times-column/"],
- mcafee:["McAfee This Week in Scams, Sep 2026","https://www.mcafee.com/blogs/enterprise/shaping-the-future-of-cybersecurity"],
- redflag:["The Daily Red Flag #020, 2 Oct 2026","https://buttondown.com/beaware/archive/"],
+ mcafee:["McAfee This Week in Scams, Sep 2026","https://www.mcafee.com/blogs/security-news/this-week-in-scams-news-clickfix-attacks-hbo-max-reddit/"],
+ redflag:["The Daily Red Flag #020, 2 Oct 2026","https://buttondown.com/beaware/archive/the-daily-red-flag-020-the-crypto-token-promoted/"],
  voice:["IsThisAScam April 2026 report","https://isthisascam.to/blog/latest-scams-april-2026"],
  knowbe4:["KnowBe4: ransomware record Q3 2026","https://blog.knowbe4.com/report-ransomware-attacks-hit-a-record-high-in-q3-2026"],
  sophos:["Sophos State of Ransomware 2026","https://assets.sophos.com/X24WTUEQ/at/jbww7pmb8n3gp99wr6hfq4/sophos-state-ransomware-report-2026.pdf"],
@@ -539,7 +561,7 @@ const SOURCES = [
  ["CISA/NSA/FBI on Volt Typhoon (ABC7)","https://abc7.com/chinese-hackers-spent-up-to-5-years-in-us-networks-cyber-officials/14400555/"]
 ];
 
-/* ---------- Weekly cases: content/fresh.json, reviewed through a pull request ---------- */
+/* ---------- Weekly cases: content/fresh.json, approved by the owner on a test page before it goes live ---------- */
 let FRESH=null;
 function normEx(e){
  if(!e||typeof e!=="object")return null;
@@ -586,6 +608,12 @@ function loadState(raw){
  if(!o||typeof o!=="object"||Array.isArray(o))return d;
  Object.keys(d).forEach(k=>{const v=o[k];if(v==null)return;if(d[k]===null||(typeof v===typeof d[k]&&Array.isArray(v)===Array.isArray(d[k])))d[k]=v});
  if(!AGES[d.age])d.age="teens";if(!REGIONS[d.region])d.region="GL";
+ // Finished cases, protections, questions to look at again and confidence answers: keep only entries with the right shape.
+ const obj=v=>!!v&&typeof v==="object"&&!Array.isArray(v),keep=(o,ok)=>Object.fromEntries(Object.entries(o).filter(([k,v])=>ok(k,v)));
+ d.done=keep(d.done,(k,v)=>/^[a-z0-9-]+:\d+$/.test(k)&&obj(v)&&Number.isFinite(v.acc)&&v.acc>=0&&v.acc<=100);
+ d.moves=keep(d.moves,(k,v)=>/^[a-z_]+$/.test(k)&&!!v);
+ d.mistakes=d.mistakes.filter(id=>typeof id==="string"&&/^[a-z0-9-]+:\d+:\d+$/.test(id));
+ d.pulse=d.pulse.filter(p=>obj(p)&&typeof p.day==="string"&&(p.score===null||(Number.isInteger(p.score)&&p.score>=1&&p.score<=5)));
  // Players who already opened Advanced cases keep them on screen.
  if(typeof o.advanced!=="boolean"&&Object.keys(d.done).some(k=>ADVANCED.includes(k.split(":")[0])))d.advanced=true;
  const g=d.gut;d.gut={};GUT_LEVELS.forEach(k=>{const v=g&&g[k];d.gut[k]=Array.isArray(v)&&v.length===2&&v.every(n=>Number.isInteger(n)&&n>=0)&&v[0]<=v[1]?v:[0,0]});
@@ -607,7 +635,7 @@ const pathUnits=()=>[...AGES[S.age].path.filter(u=>!ADVANCED.includes(u)),...(S.
 const lessonKey=(u,i)=>u+":"+i;
 function allLessons(){const out=[];pathUnits().forEach(u=>UNITS[u].lessons.forEach((l,i)=>out.push({u,i})));return out}
 function currentLesson(){return allLessons().find(l=>!S.done[lessonKey(l.u,l.i)])||null}
-function isUnlocked(u,i){if(UNITS[u]&&UNITS[u].fresh)return true;const all=allLessons();const idx=all.findIndex(l=>l.u===u&&l.i===i);return idx===0||!!S.done[lessonKey(all[idx-1].u,all[idx-1].i)]||!!S.done[lessonKey(u,i)]}
+function isUnlocked(u,i){if(UNITS[u]&&(UNITS[u].fresh||UNITS[u].open))return true; /* open: help cases are never locked */ const all=allLessons();const idx=all.findIndex(l=>l.u===u&&l.i===i);return idx===0||!!S.done[lessonKey(all[idx-1].u,all[idx-1].i)]||!!S.done[lessonKey(u,i)]}
 function vibrate(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 let actx=null;
 function tone(ok){if(!S.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);const t=actx.currentTime;
@@ -615,7 +643,7 @@ function tone(ok){if(!S.sound)return;try{actx=actx||new (window.AudioContext||wi
  o.type=ok?"triangle":"sine";g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(ok?.18:.07,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.start(t);o.stop(t+.3)}catch(e){}}
 
 /* ---------- Threat level and case numbers (no ranks: no single number is the headline) ---------- */
-const THREAT={basics:1,game:1,msgs:2,money:2,recover:2,feeds:3,ai:3,work:3,ransom:4,nation:5};
+const THREAT={basics:1,game:1,krecover:1,tgame:2,msgs:2,money:2,recover:2,feeds:3,ai:3,work:3,ransom:4,nation:5};
 const caseNo=()=>UNITS[R.u]&&UNITS[R.u].fresh?"NEW-"+(R.li+1):String(pathUnits().indexOf(R.u)+1).padStart(2,"0")+"-"+(R.li+1);
 
 /* ---------- Your next move: one real protection at the end of each case (5 minutes or less) ---------- */
@@ -636,19 +664,22 @@ const MOVES={
  backup:V("Start a backup of your photos and files",5,["Open Settings on your phone and search for \"backup\".","Turn on automatic backup.","For files you can't lose, plan a second copy on a drive you keep unplugged."]),
  aitools:V("Set one rule for AI tools",3,["Write down one rule: names, addresses, account numbers and passwords never go into AI tools.","At work, ask which AI tools are approved, and use only those.","Tell one person at home or work, so you both follow it."]),
  router:V("Check that your home Wi-Fi updates itself",5,["Open the app or web page for your Wi-Fi box. The address is often on its label.","Look for \"update\" or \"firmware\" and turn on automatic updates.","If you can't find it, ask your internet provider to check for you."]),
+ passkey:V("Try a passkey on one account",2,["Open the account's own security settings, not a link from a message.","Look for \"Passkey\" and choose to add one. If it isn't there, keep 2-step verification on.","Confirm with your fingerprint, face or device PIN. Only save it on a device that's yours, not a shared one."]),
+ gamelogin:V("Turn on a second login check for your game account",4,["Open the game or its official website yourself, not from a link.","Find Account or Security in the settings.","Turn on \"2-step verification\" or \"two-factor\" if it's there. If not, give the game its own long password.","Never share the code, even with someone who says they're staff."]),
  k_adult:V("Pick your trusted adult",2,["Think of a grown-up you can tell anything to.","Tell them: \"If something online feels weird, I'll come to you.\"","Ask them to say yes, and that you won't be in trouble."]),
  k_pass:V("Make a silly secret password",5,["Ask a parent or guardian to help.","Pick four silly words that don't go together. Make up your own.","Change your game password to it. Only you and your grown-up should know it."]),
  k_chat:V("Check who can message you in your game",4,["Sit with a parent or guardian and open the game's settings.","Find Chat or Privacy.","Choose \"friends only\" or turn chat off."]),
+ k_check:V("Find where your game puts real messages",3,["Sit with a parent or guardian and open your game.","Look for the inbox, news or account page.","Next time someone in chat says you'll be banned or you won a prize, look there first."]),
  k_word:V("Make a family secret word",3,["Ask your family to pick a word only you all know.","Don't share it online or with friends.","If someone says \"your mum sent me\", ask for the word. No word? Go to a trusted adult."])
 };
 // Best protection for each case. If it's already on, the next one still to do is offered.
-const MOVE_FOR={"basics:0":["twostep","longpass"],"basics:1":["updates","bank"],"msgs:0":["safeword","helpline"],"msgs:1":["bank","helpline"],"money:0":["alerts"],"money:1":["limit"],"recover:0":["twostep","devices"],"recover:1":["twostep","alerts"],"recover:2":["limit","bank"],"ai:0":["safeword","helpline"],"ai:1":["callback","safeword"],"ai:2":["aitools"],
+const MOVE_FOR={"basics:0":["twostep","longpass","passkey"],"basics:1":["updates","bank"],"msgs:0":["safeword","helpline"],"msgs:1":["bank","helpline"],"tgame:0":["gamelogin","devices"],"money:0":["alerts"],"money:1":["limit"],"recover:0":["twostep","devices"],"recover:1":["twostep","alerts"],"recover:2":["limit","bank"],"ai:0":["safeword","helpline"],"ai:1":["callback","safeword"],"ai:2":["aitools"],
  "feeds:0":["profile"],"feeds:1":["devices"],"work:0":["callback"],"work:1":["workreport"],"ransom:0":["backup"],"ransom:1":["workreport","backup"],"nation:0":["router"],"nation:1":["updates","router"]};
-const MOVE_FOR_KIDS={"basics:0":["k_pass"],"basics:1":["k_adult"],"game:0":["k_chat"],"game:1":["k_adult"],"msgs:0":["k_word"],"msgs:1":["k_adult"],"feeds:0":["k_chat"],"feeds:1":["k_pass"]};
+const MOVE_FOR_KIDS={"basics:0":["k_pass"],"basics:1":["k_adult"],"game:0":["k_chat"],"game:1":["k_adult"],"game:2":["k_check","k_chat"],"krecover:0":["k_adult","k_pass"],"msgs:0":["k_word"],"msgs:1":["k_adult"],"feeds:0":["k_chat"],"feeds:1":["k_pass"]};
 function moveFor(key){
  const kids=S.age==="kids",first=(kids?MOVE_FOR_KIDS:MOVE_FOR)[key]||[];
  const skip=S.age==="teens"||S.age==="seniors"?["callback","workreport"]:[]; // office-only moves
- const rest=kids?["k_adult","k_word","k_pass","k_chat"]:["helpline","twostep","safeword","bank","updates","devices","longpass","alerts","profile","aitools","backup"];
+ const rest=kids?["k_adult","k_word","k_pass","k_chat","k_check"]:["helpline","twostep","safeword","bank","updates","devices","longpass","alerts","profile","aitools","backup","passkey"];
  const all=[...new Set([...first,...rest])].filter(id=>!skip.includes(id));
  return all.find(id=>!S.moves[id])||all[0];
 }
@@ -669,8 +700,72 @@ const RECOVERY={
  "recover:2":{title:"If you sent money",steps:rep=>["Stop paying and stop replying. Never pay a fee to get your money back.","Call your bank now on the number on your card. Ask them to stop or trace the payment.",reportStep(rep),"Keep proof: screenshots of chats, the account you paid, dates and amounts.","Watch out for ‘recovery’ offers. People who ask for a fee to get your money back are scammers too.","Tell someone you trust. It's not your fault, and talking helps stop the next scam."]}
 };
 function recoveryCard(key){
+ if(key==="krecover:0")return kidsHelp();
  const r=RECOVERY[key];if(!r)return null;
  return h(`<section class="move recovery" aria-label="Recovery checklist"><div class="mono">Your recovery checklist · if it ever happens for real</div><h2>${esc(r.title)}</h2><ol class="steps">${r.steps(false).map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="muted small">You'll always find this in the Report tab.</p></section>`);
+}
+
+/* ---------- Kids help path: what happened, one step, then choose who to tell. No bank steps, no blame. ---------- */
+const KIDS_HELP={
+ pass:{em:"🔑",title:"I typed my game password",step:"Open the real game and change your password. If you can't, that's okay. Your grown-up can help with it.",say:"I typed my game password on a page, and I think it was a trick. Can you help me?"},
+ code:{em:"🔢",title:"I shared a code",step:"Stop chatting with that person. Don't send any more codes.",say:"Someone asked me for a code, and I sent it. Can you help me?"}
+};
+const KIDS_TELL={
+ home:{em:"🏠",title:"A grown-up at home"},
+ other:{em:"🙋",title:"Another grown-up I trust",sub:"A teacher, grandparent or coach"},
+ later:{em:"💭",title:"I'm not ready yet"},
+ unsafe:{em:"🛟",title:"I don't have a grown-up I feel safe with"}
+};
+// After the child has told someone: never leave them at a dead end if it went badly or nobody answered.
+const KIDS_AFTER={
+ yes:{em:"👍",title:"Yes",say:"<b>Well done for telling someone.</b> You can fix it together now."},
+ wait:{em:"⏳",title:"They haven't answered yet",say:"<b>That's okay. They might be busy.</b> Try again, or tell another grown-up you trust. You can also talk to a helpline:",help:true},
+ bad:{em:"🌧️",title:"It didn't go well",say:"<b>That's not your fault. You still deserve help.</b> You can tell another grown-up you trust, or talk to someone here:",help:true,unsafe:true}
+};
+function hotlineRow(l){
+ const row=h(`<div class="hotline"><div><span class="muted small">${esc(l.label)}</span><b>${esc(l.value)}</b>${l.hours?`<span class="muted small">${esc(l.hours)}</span>`:""}</div><button class="copy">Copy</button></div>`);
+ row.querySelector(".copy").onclick=async e=>{const btn=e.currentTarget;try{await navigator.clipboard.writeText(l.value);btn.textContent="Copied"}catch(err){const sel=getSelection(),rg=document.createRange();rg.selectNodeContents(row.querySelector("b"));sel.removeAllRanges();sel.addRange(rg);btn.textContent="Selected"}};
+ return row;
+}
+// safe: lines for a child who has no safe adult, in countries where the best first call differs from the usual child line.
+function childHelplines(unsafe){
+ const r=REGIONS[S.region],box=h(`<div class="stack"></div>`);
+ ((unsafe&&r.safe)||r.child).forEach(l=>box.append(hotlineRow(l)));
+ if(!r.child.length)box.append(h(`<p style="margin:0">Many countries have a free helpline just for children. A teacher can help you find yours, or look here: <a href="https://childhelplineinternational.org/" target="_blank" rel="noopener" style="font-weight:800">Child Helpline International ↗</a></p>`));
+ return box;
+}
+function grownupCard(){
+ return h(`<section class="move recovery" aria-label="For the grown-up"><div class="mono">For the grown-up · start by saying</div><h2>“Thanks for telling me. You're not in trouble. We'll fix it together.”</h2><ol class="steps">${["Listen first. Let them tell it in their own words.","Change the password together, in the real game or on its official website. If it's used anywhere else, change it there too.","Turn on 2-step verification, and log out of any device you don't know.","If a payment card is saved in the game, check for payments you didn't make. If you find any, call your bank.","Report the player or the page together, inside the game."].map(x=>`<li>${esc(x)}</li>`).join("")}</ol></section>`);
+}
+function didItHelp(){
+ const box=h(`<div class="stack"><div class="mono">After you tell them</div><p style="margin:0"><b>Did it help?</b></p><div class="choices" role="group" aria-label="Did it help?"></div><div class="stack" aria-live="polite"></div></div>`),into=box.querySelector(".choices"),out=box.lastElementChild;
+ Object.values(KIDS_AFTER).forEach(o=>{const b=h(`<button class="choice" aria-pressed="false"><span class="em">${o.em}</span><span>${esc(o.title)}</span><span class="dot"></span></button>`);
+  b.onclick=()=>{[...into.children].forEach(c=>c.setAttribute("aria-pressed",c===b));out.innerHTML="";out.append(h(`<p style="margin:0">${o.say}</p>`));
+   if(o.help)out.append(childHelplines(o.unsafe));
+   if(o.unsafe){const {emergency:em,sms}=REGIONS[S.region];out.append(h(`<p style="margin:0">If someone is hurting you, or you think they might, ${em?`call <b>${em}</b> now`:"call your local emergency number now"}.${sms?` If it isn't safe to talk, text <b>${sms}</b>.`:""}</p>`))}};
+  into.append(b)});
+ return box;
+}
+function kidsHelp(){
+ const box=h(`<section class="move recovery" aria-label="Get help"><div class="mono">Get help</div><h2>You're not in trouble.</h2><p>Tricks can fool anyone. What happened?</p><div class="choices" role="group" aria-label="What happened"></div><div class="stack" aria-live="polite"></div></section>`);
+ const out=box.lastElementChild;
+ const list=(items,into,onPick)=>Object.entries(items).forEach(([k,o])=>{const b=h(`<button class="choice" aria-pressed="false"><span class="em">${o.em}</span><span>${esc(o.title)}${o.sub?`<small>${esc(o.sub)}</small>`:""}</span><span class="dot"></span></button>`);
+  b.onclick=()=>{[...into.children].forEach(c=>c.setAttribute("aria-pressed",c===b));onPick(k)};into.append(b)});
+ list(KIDS_HELP,box.querySelector(".choices"),what=>{
+  const w=KIDS_HELP[what];out.innerHTML="";
+  out.append(h(`<div><div class="mono">Do this first</div><p style="margin-top:4px"><b>${esc(w.step)}</b></p></div>`),h(`<div class="mono">Then choose who to tell</div>`));
+  const who=h(`<div class="choices" role="group" aria-label="Choose who to tell"></div>`),then=h(`<div class="stack"></div>`);
+  list(KIDS_TELL,who,k=>{then.innerHTML="";
+   if(k==="later")then.append(h(`<p><b>That's okay.</b> You can tell someone when you're ready. Until then, you can talk to a helpline for children. You can ask them for help with this.</p>`),childHelplines());
+   else if(k==="unsafe"){const {emergency:em,sms}=REGIONS[S.region];
+    then.append(h(`<p><b>You deserve to feel safe, and you don't have to do this alone.</b> If someone is hurting you, or you think they might, ${em?`call <b>${em}</b> now`:"call your local emergency number now"}.${sms?` If it isn't safe to talk, text <b>${sms}</b>.`:""}</p>`),
+     h(`<p>You can also talk to someone here. It's okay to call even if you're not sure what to say.</p>`),childHelplines(true),
+     h(`<p class="small">If you can, call from a place where you feel safe. The call may show on the phone. A teacher or school counsellor can help you too.</p>`))}
+   else then.append(h(`<p>You can say this, or show them this screen:</p>`),h(`<p style="font-size:1.1rem"><b>“${esc(w.say)}”</b></p>`),grownupCard(),didItHelp())});
+  out.append(who,then)});
+ const em=REGIONS[S.region].emergency;
+ box.append(h(`<p class="small">${em?`In danger right now? Call <b>${em}</b>.`:"In danger right now? Call your local emergency number, or run to a grown-up you trust."}</p>`));
+ return box;
 }
 
 /* ---------- Confidence view (from the vision refresh): Choose your why, Safety map, Gut-feel compass ---------- */
@@ -684,19 +779,21 @@ const WHYS={
  games:{em:"🎮",title:"Play games safely",sub:"Keep my game account mine",areas:["game","grownup"],ages:["kids"]},
  tell:{em:"🙋",title:"Know when to tell a grown-up",sub:"So nothing feels scary alone",areas:["grownup","kfamily"],ages:["kids"]}
 };
+if(!Object.keys(WHYS).includes(S.why))S.why=""; // a saved why we no longer offer
 const whyList=()=>Object.entries(WHYS).filter(([,w])=>S.age==="kids"?(w.ages||[]).includes("kids"):!w.ages||w.ages.includes(S.age));
 const myWhy=()=>whyList().some(([k])=>k===S.why)?WHYS[S.why]:null;
 // Safety map: each area of digital life lights up when a real protection in it is switched on ("Your next move" Done).
 const AREAS=[
- {id:"accounts",em:"✉️",name:"Email and accounts",moves:["twostep","longpass","devices"]},
+ {id:"accounts",em:"✉️",name:"Email and accounts",moves:["twostep","longpass","devices","passkey"]},
  {id:"phone",em:"📱",name:"Phone",moves:["updates","backup"]},
  {id:"bank",em:"🏦",name:"Bank and money",moves:["bank","alerts","limit"]},
  {id:"family",em:"👪",name:"Family chat",moves:["safeword","helpline"]},
  {id:"social",em:"💬",name:"Social media",moves:["profile"]},
  {id:"work",em:"💼",name:"Work email",moves:["callback","workreport"],ages:["adults","work"]},
  {id:"ai",em:"🤖",name:"AI tools",moves:["aitools"]},
+ {id:"tgame",em:"🎮",name:"Game account",moves:["gamelogin"],ages:["teens"]},
  {id:"home",em:"📶",name:"Home Wi-Fi",moves:["router"]},
- {id:"game",em:"🎮",name:"Game account",moves:["k_pass","k_chat"],kids:true},
+ {id:"game",em:"🎮",name:"Game account",moves:["k_pass","k_chat","k_check"],kids:true},
  {id:"grownup",em:"🙋",name:"Trusted grown-up",moves:["k_adult"],kids:true},
  {id:"kfamily",em:"👪",name:"Family",moves:["k_word"],kids:true}
 ];
@@ -826,6 +923,8 @@ function renderLearn(){
  } else {
   app.append(h(`<section class="next"><div class="mono">All cases closed</div><h1>Every dossier is closed.</h1><p>Look again in Drills, try new weekly cases when they come, or switch track in My safety.</p></section>`));
  }
+ if(S.age==="kids"){const g=h(`<section class="panel stack" style="margin-top:14px"><b>Did something go wrong in a game or chat?</b><p class="muted small" style="margin:0">You're not in trouble. We'll show you what to do.</p><button class="btn ghost">Get help</button></section>`);
+  g.querySelector("button").onclick=()=>{tab="report";renderHome();window.scrollTo({top:0})};app.append(g)}
  if(FRESH&&UNITS[FRESH].audience.includes(S.age))app.append(dossierEl(FRESH,"NEW",cur));
  pathUnits().forEach((uid,ui)=>app.append(dossierEl(uid,String(ui+1).padStart(2,"0"),cur)));
  if(canAdvanced()&&!S.advanced){const p=h(`<section class="panel stack" style="margin-top:24px"><div class="mono">Advanced track · optional</div><b>Curious how big cyber attacks work?</b><p class="muted small" style="margin:0">Ransomware gangs and attacks between countries. It's more technical, and you don't need it to stay safe day to day.</p><button class="btn ghost">Add Advanced cases</button></section>`);
@@ -845,20 +944,23 @@ function renderPractice(){
 
 function renderReport(){
  const r=REGIONS[S.region];
- app.append(h(`<h2 class="section-h">Report a scam</h2>`));
+ const kids=S.age==="kids";
+ if(kids)app.append(h(`<h2 class="section-h">Did something go wrong?</h2>`),kidsHelp());
+ app.append(h(`<h2 class="section-h">${kids?"For your grown-up: where to report":"Report a scam"}</h2>`));
  const p=h(`<div class="panel stack"></div>`);
  p.append(h(`<div class="row"><span style="font-size:2rem">${r.flag}</span><div><b>${esc(r.name)}</b><div class="muted small">Official channels</div></div></div>`));
- r.lines.forEach(l=>{const row=h(`<div class="hotline"><div><span class="muted small">${esc(l.label)}</span><b>${esc(l.value)}</b></div><button class="copy">Copy</button></div>`);
-  row.querySelector(".copy").onclick=async e=>{const btn=e.currentTarget;try{await navigator.clipboard.writeText(l.value);btn.textContent="Copied"}catch(err){const sel=getSelection(),rg=document.createRange();rg.selectNodeContents(row.querySelector("b"));sel.removeAllRanges();sel.addRange(rg);btn.textContent="Selected"}};p.append(row)});
+ r.lines.forEach(l=>p.append(hotlineRow(l)));
  r.links.forEach(l=>p.append(h(`<a href="${l.url}" target="_blank" rel="noopener" style="font-weight:800">${esc(l.label)} ↗</a>`)));
  if(r.note)p.append(h(`<p class="muted small" style="margin:0">${esc(r.note)}</p>`));
  if(r.emergency)p.append(h(`<p class="small" style="margin:0">In danger right now? Call <b>${r.emergency}</b>.</p>`));
  app.append(p);
+ if(!kids){
  app.append(h(`<h2 class="section-h">Already clicked, shared or paid?</h2>`));
  app.append(h(`<p class="muted small" style="margin:-4px 2px 10px">It's never too late to act, and it's not your fault. Open the one that fits.</p>`));
  const rec=h(`<div class="stack"></div>`);
  Object.values(RECOVERY).forEach(r=>rec.append(h(`<details class="panel"><summary><b>${esc(r.title)}</b></summary><ol class="steps" style="margin-top:10px">${r.steps(true).map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`)));
  app.append(rec);
+ }
  const ch=h(`<button class="btn ghost" style="margin-top:14px">Change country</button>`);ch.onclick=()=>{tab="me";renderHome()};app.append(ch);
 }
 
@@ -900,7 +1002,7 @@ function compass(){
  return p;
 }
 function renderMe(){
- const lessons=Object.keys(S.done).length,w=myWhy(),moves=myAreas().flatMap(a=>a.moves),on=moves.filter(id=>S.moves[id]).length;
+ const lessons=allLessons().filter(l=>S.done[lessonKey(l.u,l.i)]).length,w=myWhy(),moves=myAreas().flatMap(a=>a.moves),on=moves.filter(id=>S.moves[id]).length;
  app.append(h(`<div class="row" style="margin-top:18px">${pip("happy",72)}<div><h2 style="font-size:1.5rem">My safety</h2><div class="muted small">${AGES[S.age].em} ${AGES[S.age].label} · ${S.advanced&&canAdvanced()?"Everyday + Advanced":"Everyday"} · ${REGIONS[S.region].flag} ${esc(REGIONS[S.region].name)}</div></div></div>`));
  // Choose your why
  const ws=h(`<section class="why-now"></section>`);
@@ -941,7 +1043,7 @@ function renderMe(){
 }
 
 /* ---------- Certificate ---------- */
-function backRow(){const b=h(`<button class="btn ghost" style="margin-top:16px">Back to profile</button>`);b.onclick=()=>{sub=null;renderHome();window.scrollTo({top:0})};return b}
+function backRow(){const b=h(`<button class="btn ghost" style="margin-top:16px">Back to My safety</button>`);b.onclick=()=>{sub=null;renderHome();window.scrollTo({top:0})};return b}
 function renderCert(){
  const total=allLessons().length,done=allLessons().filter(l=>S.done[lessonKey(l.u,l.i)]).length,complete=done===total;
  const acc=S.answered?Math.round(100*S.correct/S.answered):0;
@@ -974,7 +1076,7 @@ function renderPrivacy(){
    <li>We don't collect, sell or share personal data. There are no ads and no tracking.</li>
    <li>When you're online, the app loads its fonts from Google Fonts, which can see your device's IP address.</li>
    <li>Links to sources and reporting sites open in your browser, under those sites' own privacy policies.</li>
-   <li>Reset progress in Profile deletes everything the app stored.</li>
+   <li>Reset progress in My safety deletes everything the app stored.</li>
   </ul>
   <b style="font-size:1rem">Disclaimer</b>
   <p style="margin:0">Red Flag Run is for education only. It isn't legal, financial or security advice. Hotlines and statistics were checked against public sources on 30 Oct 2026 and can change, so confirm with the official site for your country. If you're in danger or have lost money, contact your bank and the police straight away.</p>
@@ -1058,7 +1160,7 @@ function renderEx(){
  const body=h(`<section class="slide" style="padding-bottom:min(55vh,320px)"></section>`);
  if(R.seen.has(ex.id))body.append(h(`<div class="practice-tag">Second look</div>`));
  body.append(h(`<div class="ex-kind mono">${R.mode==="lesson"?`Case ${caseNo()} · `:"Drill · "}${KIND[ex.t]}</div>`));
- body.append(h(`<h1 class="ex-q">${esc(ex.q==="Scam or legit?"?"Is this message a scam?":ex.q)}</h1>`));
+ body.append(h(`<h1 class="ex-q" id="ex-q">${esc(ex.q==="Scam or legit?"?"Is this message a scam?":ex.q)}</h1>`));
  const foot=h(`<div class="footer"><div class="footer-in"><button class="btn" disabled id="check">Lock in answer</button></div></div>`);
  const check=foot.querySelector("#check");
  // Gut-feel compass: on a first try, the player locks in by saying how sure they feel.
@@ -1068,12 +1170,15 @@ function renderEx(){
   foot.firstChild.append(h(`<div class="gut-q mono" id="gut-q">Lock in: how sure do you feel?</div>`),g)}
  const ready=v=>{check.disabled=!v;gutBtns.forEach(b=>b.disabled=!v)};
 
+ const intro=R.mode==="lesson"&&!R.cleared&&!R.seen.size&&UNITS[R.u].lessons[R.li].intro;
+ if(intro)body.prepend(h(`<div class="handler" style="margin-bottom:14px">${pip("happy",52)}<div><div class="mono">Pip · before you start</div><p>${esc(intro)}</p></div></div>`));
+
  if(ex.msg&&ex.t!=="flags")body.append(h(`<div class="msg"><div class="msg-h"><b>${esc(ex.msg.from)}</b><span>${esc(ex.msg.ch)}</span></div><div class="bubble">${esc(ex.msg.text)}</div></div>`));
 
  if(ex.t==="choice"||ex.t==="spot"){
-  const wrap=h(`<div class="opts ${ex.t==="spot"?"duo":""}" role="radiogroup"></div>`);
-  ex.opts.forEach((o,i)=>{const b=h(ex.t==="spot"?`<button class="opt" role="radio" aria-pressed="false"><span class="em">${i===0?"🚩":"✅"}</span>${esc(o)}</button>`:`<button class="opt" role="radio" aria-pressed="false"><span class="k">${i+1}</span><span>${esc(o)}</span></button>`);
-   b.onclick=()=>{[...wrap.children].forEach(c=>c.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");pick=i;ready(true)};wrap.append(b)});
+  const wrap=h(`<div class="opts ${ex.t==="spot"?"duo":""}" role="radiogroup" aria-labelledby="ex-q"></div>`);
+  ex.opts.forEach((o,i)=>{const b=h(ex.t==="spot"?`<button class="opt" role="radio" aria-checked="false"><span class="em">${i===0?"🚩":"✅"}</span>${esc(o)}</button>`:`<button class="opt" role="radio" aria-checked="false"><span class="k">${i+1}</span><span>${esc(o)}</span></button>`);
+   b.onclick=()=>{[...wrap.children].forEach(c=>c.setAttribute("aria-checked","false"));b.setAttribute("aria-checked","true");pick=i;ready(true)};wrap.append(b)});
   body.append(wrap);
   check.onclick=()=>{const ok=pick===ex.a;[...wrap.children].forEach((c,i)=>{c.disabled=true;if(i===ex.a)c.classList.add("ok");else if(i===pick)c.classList.add("no")});
    feedback(ok,ok?null:ex.opts[ex.a],foot,ex.t==="spot"&&ex.a===1&&!ok)};
@@ -1115,7 +1220,7 @@ function renderEx(){
   check.onclick=()=>{const ok=pick.every((p,pos)=>p.i===pos);[...ans.children,...bank.children].forEach(b=>b.disabled=true);
    feedback(ok,ok?null:ex.steps.map((s,i)=>`${i+1}. ${s}`).join("  "),foot)};
  }
- app.append(body);app.append(foot);
+ app.append(body);app.append(foot);window.scrollTo({top:0});
 }
 
 const GOOD_CATCH=2; // points for being careful with a message that turned out to be safe

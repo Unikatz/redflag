@@ -1,6 +1,24 @@
 # Sprint log
 
-Notes from the sprint build runs. Newest first. Nothing on this branch is live until the product owner approves it at the sprint review.
+Notes from the sprint build runs. Newest first. Sprint 1 is live: it was merged to `main` in a5e22f4 on 24 Dec 2026. Newer work stays on its branch until the product owner approves it.
+
+## 24 Dec 2026 · Grok review fixes (`grok-review/2026-12-24`)
+
+**Built, ready for review**
+
+- **#7:** My safety counts only cases on the current track, as the certificate does. Answer options use `aria-checked`.
+- **#8:** Android backup and device transfer are off, to match the "on your device only" promise. The cost: progress doesn't move to a new phone.
+- **#4:** Content-Security-Policy header. Android opens only https, http, mailto and tel links, and shows a message when no app can open one.
+- **#9:** Kids get "Oops, I clicked" (never locked), a help path in the Report tab in place of the bank-card steps, and a grown-up card. Child helplines were checked on 24 Dec 2026.
+- **#9, added 25 Dec 2026:** the help path has "I don't have a grown-up I feel safe with", a "Did it help?" step after telling someone, and "Feels off?" says to keep the chat instead of taking a screenshot. A qualified human safeguarding reviewer still needs to check all three.
+- **#10:** "Spot the Trick" for Kids, and a new "Game Chat" dossier for Teens.
+- **#11:** "Try a passkey on one account" for every track except Kids.
+- **#6:** `sw.js` font fallback and error caching, docs, CI for the Android `fresh.json`, preview escaping, stricter `loadState`. `sw.js` is now `rfr-v0.7.0`.
+- **#12:** "Profile" labels, this status line, and two source links that opened the wrong page (McAfee, The Daily Red Flag).
+
+**Waiting for the product owner:** a contact email (#5), the Google Play target-age choice (`android/STORE-LISTING.md`), and a read of the Kids wording with a child aged 8 to 10.
+
+**Not done:** "checked on" dates are unchanged, because not every source was re-checked (#12). Backup was not tested on a device (#8).
 
 ## 23 Dec 2026 · Sprint 1 · Calm confidence (`sprint/rfr-sprint-1`)
 

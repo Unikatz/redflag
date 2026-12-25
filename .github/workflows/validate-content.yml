@@ -2,10 +2,10 @@ name: Check weekly cases
 
 on:
   pull_request:
-    paths: ["content/**", "scripts/validate-fresh.mjs"]
+    paths: ["content/**", "android/app/src/main/assets/content/**", "scripts/validate-fresh.mjs", ".github/workflows/validate-content.yml"]
   push:
     branches: [main]
-    paths: ["content/**"]
+    paths: ["content/**", "android/app/src/main/assets/content/**"]
 
 jobs:
   validate:
@@ -16,3 +16,4 @@ jobs:
         with:
           node-version: 20
       - run: node scripts/validate-fresh.mjs content/fresh.json
+      - run: node scripts/validate-fresh.mjs android/app/src/main/assets/content/fresh.json

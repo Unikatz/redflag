@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Red Flag Run</string>
+    <string name="no_app_for_link">No app on this phone can open that link.</string>
 </resources>

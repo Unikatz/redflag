@@ -9,7 +9,7 @@ Red Flag Run is a case-file style learning game. Players practise real scams saf
 ## Build and run
 
 1. Install **Android Studio** (Ladybug or newer) with Android SDK 36.
-2. **File → Open** and choose this `RedFlagRun` folder.
+2. **File → Open** and choose this repo's `android` folder.
 3. Let Gradle sync. Android Studio downloads Gradle 8.11 and the Android plugin. Accept any upgrade suggestion it offers.
 4. Plug in a phone with USB debugging on, or start an emulator, then press **Run ▶**.
 5. To make an installable file for reviewers: **Build → Build App Bundle(s) / APK(s) → Build APK(s)**. The APK lands in `app/build/outputs/apk/debug/`. Share it, and reviewers install it by allowing "unknown sources".
@@ -24,7 +24,7 @@ No API keys or backend are needed. The game runs fully offline. Fonts load from 
 | `MainActivity.kt` | A native WebView shell. It serves the game from a secure local origin so progress persists, handles edge-to-edge insets and the back button, and opens outside links in the browser |
 | `res/` | App name, theme and an adaptive launcher icon (Pip) |
 
-Progress is saved on the device: finished lessons, points per case, the player's chosen "why", how-sure totals, protections marked as done, confidence answers and questions to look at again. Nothing is collected or sent anywhere.
+Progress is saved on the device: finished lessons, points per case, the player's chosen "why", how-sure totals, protections marked as done, confidence answers and questions to look at again. Nothing is collected or sent anywhere. Android cloud backup and phone-to-phone transfer are off (`AndroidManifest.xml`, `res/xml/data_extraction_rules.xml`), so progress doesn't move to a new phone.
 
 To update the game content, edit `UNITS` in `index.html`. Every exercise is one line built with a small helper (`C`, `P`, `F`, `M`, `O`).
 
@@ -46,7 +46,7 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 - Confidence pulse: "I know what to do if something feels off" (1 to 5) before the first case and after every 5th case closed. Players can skip it
 - A case report showing points for this case and answers right first time
 - My safety tab: the player's why, a Safety map that lights up as real protections are switched on, and a Gut-feel compass ("when you felt sure, you were right 8 times out of 10")
-- Sound and haptic feedback (toggle in Profile)
+- Sound and haptic feedback (toggle in My safety)
 
 **5 exercise types**
 1. **Scam or legit?** A realistic message card
@@ -59,18 +59,20 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 
 | Track | Path |
 |---|---|
-| Kids (8 to 12) | Basics, Game On, Texts & Calls, Feeds & AI |
-| Teens (13 to 17) | Basics, Texts & Calls, Feeds & AI, Money, Work, Ransomware, Nation State |
-| Adults (18 to 59) | Basics, Texts & Calls, Money, Work, Feeds & AI, Ransomware, Nation State |
-| Seniors (60+) | Basics, Texts & Calls, Money, Feeds & AI. Large text is on by default |
-| At work | Basics, Texts & Calls, At Work, Money, Feeds & AI, Ransomware |
+| Kids (8 to 12) | Basics, Game On, Oops I clicked, Texts & Calls, Feeds & AI |
+| Teens (13 to 17) | Basics, Texts & Calls, Game Chat, Feeds & AI, AI-era scams, Money, I already clicked, Work |
+| Adults (18 to 59) | Basics, Texts & Calls, Money, I already clicked, Work, Feeds & AI, AI-era scams |
+| Seniors (60+) | Basics, Texts & Calls, Money, I already clicked, Feeds & AI, AI-era scams. Large text is on by default |
+| At work | Basics, Texts & Calls, At Work, Money, I already clicked, Feeds & AI, AI-era scams |
+
+Ransom Room and Nation State are the opt-in Advanced track, offered on every track except Kids.
 
 **Pilot-ready for SMEs and schools (v0.2)**
 - An "At work" track for staff training. Nobody can get locked out
 - A **completion certificate** with name and organisation, plus a preview with a watermark until the track is done
 - A **source link** on every question that quotes a statistic or incident
 - Country-neutral wording: Singapore figures are labelled as Singapore, and one Singapore-only question swaps for a neutral one in other countries
-- A **Privacy & disclaimer** page (Profile). Replace the placeholder contact email before publishing
+- A **Privacy & disclaimer** page (My safety). Replace the placeholder contact email before publishing
 
 **Wherever you are**
 - Country picker: Singapore, Malaysia, Philippines, India, Australia, UK, US, and "somewhere else"
@@ -78,7 +80,7 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 - Each lesson includes a country question, "Where do you report a scam?", built from the player's country
 
 **Content**
-- 8 units, 16 lessons, 80 exercises
+- 12 dossiers, 25 cases, 123 exercises
 - Built from public reports up to 29 Oct 2026, including Singapore Police and ScamShield, Sophos, KnowBe4 and US cyber agency advisories
 
 ---
@@ -93,14 +95,14 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 - [ ] Every case ends with "Your next move". Tapping Done saves it, and it stays done after a restart
 - [ ] Finishing a lesson unlocks the next case. No streak, rank or total XP shows anywhere outside the case report
 - [ ] On a first try, "Not sure / A hunch / Sure" locks in the answer, and the Gut-feel compass in My safety counts it
-- [ ] Switching the age track in Profile changes the path
+- [ ] Switching the age track in My safety changes the path
 - [ ] Switching the country changes the Report tab and the country question
 - [ ] Large text works for seniors. Dark mode follows the phone setting
 - [ ] Android back button: closes dialogs, asks before quitting a lesson, returns to the Learn tab
 - [ ] Source links open in the phone's browser
 - [ ] "At work" track: finishing the track offers the certificate
 - [ ] Certificate shows a PREVIEW watermark until the track is complete, and updates as you type a name
-- [ ] Privacy & disclaimer page opens from Profile and the back button returns
+- [ ] Privacy & disclaimer page opens from My safety and the back button returns
 - [ ] Close and reopen the app: progress is still there
 
 ## Not in the MVP (suggested next)
@@ -114,4 +116,4 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 7. **Accounts and cloud sync,** so progress moves between phones
 8. **Accessibility pass:** screen-reader testing, colour-blind check and voice-over mode for seniors
 9. **Content review by experts** in each country before public launch
-10. **Play Store release:** signing key, privacy policy, store listing and a content rating (aim for "Everyone")
+10. **Play Store release:** signing key, privacy policy, store listing and a content rating (see the target-age note in `STORE-LISTING.md`)
