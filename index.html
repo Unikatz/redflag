@@ -723,6 +723,12 @@ const KIDS_TELL={
  later:{em:"💭",title:"I'm not ready yet"},
  unsafe:{em:"🛟",title:"I don't have a grown-up I feel safe with"}
 };
+// After the child has told someone: never leave them at a dead end if it went badly or nobody answered.
+const KIDS_AFTER={
+ yes:{em:"👍",title:"Yes",say:"<b>Well done for telling someone.</b> You can fix it together now."},
+ wait:{em:"⏳",title:"They haven't answered yet",say:"<b>That's okay. They might be busy.</b> Try again, or tell another grown-up you trust. You can also talk to a helpline:",help:true},
+ bad:{em:"🌧️",title:"It didn't go well",say:"<b>That's not your fault. You still deserve help.</b> You can tell another grown-up you trust, or talk to someone here:",help:true,unsafe:true}
+};
 function hotlineRow(l){
  const row=h(`<div class="hotline"><div><span class="muted small">${esc(l.label)}</span><b>${esc(l.value)}</b>${l.hours?`<span class="muted small">${esc(l.hours)}</span>`:""}</div><button class="copy">Copy</button></div>`);
  row.querySelector(".copy").onclick=async e=>{const btn=e.currentTarget;try{await navigator.clipboard.writeText(l.value);btn.textContent="Copied"}catch(err){const sel=getSelection(),rg=document.createRange();rg.selectNodeContents(row.querySelector("b"));sel.removeAllRanges();sel.addRange(rg);btn.textContent="Selected"}};
@@ -737,6 +743,15 @@ function childHelplines(unsafe){
 }
 function grownupCard(){
  return h(`<section class="move recovery" aria-label="For the grown-up"><div class="mono">For the grown-up · start by saying</div><h2>“Thanks for telling me. You're not in trouble. We'll fix it together.”</h2><ol class="steps">${["Listen first. Let them tell it in their own words.","Change the password together, in the real game or on its official website. If it's used anywhere else, change it there too.","Turn on 2-step verification, and log out of any device you don't know.","If a payment card is saved in the game, check for payments you didn't make. If you find any, call your bank.","Report the player or the page together, inside the game."].map(x=>`<li>${esc(x)}</li>`).join("")}</ol></section>`);
+}
+function didItHelp(){
+ const box=h(`<div class="stack"><div class="mono">After you tell them</div><p style="margin:0"><b>Did it help?</b></p><div class="choices" role="group" aria-label="Did it help?"></div><div class="stack" aria-live="polite"></div></div>`),into=box.querySelector(".choices"),out=box.lastElementChild;
+ Object.values(KIDS_AFTER).forEach(o=>{const b=h(`<button class="choice" aria-pressed="false"><span class="em">${o.em}</span><span>${esc(o.title)}</span><span class="dot"></span></button>`);
+  b.onclick=()=>{[...into.children].forEach(c=>c.setAttribute("aria-pressed",c===b));out.innerHTML="";out.append(h(`<p style="margin:0">${o.say}</p>`));
+   if(o.help)out.append(childHelplines(o.unsafe));
+   if(o.unsafe){const {emergency:em,sms}=REGIONS[S.region];out.append(h(`<p style="margin:0">If someone is hurting you, or you think they might, ${em?`call <b>${em}</b> now`:"call your local emergency number now"}.${sms?` If it isn't safe to talk, text <b>${sms}</b>.`:""}</p>`))}};
+  into.append(b)});
+ return box;
 }
 function kidsHelp(){
  const box=h(`<section class="move recovery" aria-label="Get help"><div class="mono">Get help</div><h2>You're not in trouble.</h2><p>Tricks can fool anyone. What happened?</p><div class="choices" role="group" aria-label="What happened"></div><div class="stack" aria-live="polite"></div></section>`);
@@ -753,7 +768,7 @@ function kidsHelp(){
     then.append(h(`<p><b>You deserve to feel safe, and you don't have to do this alone.</b> If someone is hurting you, or you think they might, ${em?`call <b>${em}</b> now`:"call your local emergency number now"}.${sms?` If it isn't safe to talk, text <b>${sms}</b>.`:""}</p>`),
      h(`<p>You can also talk to someone here. It's okay to call even if you're not sure what to say.</p>`),childHelplines(true),
      h(`<p class="small">If you can, call from a place where you feel safe. The call may show on the phone. A teacher or school counsellor can help you too.</p>`))}
-   else then.append(h(`<p>You can say this, or show them this screen:</p>`),h(`<p style="font-size:1.1rem"><b>“${esc(w.say)}”</b></p>`),grownupCard())});
+   else then.append(h(`<p>You can say this, or show them this screen:</p>`),h(`<p style="font-size:1.1rem"><b>“${esc(w.say)}”</b></p>`),grownupCard(),didItHelp())});
   out.append(who,then)});
  const em=REGIONS[S.region].emergency;
  box.append(h(`<p class="small">${em?`In danger right now? Call <b>${em}</b>.`:"In danger right now? Call your local emergency number, or run to a grown-up you trust."}</p>`));
