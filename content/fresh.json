@@ -1,121 +1,130 @@
 {
-  "week": "2026-12-19",
+  "week": "2026-12-26",
   "title": "This week's cases",
-  "sub": "Fake police couriers, concert tickets, bad cheques and a job-interview hack",
-  "threat": 4,
+  "sub": "Two-faced apps, a hospital data leak, fake hotel and passport sites, AI tool traps",
+  "threat": 3,
   "audience": ["teens", "adults", "seniors", "work"],
   "lessons": [
     {
-      "name": "Callers and stolen identities",
+      "name": "Apps, accounts and leaks",
       "ex": [
         {
           "t": "choice",
-          "q": "A 'police officer' phones you. 'Don't trust me? Hang up and dial 999 to check.' Why can this still be a trap?",
-          "opts": ["999 is closed at night", "The caller may stay on the line and play a fake dial tone", "Police are too busy to check", "It isn't a trap. Dialling 999 always proves it"],
+          "q": "You install a 'calculator' app from the App Store. Once it opens, it offers you a quick loan and asks for your ID and bank details. What should you do?",
+          "opts": ["Fill it in. Apps in the App Store are all checked", "Stop using it, share nothing and delete it", "Give only your ID, not your bank details", "Ask the app's chat helper if it is safe"],
           "a": 1,
-          "flag": "Line still open",
-          "why": "Police in Suffolk, UK warned about this in Dec 2026 after a woman in her 80s lost about £20,000. If the caller never hangs up, your 'new' call goes straight back to them. Check using a different phone. Police never send a courier for your cash, cards or PIN.",
-          "source": { "label": "The Independent via Yahoo News UK, 18 Dec 2026", "url": "https://uk.news.yahoo.com/police-issue-fraud-warning-criminals-135707931.html" }
+          "flag": "App changed face",
+          "why": "India's I4C warned iPhone users in Dec 2026 about 'two-faced' apps. They look like calculators or recipe apps, then offer loans, video chats or gambling. If an app does something different from what it promised, stop, share nothing, and report fraud to your bank and the 1930 helpline.",
+          "source": { "label": "TelecomTalk, 25 Dec 2026", "url": "https://telecomtalk.info/i4c-warns-iphone-users-about-misleading-apps/1014962/" }
         },
         {
           "t": "flags",
-          "q": "Tap every red flag in this call",
-          "msg": { "ch": "Phone call (transcript)", "from": "'Head of a government agency'" },
+          "q": "Tap every red flag in this text",
+          "msg": { "ch": "SMS", "from": "+65 8xxx xxxx" },
           "segs": [
-            { "text": "Good morning. Is this a good time to talk?", "flag": false },
-            { "text": "I run the whole agency, and you are in serious trouble.", "flag": true },
-            { "text": "Take out all your money and put it in a shoebox.", "flag": true },
-            { "text": "Post the box to us and we'll clear your name.", "flag": true },
-            { "text": "Have a pleasant day.", "flag": false }
+            { "text": "Your healthcare group: your details were affected by our recent data incident.", "flag": false },
+            { "text": "To get compensation, reply with your full NRIC number", "flag": true },
+            { "text": "and your bank card number", "flag": true },
+            { "text": "within 24 hours, or your claim will be cancelled.", "flag": true },
+            { "text": "Verify now: nhg-claims-refund.example", "flag": true }
           ],
-          "flag": "Cash in a box",
-          "why": "The US FTC warned in Dec 2026 that scammers pose as its chairman and tell people to send their money in a shoebox. The FTC says it will never tell you to withdraw money, mail it or give it to a courier. Hang up and find the agency's number on its official website.",
-          "source": { "label": "FTC consumer alert, 17 Dec 2026", "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-are-still-pretending-be-chairman-andrew-ferguson" }
+          "flag": "Breach follow-up bait",
+          "why": "In Dec 2026 Singapore's NHG Health said a breach exposed names, contact details and NRIC numbers of about 1.1 million people. It warned patients to watch for phishing. Scammers use real news to sound believable. Never send ID or card numbers by text. Check on the official website or call the official number.",
+          "source": { "label": "BleepingComputer, 24 Dec 2026", "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/" }
         },
         {
-          "t": "order",
-          "q": "Put this Singapore identity theft case in order",
-          "steps": [
-            "Get the victim's ID number and its issue date",
-            "Secretly change the victim's registered home address",
-            "Collect the PIN letters sent to the new address",
-            "Reset the victim's Singpass password and take over",
-            "Open phone lines, bank accounts and loans in their name"
-          ],
-          "flag": "Stolen identity",
-          "why": "The mastermind was sentenced in Dec 2026 to eight years and nine months in jail. An ID number and a letter can be enough to start. Keep your ID details private and lock your letterbox. If you get an alert about a change you didn't make, call the agency's official number at once.",
-          "source": { "label": "Singapore Police Force, 17 Dec 2026", "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261217_mastermind_behind_series_of_unauthorised_changes_to_registered_residential_addresses_convicted_and_sentenced_to_eight_years_and_nine_months_imprisonment" }
+          "t": "choice",
+          "q": "Crypto was stolen from a victim's wallets. Singapore police got most of it back within six hours. What helped most?",
+          "opts": ["Waiting a week to see if the coins came back", "Reporting it to the police fast", "Paying a 'recovery agent' found online", "Posting the wallet address on social media"],
+          "a": 1,
+          "flag": "Report fast",
+          "why": "Singapore police, working with Tether, recovered about USD 3.84 million, around 96% of the loss, within six hours of the report. Speed matters. If your money or crypto is stolen, make a police report quickly and keep your transaction records. Never pay a 'recovery agent'.",
+          "source": { "label": "Singapore Police Force, 24 Dec 2026", "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261224_police_recover_more_than_usd_3.8_million_in_stolen_cryptocurrency_within_six_hours_through_close_collaboration_with_industry_partner_tether" }
+        },
+        {
+          "t": "choice",
+          "q": "A friend asks to borrow your car-sharing app login 'just for one trip'. What is the safest answer?",
+          "opts": ["Say yes. It's only one trip", "Say no. You can be blamed for what is done with your account", "Say yes, then change your password next week", "Send it by voice message instead of text"],
+          "a": 1,
+          "flag": "Lending your login",
+          "why": "In Dec 2026 Singapore police arrested a man who gave his car-sharing login to someone else. That person rented a car and broke traffic laws. The account owner was to be charged too. Keep your Singpass, bank and app logins to yourself.",
+          "source": { "label": "Singapore Police Force, 22 Dec 2026", "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261222_man_to_be_charged_for_abetment_of_cheating_by_personation" }
         }
       ]
     },
     {
-      "name": "Apps, tickets and cheques",
+      "name": "Holiday shopping and travel",
       "ex": [
         {
           "t": "choice",
-          "q": "A chat message says: 'Install this file to get the new government benefits app.' What should you do?",
-          "opts": ["Install it, then delete it later", "Install it but refuse to pay", "Don't install it. Use only the official app store", "Send it to family so they can test it"],
+          "q": "In Dec 2026 hackers hid card-stealing code on some real, well-known shopping websites. What can protect your money when you shop online?",
+          "opts": ["Only shop on sites with a padlock icon", "Use a one-time virtual card or set a spending limit", "Type your card number slowly", "Save your card on every site you use"],
+          "a": 1,
+          "flag": "Hidden skimmer",
+          "why": "Researchers found card skimmers on the DigiCert and Barnes & Noble websites, added through outside services those sites used. A real site with a padlock can still be hit. A one-time virtual card or a low spending limit means stolen details are worth little. Check your statements often.",
+          "source": { "label": "BleepingComputer, 23 Dec 2026", "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/" }
+        },
+        {
+          "t": "choice",
+          "q": "You search 'renew US passport' and the top result is a paid ad offering fast help for a fee. What should you do?",
+          "opts": ["Click the ad. Top results are official", "Pay the fee to skip the queue", "Scroll past the ads and type Travel.State.gov yourself", "Email them a photo of your old passport"],
           "a": 2,
-          "flag": "App sent by chat",
-          "why": "India's government says fake apps like this, often called APK files, can read your messages and one-time codes. About ₹133 crore was lost to them in 2026. Don't install apps from a message or link. In India, report them at cybercrime.gov.in or call 1930.",
-          "source": { "label": "Outlook Money, 16 Dec 2026", "url": "https://www.outlookmoney.com/news/fake-government-apks-drive-cyber-fraud-rs-133-crore-lost-in-2026" }
+          "flag": "Paid look-alike ad",
+          "why": "The US FTC warned in Dec 2026 about look-alike passport websites that charge extra fees and take your details. Official forms and appointments are free. The only place to renew online is opr.travel.state.gov. Type the official address yourself.",
+          "source": { "label": "FTC consumer alert, 22 Dec 2026", "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/take-pass-scammy-passport-websites" }
         },
         {
           "t": "spot",
-          "msg": {
-            "ch": "Telegram",
-            "from": "Ticket seller 'Mia'",
-            "text": "Got your payment for the 2 concert tickets 💜 Before I can send them, please pay an $80 admin fee. You'll get it back after the show!"
-          },
+          "msg": { "ch": "WhatsApp", "from": "'Premier Inn Bookings' +44 7xxx xxxxxx", "text": "Hello! About your stay next week at Premier Inn. We have your home address on file. Please confirm your reservation here: premierinn-confirm-stay.example and enter your bank details, or the room will be released." },
           "scam": true,
-          "flag": "One more fee",
-          "why": "Singapore police report at least 188 cases of BTS concert ticket scams since 1 June 2026, with at least $175,000 lost. Sellers take payment, then ask for extra 'fees', and the tickets never come or don't work. Stop paying, call your bank, and buy only from the official ticket seller.",
-          "source": { "label": "Singapore Police Force advisory, 16 Dec 2026", "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261216_police_advisory_on_scams_involving_the_sale_of_bts_world_tour_arirang_concert_tickets" }
+          "flag": "Confirm or lose it",
+          "why": "Which? warned in Dec 2026 about WhatsApp messages claiming to be from Premier Inn. They show booking details and your address, then ask for bank details on a fake site. Real details do not prove a real sender. Block and report the number, and check your booking in the official app or website.",
+          "source": { "label": "Which? scam alerts, 21 Dec 2026", "url": "https://www.which.co.uk/news/article/the-latest-scam-alerts-from-which-aBRLy2b02WkC" }
         },
         {
-          "t": "match",
-          "q": "A 'work from home' job sends you a cheque. Match what they say to the truth",
-          "pairs": [
-            ["'Great pay, easy hours, start now!'", "Bait in a message you didn't expect"],
-            ["'Here's a cheque for your equipment.'", "The cheque is fake"],
-            ["'Send part of it to our supplier.'", "That money goes to the scammer"],
-            ["'The cheque has cleared, go ahead.'", "It can still bounce, and you must repay the bank"]
+          "t": "order",
+          "q": "You see a social media ad for a brand-name gift at a very low price. Put the safe steps in order",
+          "steps": [
+            "Stop. Don't click 'Buy now' straight away",
+            "Search the seller's name with the word 'scam' or 'complaint'",
+            "Type the brand's real website address yourself",
+            "Buy there and keep a record of what you paid and how",
+            "If it goes wrong, report it to your bank and the authorities"
           ],
-          "flag": "Fake cheque",
-          "why": "The US FTC warned about this in Dec 2026. Money showing in your account doesn't mean the cheque is good. A real employer won't send you a cheque and ask for part of it back. Stop replying and tell your bank.",
-          "source": { "label": "FTC consumer alert, 14 Dec 2026", "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/avoiding-work-home-scams-holiday-season" }
+          "flag": "Too-cheap ad",
+          "why": "The US FTC warned in Dec 2026 about fake ads on Facebook, Instagram and TikTok that pretend to be real brands. Buyers get a knockoff or nothing at all. Check the seller and buy from the brand's own website, not the link in the ad.",
+          "source": { "label": "FTC consumer alert, 21 Dec 2026", "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/last-minute-reminder-about-how-avoid-holiday-shopping-scams-online" }
         }
       ]
     },
     {
-      "name": "Hackers in the news",
+      "name": "At work over the holidays",
       "ex": [
         {
-          "t": "choice",
-          "q": "A recruiter on LinkedIn asks you to download a project for a 'live coding test'. What is the safest move?",
-          "opts": ["Run it on your work laptop, it's faster", "Run it on your home computer, work can't be affected", "Turn off antivirus so the test works", "Don't run it. Check the recruiter with the company and ask your IT team"],
-          "a": 3,
-          "flag": "Fake interview",
-          "why": "1Password said its November 2026 breach began this way. A developer downloaded a test project on a personal computer, and the attacker moved on to a work device. Customer names and emails leaked, but 1Password says no encrypted vaults were stolen. Check the job on the company's own website.",
-          "source": { "label": "BleepingComputer, 18 Dec 2026", "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/" }
+          "t": "spot",
+          "msg": { "ch": "Email", "from": "ASIC Registry <notice@asic-registry-payments.example>", "text": "Our online portal is closed for the holidays. To avoid a late fee on your company's annual review, pay $310 today by bank transfer to the account below. Reply to this email once paid." },
+          "scam": true,
+          "flag": "Holiday outage fee",
+          "why": "Australia's regulator ASIC really did close its online services from 23 Dec 2026 to 4 Jan 2027, to cut the risk of hacks. But it said it would waive late fees for deadlines hit by the closure. Scammers love real news. Check on the official ASIC website, never by replying.",
+          "source": { "label": "BleepingComputer, 23 Dec 2026", "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/" }
         },
         {
           "t": "choice",
-          "q": "In Dec 2026 a cyberattack hit Orlen, a Polish energy company. What did drivers notice at its fuel stations?",
-          "opts": ["Card payments were disrupted", "Petrol became free", "Pumps gave the wrong fuel", "Every station closed for good"],
-          "a": 0,
-          "flag": "Have a backup",
-          "why": "Orlen's refineries kept running, but card payments at its stations were disrupted. It has not been confirmed who did it. Keep a little cash or a second way to pay. After a big attack, be wary of messages offering 'refunds' and check the company's official website.",
-          "source": { "label": "BleepingComputer, 18 Dec 2026", "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/" }
-        },
-        {
-          "t": "choice",
-          "q": "An email shows a big company's real address and passed your mail system's checks. It asks you to log in through a link. Is it safe?",
-          "opts": ["Yes, the address is real", "Yes, the mail system checked it", "Not for certain. Open the company's site yourself", "Yes, if the logo looks right"],
+          "q": "Why did Australia's cyber agency ask key companies to switch off some internet-facing systems over the holidays?",
+          "opts": ["Because hackers had already broken in to every agency", "To save electricity", "Fewer staff are watching, so fewer open doors means less risk", "Because the internet closes at Christmas"],
           "a": 2,
-          "flag": "Perfect fake sender",
-          "why": "Attackers used a Microsoft 365 flaw to send emails posing as 101 brands, and they passed the usual sender checks. Microsoft fixed it on 6 Dec 2026. A correct-looking address is not proof. Skip the link, type the website yourself, and report the email to IT.",
-          "source": { "label": "BleepingComputer, 14 Dec 2026", "url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/" }
+          "flag": "Quiet-time attacks",
+          "why": "The Australian Signals Directorate urged critical infrastructure to disconnect non-essential systems and 'assume breach'. It got 1,089 cyber incident reports from 1 July to 21 Dec 2026, up 70% on 2025. Agencies said no incident had happened. Fewer open systems while staff are away means less to attack.",
+          "source": { "label": "BleepingComputer, 23 Dec 2026", "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/" }
+        },
+        {
+          "t": "choice",
+          "q": "Your AI coding assistant wants to add a popular 'skill' from a trending list. The skill tells it to run a 'diagnostics script'. What is the safest move?",
+          "opts": ["Let it run. Trending means trusted", "Stop and check who made the skill and what the script does first", "Run it, then scan your computer afterwards", "Turn off your antivirus so it runs smoothly"],
+          "a": 1,
+          "flag": "Fake trending tool",
+          "why": "In Dec 2026 Vercel removed 9,100 fake AI skills from its skills.sh list. They copied popular skills and told coding agents to run a script that installed password-stealing malware. Trending is not the same as safe. Check the source and read what a skill will run before you allow it.",
+          "source": { "label": "BleepingComputer, 22 Dec 2026", "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/" }
         }
       ]
     }
