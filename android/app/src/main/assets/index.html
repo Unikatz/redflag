@@ -234,6 +234,12 @@ select{font:inherit;font-weight:600;color:var(--ink);background:var(--sunk);bord
 .move-ok{display:flex;gap:10px;align-items:center;font-weight:700;background:var(--safe-bg);border-radius:12px;padding:10px 12px}
 .move-ok svg{width:22px;height:22px;flex:none;color:var(--safe)}
 .move.recovery{border-color:var(--safe);background:var(--safe-bg)} .move.recovery p{text-align:left}
+/* Send this case */
+.share{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px}
+.share h2{font-size:1.15rem} .share p{margin:0}
+.share-preview{background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:.95rem}
+.share-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share-btns .btn{min-height:48px;font-size:.98rem;text-decoration:none} .share-btns .wide{grid-column:1/-1}
 details.panel summary{cursor:pointer;list-style-position:outside;min-height:28px}
 
 /* Confidence pulse */
@@ -659,6 +665,29 @@ function moveCard(id,o={}){
    ${on?`<div class="move-ok" role="status">${I.check}<span>${already?"You've already done this one. You could show someone else how.":"Done. That's one more real protection on."}</span></div><button class="btn ghost">Not done yet? Undo</button>`:`<button class="btn">Done</button><p class="muted small">${o.note||"No time now? That's fine. You'll find it again when you replay this case."}</p>`}`;
   const b=card.querySelector("button");b.onclick=()=>{if(S.moves[id])delete S.moves[id];else{S.moves[id]=today();tone(true);vibrate(20)}save();draw(true);if(o.onChange)o.onChange()};if(focus)b.focus({preventScroll:true})};
  draw();return card;
+}
+
+/* ---------- Send this case: the player's own messaging app opens with a short message. Nothing is sent by the app. ---------- */
+const SITE="https://redflag-psi.vercel.app/"; // used when the app runs outside the website (Android, test pages)
+const siteUrl=()=>/^https:$/.test(location.protocol)&&!/androidplatform\.net$/.test(location.hostname)?location.origin+"/":SITE;
+function shareCard(title,dossier){
+ // The message names the case only. No points or results: players compare only to their past selves.
+ const msg=`Try this free practice case from Red Flag Run: "${title}"${dossier?` (${dossier})`:""}. It's a safe way to learn the signs of a scam. No sign-up, no ads.`,url=siteUrl(),full=`${msg} ${url}`;
+ const card=h(`<section class="share" aria-label="Send this case">
+  <h2>Send this case to someone</h2>
+  <p class="muted small">Know someone who would like to practise too? Your message will say:</p>
+  <p class="share-preview">${esc(full)}</p>
+  <div class="share-btns">
+   <a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(full)}" target="_blank" rel="noopener">WhatsApp</a>
+   <a class="btn ghost" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Telegram</a>
+   <button class="btn ghost share-copy${navigator.share?"":" wide"}">Copy message</button>
+   ${navigator.share?`<button class="btn ghost share-more">Other apps</button>`:""}
+  </div>
+  <p class="muted small">Your points and answers are never in the message. Nothing is sent until you send it.</p>
+ </section>`);
+ const cp=card.querySelector(".share-copy");cp.onclick=async()=>{try{await navigator.clipboard.writeText(full);cp.textContent="Copied"}catch(e){const sel=getSelection(),rg=document.createRange();rg.selectNodeContents(card.querySelector(".share-preview"));sel.removeAllRanges();sel.addRange(rg);cp.textContent="Selected"}};
+ const mo=card.querySelector(".share-more");if(mo)mo.onclick=()=>{navigator.share({title:"Red Flag Run",text:msg,url}).catch(()=>{})};
+ return card;
 }
 
 /* ---------- Recovery checklists: end of each recovery case, and in the Report tab ---------- */
@@ -1166,6 +1195,8 @@ function finish(){
   ${notes.length?`<div class="done-notes">${notes.map(n=>`<p class="muted" style="margin:0">${esc(n)}</p>`).join("")}</div>`:""}
  </section>`));
  if(R.mode==="lesson"){const rep=app.querySelector(".done-screen .report"),rc=recoveryCard(lessonKey(R.u,R.li));if(rc)rep.before(rc);rep.before(moveCard(moveFor(lessonKey(R.u,R.li))))}
+ // Kids don't get a share card: sending links in chat apps is a grown-up's choice.
+ if(R.mode==="lesson"&&S.age!=="kids")app.querySelector(".done-screen").append(shareCard(title,UNITS[R.u].title));
  window.scrollTo({top:0});
  const foot=h(`<div class="footer"><div class="footer-in"></div></div>`);
  const nxt=currentLesson();

@@ -2,6 +2,33 @@
 
 Notes from the sprint build runs. Newest first. Nothing on this branch is live until the product owner approves it at the sprint review.
 
+## 28 Dec 2026 · Sprint 1 · Calm confidence (`sprint/rfr-sprint-1`)
+
+Main already had items 9 to 16 (released 24 Dec for MVP testing). Merged main into this branch first.
+
+**Built, ready for review**
+
+- **Item 17, Send this case.** Every finished case (weekly ones and replays too) ends with a "Send this case to someone" card. It shows the exact message first, then WhatsApp, Telegram and Copy message buttons, plus "Other apps" where the phone offers a share sheet. The message names the case and its dossier and links to the site. It never includes points or answers.
+
+**Choices made**
+
+- No card on the Kids track: sending links in chat apps is a grown-up's choice.
+- The link opens the app's home, not the case itself. A link straight into one case would need a new start-up path; it can be a later item if the PO wants it.
+- The app sends nothing itself. The buttons open WhatsApp or Telegram's own share pages, so no new network call is made by the app. On Android the link opens the phone's WhatsApp or Telegram.
+- Outside the website (Android, test pages) the link is `https://redflag-psi.vercel.app/` (the repo's homepage). Change `SITE` in `index.html` if the domain changes.
+- `privacy.html` explains the share buttons, dated 28 Dec 2026. `sw.js` is now `rfr-v0.6.1`.
+
+**Checks run**
+
+- `node --check` on every inline script in both HTML files, `validate-fresh.mjs`, `build-preview.mjs`: pass.
+- Headless Chromium at 390px: case report on Adults, Seniors, a weekly case and the Android copy show the card; Kids shows none; links and copy button checked. No errors from the app (only blocked Google Fonts and the file:// fetch of fresh.json in the sandbox).
+
+**Grok team:** no new comments on the open `grok-review` issues since the last replies. No ideas drafted.
+
+**Still to do in this sprint:** item 1 (MVP review on Vercel) is the product owner's own play-through. All build items are now in review.
+
+**Waiting for the product owner:** nothing.
+
 ## 23 Dec 2026 · Sprint 1 · Calm confidence (`sprint/rfr-sprint-1`)
 
 **Built, ready for review**
