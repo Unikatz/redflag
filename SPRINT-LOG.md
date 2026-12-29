@@ -2,6 +2,16 @@
 
 Notes from the sprint build runs. Newest first. Nothing on this branch is live until the product owner approves it at the sprint review.
 
+## 29 Dec 2026 · Product owner hold and fixes
+
+- **Hold:** the 24 Dec build stays live for testers. Item 17 (Send this case) stays on this branch and is not merged to main yet.
+- **Fixes for Wednesday's build** (Refinery items 25 to 29, approved Musts in Sprint 1, to be checked at Friday's review with Guardian):
+  - 25: a good catch (flagging a safe message) is not a miss, doesn't come back as Look again, and doesn't lower Right first time.
+  - 26: Nation State only in the opt-in Advanced track, not on by default for Seniors or At work.
+  - 27: the boss video call and AI tools with client data cases are on At work only, not Seniors or Teens.
+  - 28: Gut-feel compass off by default, an option players can turn on.
+  - 29: remove the Weekly seasons, Circle of care and Field notebook roadmap lines from android/README.md; update the case counts in README.md and the track table in android/README.md.
+
 ## 28 Dec 2026 · Sprint 1 · Calm confidence (`sprint/rfr-sprint-1`)
 
 Main already had items 9 to 16 (released 24 Dec for MVP testing). Merged main into this branch first.
