@@ -431,20 +431,20 @@ feeds:{title:"Feeds & AI",sub:"Fake videos, fake giveaways and stolen accounts",
   C("A chatbot on a random website offers to ‘fix your bank account’ if you type your login. You…",["Type it, it's AI","Close it. Only log in through your bank's official app","Type only the password","Ask it if it's safe"],1,"Anything asking for your login outside the official app is a trap, whether it's a person or a bot.","Fake helper")]}
 ]},
 
-ai:{title:"AI-era scams",sub:"Cloned voices, fake video calls and private data in AI tools",color:"#6E4BC4",lessons:[
+ai:{title:"AI-era scams",sub:"Cloned voices, fake video calls and private data in AI tools",subOther:"Cloned voices: when a call from family isn't really them",color:"#6E4BC4",lessons:[
  {name:"A call from family",ex:[
   P("Phone call","‘Mum’ (new number)","It's me! I've had an accident and lost my phone. Please don't tell Dad. I need $2,000 for the hospital right now.",true,"Some scammers use AI to copy a loved one's voice. A new number, panic, a secret and money right now are the warning signs, even if the voice sounds just like her.","Voice clone"),
   C("The voice really sounds like your grandson. What's the safest next step?",["Send the money, it's clearly him","Hang up and call him back on the number you already have","Keep him talking so you can be sure","Pay half now"],1,"Calling back on a number you know is right beats any voice. If he's fine, the scam is over.","Call back"),
   O("A crying ‘relative’ calls asking for money. Put the steps in order",["Stay calm and don't promise any money","Ask for your family safe word, or something only they'd know","Hang up and call them on the number you know","Check with another family member too"],"Slow it down, test it, then check it yourself. A real family member will understand.","Slow it down"),
   C("Which makes it harder for scammers to copy your family's voices?",["Posting more voice notes in public","Sharing videos and voice clips with friends only","Speaking in a deeper voice","Answering every unknown call"],1,"Scammers copy voices from clips they can find. Sharing with friends only gives them less to work with.","Share less"),
   C("The caller says ‘Please don't tell anyone.’ Why?",["They're embarrassed","A secret stops you from checking with family","It's a family rule","To save phone credit"],1,"Being told to keep it secret is a sign to do the opposite. Call someone else in your family, even if the caller said not to.","Secrecy")]},
- {name:"A video call from the boss",ex:[
+ {name:"A video call from the boss",ages:["work"],ex:[
   C("In 2024, an Arup employee in Hong Kong sent about US$25 million to scammers after a video call. What was fake?",["The company's website","The finance chief and other staff on the call","The bank's app","Nothing. It was a hacked laptop"],1,"The employee joined a video call with deepfakes of the finance chief and other colleagues, then sent the money in 15 transfers. Seeing faces you know is no longer proof.","Deepfake call"),
   F("Tap every red flag in this meeting invite","Email","‘Finance Director’",["!Confidential: urgent deal, don't discuss it with the team.","Join the video call at 3 pm.","!We need a payment to a new account before the call ends.","!Cameras only. Please don't call my mobile, I'm travelling."],"Secrecy, a new bank account, paying during the call, and blocking a call-back are the pattern. A real deal can wait for a check.","Secret payment"),
   C("On a video call, your ‘boss’ asks you to move money now. What's the best check?",["Ask them to wave","Say you'll call back, then call them on the number in the company directory","Check that the camera is on","Pay a small amount first"],1,"Deepfakes can move and talk live. A call-back on a number you already have, plus your usual approval steps, is hard to fake.","Call back"),
   C("Which work rule stops this kind of scam best?",["Any payment is fine if the boss is on video","New accounts and urgent payments always need a second person and a call-back","Only pay on Fridays","Video calls are always safe"],1,"With a two-person check and a call-back, no single call, however real it looks, can move money.","Two-person rule"),
   M("Match the AI trick to the best defence",[["Cloned voice","A family safe word"],["Deepfake video call","Call back on a number you know"],["Fake email from the boss","Check with them another way"],["Urgent secret payment","A second person approves"]],"New tools, same defence: slow down and check through a channel you trust.")]},
- {name:"AI tools and private data",ex:[
+ {name:"AI tools and private data",ages:["work"],ex:[
   C("You want an AI chatbot to tidy a report with client names and bank details. Safest choice?",["Paste it into any free AI website","Use only the AI tool your workplace approved, or take the private details out first","Paste it in small parts","Email it to yourself first"],1,"What you paste into a free tool may be stored or seen by others. Approved tools, and leaving private details out, keep client data safe.","Client data"),
   F("Tap everything that shouldn't go into a public AI tool","Draft","Your notes",["!Client: ‘Mei Tan’, account 4410-xxxx","The client wants a price for next month.","!Her home address and date of birth","Tone: friendly and short.","!Our login for the booking system"],"Names with account numbers, home addresses, birthdays and logins are private. The task itself, a short and friendly price note, is fine to ask about.","Private data"),
   C("You already pasted client data into an unapproved AI tool. What now?",["Say nothing and hope","Tell your manager or IT straight away so they can help","Clear your browser history","Paste it into another tool to compare"],1,"Speaking up early is the right move, and it's how good teams fix things. Nobody should be blamed for reporting.","Speak up early"),
@@ -579,15 +579,16 @@ const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+
 const GUT_LEVELS=["unsure","hunch","sure"];
 const ADVANCED=["ransom","nation"]; // opt-in Advanced track units
 // xp is still counted but never shown outside a case. why = what the player wants to protect. gut = [right, answered] for each gut feeling.
-const newState=()=>({onboarded:false,age:"teens",region:"SG",why:"",advanced:false,xp:0,done:{},moves:{},pulse:[],pulseDue:false,mistakes:[],gut:{unsure:[0,0],hunch:[0,0],sure:[0,0]},gutOn:true,large:false,sound:true,answered:0,correct:0,name:"",org:""});
+const newState=()=>({onboarded:false,age:"teens",region:"SG",why:"",advanced:false,xp:0,done:{},moves:{},pulse:[],pulseDue:false,mistakes:[],gut:{unsure:[0,0],hunch:[0,0],sure:[0,0]},gutOn:false,gutChosen:false,large:false,sound:true,answered:0,correct:0,name:"",org:""});
 // Reads saves from any earlier version. Retired fields (hearts, team, streak, lastDay, daily, goal) are dropped, broken ones fall back to defaults.
 function loadState(raw){
  const d=newState(),o=JSON.parse(raw);
  if(!o||typeof o!=="object"||Array.isArray(o))return d;
  Object.keys(d).forEach(k=>{const v=o[k];if(v==null)return;if(d[k]===null||(typeof v===typeof d[k]&&Array.isArray(v)===Array.isArray(d[k])))d[k]=v});
  if(!AGES[d.age])d.age="teens";if(!REGIONS[d.region])d.region="GL";
- // Players who already opened Advanced cases keep them on screen.
- if(typeof o.advanced!=="boolean"&&Object.keys(d.done).some(k=>ADVANCED.includes(k.split(":")[0])))d.advanced=true;
+ // Advanced cases (ransomware, nation-state) show only when the player switches them on. Closed ones stay saved.
+ // The gut-feel compass is opt-in. Saves from before it was opt-in had it on without asking, so it starts off. Totals are kept.
+ if(!d.gutChosen)d.gutOn=false;
  const g=d.gut;d.gut={};GUT_LEVELS.forEach(k=>{const v=g&&g[k];d.gut[k]=Array.isArray(v)&&v.length===2&&v.every(n=>Number.isInteger(n)&&n>=0)&&v[0]<=v[1]?v:[0,0]});
  return d;
 }
@@ -605,7 +606,9 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const canAdvanced=()=>S.age!=="kids";
 const pathUnits=()=>[...AGES[S.age].path.filter(u=>!ADVANCED.includes(u)),...(S.advanced&&canAdvanced()?ADVANCED:[])];
 const lessonKey=(u,i)=>u+":"+i;
-function allLessons(){const out=[];pathUnits().forEach(u=>UNITS[u].lessons.forEach((l,i)=>out.push({u,i})));return out}
+// Some cases are for one track only (ages), e.g. office cases on At work.
+const lessonOn=L=>!L.ages||L.ages.includes(S.age);
+function allLessons(){const out=[];pathUnits().forEach(u=>UNITS[u].lessons.forEach((l,i)=>{if(lessonOn(l))out.push({u,i})}));return out}
 function currentLesson(){return allLessons().find(l=>!S.done[lessonKey(l.u,l.i)])||null}
 function isUnlocked(u,i){if(UNITS[u]&&UNITS[u].fresh)return true;const all=allLessons();const idx=all.findIndex(l=>l.u===u&&l.i===i);return idx===0||!!S.done[lessonKey(all[idx-1].u,all[idx-1].i)]||!!S.done[lessonKey(u,i)]}
 function vibrate(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
@@ -802,11 +805,12 @@ function renderHome(){
 }
 
 function dossierEl(uid,no,cur){
- const U=UNITS[uid],t=THREAT[uid]||1,fresh=!!U.fresh;
- const closed=U.lessons.filter((_,li)=>S.done[lessonKey(uid,li)]).length;
+ const U=UNITS[uid],t=THREAT[uid]||1,fresh=!!U.fresh,shown=U.lessons.filter(lessonOn),sub=shown.length<U.lessons.length&&U.subOther?U.subOther:U.sub;
+ const closed=U.lessons.filter((L,li)=>lessonOn(L)&&S.done[lessonKey(uid,li)]).length;
  const when=fresh?new Date(U.week+"T00:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"";
- const sec=h(`<section class="dossier ${fresh?"fresh":""}"><header class="dos-h"><div class="dos-top">${fresh?`<span class="new-badge">New this week</span>`:`<span class="mono">Dossier ${no}</span>`}<span class="threat" role="img" aria-label="Threat level ${t} of 5"><span class="mono">Threat</span>${[1,2,3,4,5].map(i=>`<i class="${i<=t?"on":""}"></i>`).join("")}</span></div><h2>${esc(U.title)}</h2><p>${esc(U.sub)}</p><div class="mono">${fresh?`Week of ${esc(when)} · `:""}${closed} of ${U.lessons.length} case${U.lessons.length===1?"":"s"} closed</div></header><ol class="cases"></ol></section>`);
+ const sec=h(`<section class="dossier ${fresh?"fresh":""}"><header class="dos-h"><div class="dos-top">${fresh?`<span class="new-badge">New this week</span>`:`<span class="mono">Dossier ${no}</span>`}<span class="threat" role="img" aria-label="Threat level ${t} of 5"><span class="mono">Threat</span>${[1,2,3,4,5].map(i=>`<i class="${i<=t?"on":""}"></i>`).join("")}</span></div><h2>${esc(U.title)}</h2><p>${esc(sub)}</p><div class="mono">${fresh?`Week of ${esc(when)} · `:""}${closed} of ${shown.length} case${shown.length===1?"":"s"} closed</div></header><ol class="cases"></ol></section>`);
  U.lessons.forEach((L,li)=>{
+  if(!lessonOn(L))return;
   const key=lessonKey(uid,li),done=S.done[key],open=isUnlocked(uid,li),isCur=!fresh&&cur&&cur.u===uid&&cur.i===li;
   const st=done?"closed":open?"open":"sealed";
   const meta=done?`${L.ex.length} exercises · ${done.acc}% first try`:open?`${L.ex.length} exercises`:"Close the case before to unlock";
@@ -889,6 +893,7 @@ function compass(){
  const rows={sure:"When you felt sure",hunch:"When you had a hunch",unsure:"When you weren't sure"};
  const p=h(`<div class="panel compass"></div>`);
  p.append(h(`<p class="muted small" style="margin:0">${S.gutOn?"Before you lock in an answer, say how sure you feel. Over time this shows how far you can trust your gut.":"The \"how sure do you feel?\" question is off. You can turn it on in Settings below."}</p>`));
+ if(!S.gutOn&&GUT_LEVELS.every(k=>!S.gut[k][1]))return p; // off and never used: just say how to turn it on
  ["sure","hunch","unsure"].forEach(k=>{const[r,n]=S.gut[k];
   p.append(h(n>=GUT_MIN?`<div class="compass-row"><span>${rows[k]}, you were right <b>${r} time${r===1?"":"s"} out of ${n}</b>.</span><span class="bar" role="img" aria-label="${r} out of ${n}"><i style="width:${Math.round(100*r/n)}%"></i></span></div>`
    :`<div class="compass-row muted small">${rows[k]}: ${n?`${n} answer${n===1?"":"s"} so far.`:"no answers yet."} A few more and you'll see a pattern.</div>`))});
@@ -928,7 +933,7 @@ function renderMe(){
  p.append(sel("age","Age track",Object.entries(AGES).map(([k,a])=>[k,`${a.label} (${a.sub})`]),S.age,v=>{S.age=v;save();renderHome()}));
  p.append(sel("region","Country",Object.entries(REGIONS).map(([k,r])=>[k,`${r.flag} ${r.name}`]),S.region,v=>{S.region=v;save();renderHome()}));
  if(canAdvanced())p.append(sw("Advanced cases (ransomware, nation-state)",S.advanced,v=>{S.advanced=v;save();renderHome()}));
- p.append(sw("Ask how sure I feel",S.gutOn,v=>{S.gutOn=v;save();renderHome()}));
+ p.append(sw("Ask how sure I feel",S.gutOn,v=>{S.gutOn=v;S.gutChosen=true;save();renderHome()}));
  p.append(sw("Large text",S.large,v=>{S.large=v;save();applyPrefs();renderHome()}));
  p.append(sw("Sound effects",S.sound,v=>{S.sound=v;save();renderHome()}));
  app.append(p);
@@ -1087,6 +1092,7 @@ function renderEx(){
   check.onclick=()=>{let ok=true;[...wrap.children].forEach((c,i)=>{c.disabled=true;const f=ex.segs[i].flag,p=pick.has(i);
     if(f&&p)c.classList.add("hit");else if(!f&&p){c.classList.add("miss");ok=false}else if(f&&!p){c.classList.add("missed");ok=false}});
    const missed=ex.segs.filter((s,i)=>s.flag&&!pick.has(i)).map(s=>s.text),extra=ex.segs.some((s,i)=>!s.flag&&pick.has(i));
+   if(!missed.length&&extra)return feedback(false,null,foot,true); // every red flag found, plus a safe part: a good catch
    feedback(ok,ok?null:[missed.length?`${missed.length===1?"The red flag":"The red flags"} to spot next time (in yellow): ${missed.map(m=>`“${m}”`).join(", ")}`:"You found every red flag.",extra?"The grey parts were fine. Being careful is no bad thing.":""].filter(Boolean).join(" "),foot)};
  }
  else if(ex.t==="match"){
@@ -1120,25 +1126,27 @@ function renderEx(){
 
 const GOOD_CATCH=2; // points for being careful with a message that turned out to be safe
 function feedback(ok,answerText,foot,careful){
- const ex=R.queue[0],bonus=careful&&!R.seen.has(ex.id);
- if(ex.t!=="match"){S.answered++;if(ok)S.correct++}
- // Good catches (calling a safe message a scam) are careful, not wrong, so they don't count either way.
+ // A good catch (being careful with something that was safe) is never a miss: it doesn't come back,
+ // isn't saved to look at again, and counts as right first time. Only a safe message earns the bonus.
+ const ex=R.queue[0],bonus=careful&&ex.t==="spot"&&!R.seen.has(ex.id),pass=ok||!!careful;
+ if(ex.t!=="match"&&!careful){S.answered++;if(ok)S.correct++}
+ // Good catches don't count for or against the gut-feel compass either.
  if(R.gutNow&&!careful&&S.gut[R.gutNow]){const g=S.gut[R.gutNow];g[1]++;if(ok)g[0]++}R.gutNow=null;
- if(ok){tone(true);vibrate(20)}else{tone(!!careful);vibrate(20)}
- if(ok){R.cleared++;if(!R.seen.has(ex.id))R.firstTry++;S.mistakes=S.mistakes.filter(id=>id!==ex.id);R.queue.shift()}
- else{if(careful){if(bonus)R.catches++}else R.wrong++;R.seen.add(ex.id);if(!S.mistakes.includes(ex.id))S.mistakes.push(ex.id);R.queue.push(R.queue.shift())}
+ tone(pass);vibrate(20);
+ if(pass){R.cleared++;if(!R.seen.has(ex.id))R.firstTry++;if(bonus)R.catches++;S.mistakes=S.mistakes.filter(id=>id!==ex.id);R.queue.shift()}
+ else{R.wrong++;R.seen.add(ex.id);if(!S.mistakes.includes(ex.id))S.mistakes.push(ex.id);R.queue.push(R.queue.shift())}
  save();
  const pg=document.querySelector(".lesson-top .prog");if(pg){[...pg.children].forEach((x,i)=>x.classList.toggle("on",i<R.cleared));pg.setAttribute("aria-valuenow",R.cleared)}
- foot.className="footer slide "+(ok?"ok":"no");
+ foot.className="footer slide "+(pass?"ok":"no");
  const stamp=ok?(ex.t==="spot"&&ex.a===0?"Scam spotted":ex.t==="spot"?"Cleared":ex.t==="flags"?"All flagged":ex.t==="match"?"Matched":"Good call"):careful?"Good catch":"Good try";
  // A miss never says "wrong". It names the red flag (or the clue) and says why it helps.
- const lead=ok?"":careful?`<p class="fb-lead"><b>${bonus?`+${GOOD_CATCH} points for being careful.`:"Careful is good."}</b> This one was safe. It's always fine to stop and check.</p>`
+ const lead=ok?"":careful?(ex.t==="flags"?`<p class="fb-lead"><b>Careful is good.</b> You found every red flag. The grey parts were fine, and it's always fine to stop and check.</p>`:`<p class="fb-lead"><b>${bonus?`+${GOOD_CATCH} points for being careful.`:"Careful is good."}</b> This one was safe. It's always fine to stop and check.</p>`)
   :ex.t==="flags"?`<p class="fb-lead">${esc(answerText)}</p>`
   :ex.t==="spot"?`<p class="fb-lead"><b>The red flag to remember:</b> ${esc(ex.flag)}. Good to learn it here, where it's safe.</p>`
   :`<p class="fb-lead">${ex.t==="order"?"<b>An order that works:</b>":"<b>Safest choice:</b>"} ${esc(answerText)}${ex.flag?`<br><b>The clue to remember:</b> ${esc(ex.flag)}`:""}</p>`;
  foot.firstChild.innerHTML=`<div class="fb-h"><span class="vstamp">${stamp}</span>${ok&&ex.flag?`<span class="fb-flag">${esc(ex.flag)}</span>`:""}</div>
   <div class="fb-body">${lead}${esc(ex.why)}${ex.src?`<div class="small" style="margin-top:6px">Source: <a href="${esc(ex.src[1])}" target="_blank" rel="noopener">${esc(ex.src[0])}</a></div>`:""}</div>`;
- const next=h(`<button class="btn">${ok?"Next":"Got it"}</button>`);
+ const next=h(`<button class="btn">${pass?"Next":"Got it"}</button>`);
  next.onclick=()=>{R.queue.length?renderEx():finish()};
  foot.firstChild.append(next);next.focus({preventScroll:true});
 }
