@@ -2,6 +2,21 @@
 
 Notes from the sprint build runs. Newest first. Nothing on this branch is live until the product owner approves it at the sprint review.
 
+## 29 Dec 2026 · Fixes 25 to 29 built (PO asked for them now, not Wednesday)
+
+**Built, ready for review** (Friday, with Guardian)
+
+- **25, good catch.** Calling a safe message a scam is a Good catch: it is cleared, doesn't come back, isn't saved for Look again, counts as right first time, and the footer is calm green with "Next". It doesn't count for or against the "how sure" totals. Choice: in Spot the red flags, finding every red flag but also tapping a safe part is a good catch too (no bonus points, so tapping everything isn't rewarded).
+- **26, Nation State opt-in only.** Advanced cases show only after the player switches Advanced on. Removed the 23 Dec rule that switched Advanced on for old saves with a closed Ransom Room case, which put Nation State in front of At work players who never chose it. Closed Advanced cases stay saved.
+- **27, office AI cases.** "A video call from the boss" and "AI tools and private data" are At work only (not Adults either, as written in item 27). Teens, Adults and Seniors keep "A call from family"; their AI-era dossier reads "Cloned voices: when a call from family isn't really them". Lesson keys didn't change, so saves still load.
+- **28, Gut-feel compass off by default.** New players start with it off. Old saves start with it off too, because it was on without being asked; their totals are kept. Turning it on in Settings is remembered (`gutChosen`). When it's off and unused, My safety shows only how to turn it on.
+- **29, docs.** Removed the Weekly seasons, Circle of care and Field notebook lines from the android/README.md roadmap. Counts are now 10 dossiers, 22 cases, 110 exercises; Everyday cases per track: Kids 8, Teens 14, Adults 14, Seniors 12, At work 16, plus 4 Advanced. The track table and test checklist match the app.
+- `sw.js` is now `rfr-v0.6.2`.
+
+**Checks run:** `node --check` on both HTML files, `validate-fresh.mjs`, `build-preview.mjs`: pass. Headless Chromium at 390px, web test page and Android copy: good catch on a safe message and in Spot the red flags, case lists for all five tracks with Advanced off and on, an old At work save with a closed Ransom Room case and the compass on, My safety and Settings on Seniors, the share card. No errors from the app.
+
+**Still on hold:** item 17 stays on this branch; the 24 Dec build stays live.
+
 ## 29 Dec 2026 · Product owner hold and fixes
 
 - **Hold:** the 24 Dec build stays live for testers. Item 17 (Send this case) stays on this branch and is not merged to main yet.

@@ -38,14 +38,14 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 - Blame-free feedback. A miss costs nothing, names the red flag and comes back for a second look
 - "Good catch": calling a safe message a scam earns a small reward for being careful
 - Points live inside a case only (with a perfect-case bonus). No streaks, ranks, daily goals or leaderboards
-- Wrong answers come back at the end of the lesson and are saved for Practice
+- Wrong answers come back at the end of the lesson and are saved for Practice. Calling a safe message a scam is a good catch: it never counts as a miss
 - "Your next move" at the end of each case: one real protection, 5 minutes or less, with steps and a Done button
 - Recovery cases ("I already clicked"): clicked a link, shared a code, sent money. Each ends with a step-by-step recovery checklist, also kept in the Report tab
-- AI-era cases: a cloned family voice call, a deepfake video call from a "boss", and private client data in AI tools
+- AI-era cases: a cloned family voice call (Teens, Adults, Seniors, At work), plus a deepfake video call from a "boss" and private client data in AI tools (At work only)
 - Everyday is the default track. Ransomware and nation-state cases are an opt-in Advanced track (switch in My safety, or "Add Advanced cases" at the end of Cases). Not offered on the Kids track
 - Confidence pulse: "I know what to do if something feels off" (1 to 5) before the first case and after every 5th case closed. Players can skip it
 - A case report showing points for this case and answers right first time
-- My safety tab: the player's why, a Safety map that lights up as real protections are switched on, and a Gut-feel compass ("when you felt sure, you were right 8 times out of 10")
+- My safety tab: the player's why, a Safety map that lights up as real protections are switched on, and an optional Gut-feel compass ("when you felt sure, you were right 8 times out of 10"), off until the player turns it on in Settings
 - Sound and haptic feedback (toggle in Profile)
 
 **5 exercise types**
@@ -57,13 +57,15 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 
 **Every age**
 
-| Track | Path |
-|---|---|
-| Kids (8 to 12) | Basics, Game On, Texts & Calls, Feeds & AI |
-| Teens (13 to 17) | Basics, Texts & Calls, Feeds & AI, Money, Work, Ransomware, Nation State |
-| Adults (18 to 59) | Basics, Texts & Calls, Money, Work, Feeds & AI, Ransomware, Nation State |
-| Seniors (60+) | Basics, Texts & Calls, Money, Feeds & AI. Large text is on by default |
-| At work | Basics, Texts & Calls, At Work, Money, Feeds & AI, Ransomware |
+| Track | Everyday path | Cases |
+|---|---|---|
+| Kids (8 to 12) | Basics, Game On, Texts & Calls, Feeds & AI | 8 |
+| Teens (13 to 17) | Basics, Texts & Calls, Feeds & AI, AI-era scams (1 case), Money, I already clicked, At Work | 14 |
+| Adults (18 to 59) | Basics, Texts & Calls, Money, I already clicked, At Work, Feeds & AI, AI-era scams (1 case) | 14 |
+| Seniors (60+) | Basics, Texts & Calls, Money, I already clicked, Feeds & AI, AI-era scams (1 case). Large text is on by default | 12 |
+| At work | Basics, Texts & Calls, At Work, Money, I already clicked, Feeds & AI, AI-era scams (3 cases) | 16 |
+
+Advanced (opt-in, every track except Kids): Ransom Room and Nation State, 4 more cases. They show only after the player switches Advanced on.
 
 **Pilot-ready for SMEs and schools (v0.2)**
 - An "At work" track for staff training. Nobody can get locked out
@@ -92,7 +94,7 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 - [ ] The confidence question shows before the first case and after the 5th case closed, and not in between
 - [ ] Every case ends with "Your next move". Tapping Done saves it, and it stays done after a restart
 - [ ] Finishing a lesson unlocks the next case. No streak, rank or total XP shows anywhere outside the case report
-- [ ] On a first try, "Not sure / A hunch / Sure" locks in the answer, and the Gut-feel compass in My safety counts it
+- [ ] The Gut-feel compass is off for a new player. After turning on "Ask how sure I feel" in Settings, "Not sure / A hunch / Sure" locks in a first-try answer and the compass in My safety counts it
 - [ ] Switching the age track in Profile changes the path
 - [ ] Switching the country changes the Report tab and the country question
 - [ ] Large text works for seniors. Dark mode follows the phone setting
@@ -108,10 +110,7 @@ To update the game content, edit `UNITS` in `index.html`. Every exercise is one 
 1. **Live content feed.** A small backend pulls scam alerts (ScamShield, police, CISA, national CERTs) and turns them into a "daily drop" lesson
 2. **Languages.** Start with Malay, Tagalog, Hindi, Tamil and Chinese. The content is already separated from the code, so this is mainly translation and review
 3. **More countries and local examples,** such as local banks, delivery firms and payment apps
-4. **Weekly seasons.** Each week's cases form a season you can join any time; past seasons stay open (no streaks or reminders)
-5. **Circle of care.** People you've shared a case or set up a safe word with (no leaderboards)
-6. **Field notebook and Then and now** from the vision refresh
-7. **Accounts and cloud sync,** so progress moves between phones
-8. **Accessibility pass:** screen-reader testing, colour-blind check and voice-over mode for seniors
-9. **Content review by experts** in each country before public launch
-10. **Play Store release:** signing key, privacy policy, store listing and a content rating (aim for "Everyone")
+4. **Accounts and cloud sync,** so progress moves between phones
+5. **Accessibility pass:** screen-reader testing, colour-blind check and voice-over mode for seniors
+6. **Content review by experts** in each country before public launch
+7. **Play Store release:** signing key, privacy policy, store listing and a content rating (aim for "Everyone")
