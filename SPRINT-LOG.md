@@ -2,6 +2,14 @@
 
 Notes from the sprint build runs. Newest first. Nothing on this branch is live until the product owner approves it at the sprint review.
 
+## 30 Dec 2026 · Nothing new to build
+
+- Every build item in Sprint 1 (9 to 17, 25 to 29) is already in review, and each one's commit is on this branch. Only item 1 (the PO's own play-through on Vercel) is left, and it isn't a build item.
+- Merged main into this branch to bring in the weekly cases for the week of 26 Dec 2026. No conflicts.
+- **Checks run:** `node --check` on every inline script in both HTML files, `validate-fresh.mjs` (week 2026-12-26, 3 cases, 11 exercises), `build-preview.mjs`: pass. Headless Chromium at 390px: the test page opens on the first screen, and an old save with `streak` and `hearts` reloads. No errors from the app (only blocked Google Fonts and the file:// fetch of fresh.json in the sandbox).
+- **Still on hold:** item 17 stays on this branch; the 24 Dec build stays live.
+- **Waiting for the product owner:** nothing. Friday's sprint review can show everything.
+
 ## 29 Dec 2026 · Fixes 25 to 29 built (PO asked for them now, not Wednesday)
 
 **Built, ready for review** (Friday, with Guardian)
