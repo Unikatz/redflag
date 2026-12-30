@@ -2,6 +2,14 @@
 
 Notes from the sprint build runs. Newest first. Nothing on this branch is live until the product owner approves it at the sprint review.
 
+## 30 Dec 2026 · Release to main (PO approved in chat)
+
+- **Released:** fixes 25 to 29 (good catch never a miss; Nation State opt-in only; boss video call and AI tools cases on At work only; gut-feel compass off by default; README counts and track table) and RFR-20 (Kids "Feels off?": stop chatting, then tell an adult; no screenshot or proof advice).
+- **Not released:** item 17 (Send this case) stays on hold on `sprint/rfr-sprint-1`.
+- **Still open:** RFR-20 stays in review until a child-safety reviewer has read the Kids wording.
+- `sw.js` is now `rfr-v0.6.2`.
+- Sprint 1 closed. Items 9 to 16 were live since 24 Dec.
+
 ## 23 Dec 2026 · Sprint 1 · Calm confidence (`sprint/rfr-sprint-1`)
 
 **Built, ready for review**
